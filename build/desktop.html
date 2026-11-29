@@ -916,7 +916,7 @@ function dkRuleStat(B,pp,key){
     else if(!r.first||!r.second||r.first.avg<=0||r.second.avg<=0)st="回測前後段不一致";
     else if(ln>=10&&la<f.avg-2*f.sd/Math.sqrt(ln))st="實績明顯落後，暫停參考";
     else st=L&&L.closed&&L.total<0?"回測支持，但實績偏弱":"回測支持";}
-  return {L,st,txt:L&&L.traded?`${L.traded} 筆${L.win!=null&&L.closed>=10?`、勝率 ${(L.win*100).toFixed(1)}%`:""}、累計 ${dkS(L.total)} 點`:"尚無實績"};
+  return {L,st,bad:st==="回測不支持"||st.indexOf("暫停參考")>=0,txt:L&&L.traded?`${L.traded} 筆${L.win!=null&&L.closed>=10?`、勝率 ${(L.win*100).toFixed(1)}%`:""}、累計 ${dkS(L.total)} 點`:"尚無實績"};
 }
 
 function deskModel(c){
@@ -942,16 +942,16 @@ function deskModel(c){
     if(s.ok){const perSet=Bv+s.credit*50,L=lots[s.name];
       Object.assign(o,{Kc:s.c.K,Kp:s.p.K,pc:qp(s.c,"sell"),pp:qp(s.p,"sell"),lc:qlbl(s.c,"sell"),lp:qlbl(s.p,"sell"),credit:s.credit,perSet,lots:L?L.lots:null,net:s.credit-2*cost});}
     return o;});
-  const sellIn=tiers.some(t=>t.ok),fit=tiers.some(t=>t.fit);
+  const good=tiers.filter(t=>t.ok&&!t.rs.bad),sellIn=good.length>0,fit=tiers.some(t=>t.fit);
   const sell={st:sellIn?"in":"no",green:!red,fit,tiers,Kmax,Kmin,room,
-    reason:sellIn?tiers.filter(t=>t.ok).map(t=>`${t.name}：賣 ${dkN(t.Kc)} Call＋${dkN(t.Kp)} Put，收 ${dkF(t.credit)} 點`).join("；")
-      :red?"紅燈，賣方不做":!E?"缺少 ATR 資料，無法計算安全距離":"安全履約價超出掛牌範圍，無單可下"};
+    reason:sellIn?good.map(t=>`${t.name}：賣 ${dkN(t.Kc)} Call＋${dkN(t.Kp)} Put，收 ${dkF(t.credit)} 點`).join("；")
+      :red?"紅燈，賣方不做":!E?"缺少 ATR 資料，無法計算安全距離":tiers.some(t=>t.ok)?"有單的級別回測不支持，不列入結論":"安全履約價超出掛牌範圍，無單可下"};
   const vol=bt.vol||{};
   sell.vrp=vol.vrp!=null?{v:vol.vrp*100,iv:vol.iv30*100,rv:vol.rv20*100}:null;
   sell.skew=vol.skewPct!=null?{pct:Math.round(vol.skewPct*100),hi:vol.skewPct>=0.8}:null;
   /* 上一筆賣方實際訊號（今天沒有單時當作「進場時的樣子」） */
   sell.prev=null;
-  if(!sellIn&&paper&&paper.recent){const e=paper.recent.filter(x=>x.tier==="標準"&&x.status!=="skip"&&x.Kc&&x.Kp).slice(-1)[0];
+  if(!tiers.some(t=>t.ok)&&paper&&paper.recent){const e=paper.recent.filter(x=>x.tier==="標準"&&x.status!=="skip"&&x.Kc&&x.Kp).slice(-1)[0];
     if(e)sell.prev={...e,perSet:Bv+e.credit*50,net:e.credit-2*cost};}
 
   /* 買方 規則一：紅燈＋當日下跌 → 買價平 Call */
@@ -980,9 +980,10 @@ function deskModel(c){
     r2.far=r2.met===0?(r2.g1||"").replace(/。$/,""):"";
     if(trig2){r2.d1=`今天跌破 ${trig2.lines.map(x=>x+"MA").join("、")}`;r2.d2="被跌破的均線今天高於昨天";r2.d3="跌破前連續 10 個交易日都收在均線之上";}
   }else{r2.d1=r2.d2=r2.d3="缺少均線資料";r2.g1=r2.g2=r2.g3="";r2.far="";}
-  const buyIn=!!(r1.trig||r2.trig);
+  r1.fire=!!r1.trig&&!r1.rs.bad;r2.fire=!!r2.trig&&!r2.rs.bad;
+  const buyIn=r1.fire||r2.fire,ghost=[r1.trig&&r1.rs.bad?"規則一":"",r2.trig&&r2.rs.bad?"規則二":""].filter(Boolean);
   const buy={st:buyIn?"in":"na",r1,r2,lots,
-    reason:buyIn?[r1.trig?`規則一成立：買 ${dkN(r1.trig.K)} Call`:"",r2.trig?`規則二成立：買 ${dkN(r2.trig.K)} Call`:""].filter(Boolean).join("；"):"兩條規則都未成立"};
+    reason:buyIn?[r1.fire?`規則一成立：買 ${dkN(r1.trig.K)} Call`:"",r2.fire?`規則二成立：買 ${dkN(r2.trig.K)} Call`:""].filter(Boolean).join("；"):ghost.length?`${ghost.join("、")}條件成立，但回測不支持，不列入結論`:"兩條規則都未成立"};
 
   const headline=sellIn&&buyIn?"賣方、買方都有進場訊號":sellIn?"賣方進場：賣出勒式":buyIn?"買方進場：買 Call":"觀望，今天不建新倉";
 
@@ -1043,6 +1044,7 @@ function deskHtml(M,opt){
   const cond=(i,title,detail,g,ok,okTxt,noTxt,noCls)=>`<li><span class="dk-no">${i}</span><div class="dk-cb"><span class="dk-ct">${title}</span><span class="dk-cd">${detail}</span>${ok?"":gap(g)}</div><span class="dk-ok ${ok?"y":noCls||"n"}">${ok?okTxt||"符合":noTxt||"未符合"}</span></li>`;
   const fld=(k,v,sub,mute)=>`<div class="dk-f"><span>${k}</span><b class="mono${mute?" mute":""}">${v}</b><span>${sub||""}</span></div>`;
   const lightTxt=x=>x==="red"?"紅燈":"綠燈";
+  const rtag=rs=>rs&&rs.st?`<span class="dk-ok ${rs.bad?"bad":rs.st==="回測支持"?"y":"n"}">${rs.st}</span>`:"";
 
   /* 頁首 */
   const hc=M.health,q=hc&&hc.quotes!=null?Math.round(hc.quotes*100):null,hOk=!hc||(hc.rows>=200&&(hc.quotes==null||hc.quotes>=0.3)&&hc.inst!==false&&hc.spot!==false&&hc.atr!==false);
@@ -1090,8 +1092,8 @@ ${ex?fld("結果",t.status==="closed"?dkS(t.pnl)+" 點":"持有中",t.status==="
 ${fld("每組保證金","約 "+dkN(ps)+" 元",`B 值 ${dkN(M.Bv)}＋權利金`)}${fld("權利金÷保證金",(cr*50/ps*100).toFixed(2)+"%",net<=0?"扣手續費後為負":`扣手續費後 ${(net*50/ps*100).toFixed(2)}%`)}
 ${fld("損益兩平",`${dkN(Kp-cr)} – ${dkN(Kc+cr)}`,"結算落在區間內獲利")}${fld("距現價",`${(+t.k).toFixed(1)} 倍預估波幅`,`Call ${dkPct(Kc,ref)}／Put ${dkPct(Kp,ref)}`)}</div>
 ${net<=0?`<span class="dk-warn">收 ${dkF(cr)} 點，兩邊手續費共 ${dkF(2*M.cost)} 點：權利金低於成本${ex&&t.status==="closed"?`，結算後 ${dkS(t.pnl)} 點`:"，不值得做"}。</span>`:""}`;};
-  const orders=s.tiers.map(t=>t.ok?`<div class="dk-order"><div class="h"><b>${t.name}（${(+t.k).toFixed(1)} 倍）</b>${pill("in")}</div>${ticket(t)}</div>`
-    :`<div class="dk-row"><b>${t.name}（${(+t.k).toFixed(1)} 倍）</b><span class="dk-ok n">無單</span><span>${!s.green?"紅燈不做":t.D==null?"缺少 ATR":`Call ≥ ${dkN(F+t.D)}、Put ≤ ${dkN(F-t.D)}，${t.fit?"報價不足":"皆無掛牌"}`}</span></div>`).join("");
+  const orders=s.tiers.map(t=>t.ok?`<div class="dk-order${t.rs.bad?" ex":""}"><div class="h"><b>${t.name}（${(+t.k).toFixed(1)} 倍）</b>${t.rs.bad?`${rtag(t.rs)}<span>有單，但${t.rs.st}，不列入結論</span>`:pill("in")}</div>${ticket(t)}</div>`
+    :`<div class="dk-row"><b>${t.name}（${(+t.k).toFixed(1)} 倍）</b><span class="dk-ok n">無單</span>${rtag(t.rs)}<span>${!s.green?"紅燈不做":t.D==null?"缺少 ATR":`Call ≥ ${dkN(F+t.D)}、Put ≤ ${dkN(F-t.D)}，${t.fit?"報價不足":"皆無掛牌"}`}</span></div>`).join("");
   const pv=s.prev,prevH=pv?`<div class="dk-order ex"><div class="h"><b>進場時的樣子</b><span>以上一筆實際訊號為例：${pv.date.slice(5).replace("-","/")} 標準，${pv.code}，${pv.exp.slice(5).replace("-","/")} 結算，當時現價 ${dkN(pv.F)}</span></div>${ticket(pv,true)}</div>`:"";
   const vr=s.vrp,sk=s.skew;
   const sellBody=`<div class="dk-h3"><h3>建倉條件（必須全部符合）</h3>${cnt(sMet,2)}</div>
@@ -1108,16 +1110,19 @@ ${cond("B","Put 偏斜不在近 60 日高檔",sk?`第 ${sk.pct} 百分位，${sk
   const r1=b.r1,r2=b.r2,one=px=>cfg&&px?Math.max(0,Math.floor(cfg.cap*cfg.loss/100/(px*50))):null;
   const bt1=t=>`<div class="dk-grid">${fld("買 Call",dkN(t.K),`賣價 ${dkF(t.px)} 點`)}${fld("建議口數",one(t.px)!=null?one(t.px)+" 口":"—",one(t.px)==null?"需先設定資金":one(t.px)===0?"一口就超過單筆虧損上限":"依部位設定",one(t.px)==null)}${fld("最大虧損",dkN((t.px+M.cost)*50)+" 元／口","權利金＋手續費")}${fld("損益兩平",dkN(t.K+t.px+M.cost),`距現價 ${dkPct(t.K+t.px+M.cost,F)}`)}</div>`;
   const r2conds=`<ol class="dk-conds">${cond(1,"今天收盤跌破 30／60／100MA 其中一條",r2.d1,r2.g1,r2.c1)}${cond(2,"被跌破的均線今天高於昨天（上揚）",r2.d2,r2.g2,r2.c2)}${cond(3,"前 10 個交易日都收在該均線之上（首次跌破）",r2.d3,r2.g3,r2.c3)}</ol><span class="dk-perf">規則實績：${r2.rs.txt}${r2.rs.st?`（${r2.rs.st}）`:""}</span>`;
-  const r2H=r2.met===0&&!r2.trig?`<details class="dk-fold2"><summary><span class="pm" aria-hidden="true"></span><b>規則二：首次跌破上揚均線 → 買價外 1% Call</b>${cnt(0,3)}<span class="far">距離成立很遠${r2.far?"："+r2.far:""}。點開看三個條件。</span></summary><div>${r2conds}</div></details>`
-    :`<div class="dk-h3"><h3>規則二：首次跌破上揚均線 → 買價外 1% Call</h3>${cnt(r2.met,3)}</div>${r2conds}`;
-  const bOrders=[r1.trig?`<div class="dk-order"><div class="h"><b>規則一：買價平 Call</b>${pill("in")}</div>${bt1(r1.trig)}</div>`:"",r2.trig?`<div class="dk-order"><div class="h"><b>規則二：買價外 1% Call（跌破 ${r2.trig.lines.map(x=>x+"MA").join("、")}）</b>${pill("in")}</div>${bt1(r2.trig)}</div>`:""].join("");
-  const buyBody=`<div class="dk-h3"><h3>規則一：紅燈＋當日下跌 → 買價平 Call</h3>${cnt(r1.met,2)}</div>
-<ol class="dk-conds">${cond(1,"燈號是紅燈",`今天是${lightTxt(M.dayLight)}`,r1.gap1,r1.c1)}${cond(2,"當日收跌",`台指期當日 ${dkS(M.ret,2)}%`,"需當日收跌。",r1.c2)}</ol>
-<span class="dk-perf">規則實績：${r1.rs.txt}${r1.rs.st?`（${r1.rs.st}）`:""}</span>
-${r2H}<div class="dk-h3"><h3>今日交易單</h3></div>${bOrders||`<span class="dk-perf">沒有訊號。成立時顯示：買哪個履約價的 Call、賣價、建議口數、最大虧損（＝權利金＋手續費）、損益兩平點。</span>`}`;
+  const badNote=r=>`${r.trig?"今天條件成立，但":""}${r.rs.st}，不列入今日結論；點開看條件與實績。`;
+  const r2H=r2.rs.bad||(r2.met===0&&!r2.trig)?`<details class="dk-fold2"><summary><span class="pm" aria-hidden="true"></span><b>規則二：首次跌破上揚均線 → 買價外 1% Call</b>${cnt(r2.met,3)}${rtag(r2.rs)}<span class="far">${r2.rs.bad?badNote(r2):`距離成立很遠${r2.far?"："+r2.far:""}。點開看三個條件。`}</span></summary><div>${r2conds}</div></details>`
+    :`<div class="dk-h3"><h3>規則二：首次跌破上揚均線 → 買價外 1% Call</h3>${cnt(r2.met,3)}${rtag(r2.rs)}</div>${r2conds}`;
+  const bOrders=[r1.fire?`<div class="dk-order"><div class="h"><b>規則一：買價平 Call</b>${pill("in")}</div>${bt1(r1.trig)}</div>`:"",r2.fire?`<div class="dk-order"><div class="h"><b>規則二：買價外 1% Call（跌破 ${r2.trig.lines.map(x=>x+"MA").join("、")}）</b>${pill("in")}</div>${bt1(r2.trig)}</div>`:""].join("");
+  const r1conds=`<ol class="dk-conds">${cond(1,"燈號是紅燈",`今天是${lightTxt(M.dayLight)}`,r1.gap1,r1.c1)}${cond(2,"當日收跌",`台指期當日 ${dkS(M.ret,2)}%`,"需當日收跌。",r1.c2)}</ol>
+<span class="dk-perf">規則實績：${r1.rs.txt}${r1.rs.st?`（${r1.rs.st}）`:""}</span>`;
+  const r1H=r1.rs.bad?`<details class="dk-fold2"><summary><span class="pm" aria-hidden="true"></span><b>規則一：紅燈＋當日下跌 → 買價平 Call</b>${cnt(r1.met,2)}${rtag(r1.rs)}<span class="far">${badNote(r1)}</span></summary><div>${r1conds}</div></details>`
+    :`<div class="dk-h3"><h3>規則一：紅燈＋當日下跌 → 買價平 Call</h3>${cnt(r1.met,2)}${rtag(r1.rs)}</div>${r1conds}`;
+  const buyBody=`${r1H}
+${r2H}<div class="dk-h3"><h3>今日交易單</h3></div>${bOrders||`<span class="dk-perf">沒有列入結論的訊號。成立時顯示：買哪個履約價的 Call、賣價、建議口數、最大虧損（＝權利金＋手續費）、損益兩平點。</span>`}`;
   const card=(cls,title,sub,st,meta,body,open)=>`<details class="dk-card dk-side ${cls}"${open?" open":""}><summary><div class="tl"><h2>${title}</h2><span class="sub">${sub}</span></div><span class="dk-st lg ${st}">今天：${DK_ST[st]}</span><span class="meta">${meta}</span></summary><div class="bd">${body}</div></details>`;
   const sides=`<section class="dk-two">${card("sell","賣方","賣出勒式，持有到結算",s.st,`${sMet}／2 符合${sellGap?"｜"+sellGap:""}`,sellBody,!nar||s.st==="in")}
-${card("buy","買方","兩條規則各自獨立，任一條全部符合就進場",b.st,`規則一 ${r1.met}／2、規則二 ${r2.met}／3 符合`,buyBody,!nar||b.st==="in")}</section>`;
+${card("buy","買方","兩條規則各自獨立；回測不支持的規則不列入結論",b.st,`規則一 ${r1.met}／2、規則二 ${r2.met}／3 符合`,buyBody,!nar||b.st==="in")}</section>`;
 
   /* 關鍵價位 */
   const K=M.levels,all=K.lv.slice().sort((x,y)=>y.v-x.v);

@@ -838,7 +838,7 @@ function dkRuleStat(B,pp,key){
     else if(!r.first||!r.second||r.first.avg<=0||r.second.avg<=0)st="\u56de\u6e2c\u524d\u5f8c\u6bb5\u4e0d\u4e00\u81f4";
     else if(ln>=10&&la<f.avg-2*f.sd/Math.sqrt(ln))st="\u5be6\u7e3e\u660e\u986f\u843d\u5f8c\uff0c\u66ab\u505c\u53c3\u8003";
     else st=L&&L.closed&&L.total<0?"\u56de\u6e2c\u652f\u6301\uff0c\u4f46\u5be6\u7e3e\u504f\u5f31":"\u56de\u6e2c\u652f\u6301";}
-  return {L,st,txt:L&&L.traded?`${L.traded} \u7b46${L.win!=null&&L.closed>=10?`\u3001\u52dd\u7387 ${(L.win*100).toFixed(1)}%`:""}\u3001\u7d2f\u8a08 ${dkS(L.total)} \u9ede`:"\u5c1a\u7121\u5be6\u7e3e"};
+  return {L,st,bad:st==="\u56de\u6e2c\u4e0d\u652f\u6301"||st.indexOf("\u66ab\u505c\u53c3\u8003")>=0,txt:L&&L.traded?`${L.traded} \u7b46${L.win!=null&&L.closed>=10?`\u3001\u52dd\u7387 ${(L.win*100).toFixed(1)}%`:""}\u3001\u7d2f\u8a08 ${dkS(L.total)} \u9ede`:"\u5c1a\u7121\u5be6\u7e3e"};
 }
 
 function deskModel(c){
@@ -864,16 +864,16 @@ function deskModel(c){
     if(s.ok){const perSet=Bv+s.credit*50,L=lots[s.name];
       Object.assign(o,{Kc:s.c.K,Kp:s.p.K,pc:qp(s.c,"sell"),pp:qp(s.p,"sell"),lc:qlbl(s.c,"sell"),lp:qlbl(s.p,"sell"),credit:s.credit,perSet,lots:L?L.lots:null,net:s.credit-2*cost});}
     return o;});
-  const sellIn=tiers.some(t=>t.ok),fit=tiers.some(t=>t.fit);
+  const good=tiers.filter(t=>t.ok&&!t.rs.bad),sellIn=good.length>0,fit=tiers.some(t=>t.fit);
   const sell={st:sellIn?"in":"no",green:!red,fit,tiers,Kmax,Kmin,room,
-    reason:sellIn?tiers.filter(t=>t.ok).map(t=>`${t.name}\uff1a\u8ce3 ${dkN(t.Kc)} Call\uff0b${dkN(t.Kp)} Put\uff0c\u6536 ${dkF(t.credit)} \u9ede`).join("\uff1b")
-      :red?"\u7d05\u71c8\uff0c\u8ce3\u65b9\u4e0d\u505a":!E?"\u7f3a\u5c11 ATR \u8cc7\u6599\uff0c\u7121\u6cd5\u8a08\u7b97\u5b89\u5168\u8ddd\u96e2":"\u5b89\u5168\u5c65\u7d04\u50f9\u8d85\u51fa\u639b\u724c\u7bc4\u570d\uff0c\u7121\u55ae\u53ef\u4e0b"};
+    reason:sellIn?good.map(t=>`${t.name}\uff1a\u8ce3 ${dkN(t.Kc)} Call\uff0b${dkN(t.Kp)} Put\uff0c\u6536 ${dkF(t.credit)} \u9ede`).join("\uff1b")
+      :red?"\u7d05\u71c8\uff0c\u8ce3\u65b9\u4e0d\u505a":!E?"\u7f3a\u5c11 ATR \u8cc7\u6599\uff0c\u7121\u6cd5\u8a08\u7b97\u5b89\u5168\u8ddd\u96e2":tiers.some(t=>t.ok)?"\u6709\u55ae\u7684\u7d1a\u5225\u56de\u6e2c\u4e0d\u652f\u6301\uff0c\u4e0d\u5217\u5165\u7d50\u8ad6":"\u5b89\u5168\u5c65\u7d04\u50f9\u8d85\u51fa\u639b\u724c\u7bc4\u570d\uff0c\u7121\u55ae\u53ef\u4e0b"};
   const vol=bt.vol||{};
   sell.vrp=vol.vrp!=null?{v:vol.vrp*100,iv:vol.iv30*100,rv:vol.rv20*100}:null;
   sell.skew=vol.skewPct!=null?{pct:Math.round(vol.skewPct*100),hi:vol.skewPct>=0.8}:null;
   /* \u4e0a\u4e00\u7b46\u8ce3\u65b9\u5be6\u969b\u8a0a\u865f\uff08\u4eca\u5929\u6c92\u6709\u55ae\u6642\u7576\u4f5c\u300c\u9032\u5834\u6642\u7684\u6a23\u5b50\u300d\uff09 */
   sell.prev=null;
-  if(!sellIn&&paper&&paper.recent){const e=paper.recent.filter(x=>x.tier==="\u6a19\u6e96"&&x.status!=="skip"&&x.Kc&&x.Kp).slice(-1)[0];
+  if(!tiers.some(t=>t.ok)&&paper&&paper.recent){const e=paper.recent.filter(x=>x.tier==="\u6a19\u6e96"&&x.status!=="skip"&&x.Kc&&x.Kp).slice(-1)[0];
     if(e)sell.prev={...e,perSet:Bv+e.credit*50,net:e.credit-2*cost};}
 
   /* \u8cb7\u65b9 \u898f\u5247\u4e00\uff1a\u7d05\u71c8\uff0b\u7576\u65e5\u4e0b\u8dcc \u2192 \u8cb7\u50f9\u5e73 Call */
@@ -902,9 +902,10 @@ function deskModel(c){
     r2.far=r2.met===0?(r2.g1||"").replace(/\u3002$/,""):"";
     if(trig2){r2.d1=`\u4eca\u5929\u8dcc\u7834 ${trig2.lines.map(x=>x+"MA").join("\u3001")}`;r2.d2="\u88ab\u8dcc\u7834\u7684\u5747\u7dda\u4eca\u5929\u9ad8\u65bc\u6628\u5929";r2.d3="\u8dcc\u7834\u524d\u9023\u7e8c 10 \u500b\u4ea4\u6613\u65e5\u90fd\u6536\u5728\u5747\u7dda\u4e4b\u4e0a";}
   }else{r2.d1=r2.d2=r2.d3="\u7f3a\u5c11\u5747\u7dda\u8cc7\u6599";r2.g1=r2.g2=r2.g3="";r2.far="";}
-  const buyIn=!!(r1.trig||r2.trig);
+  r1.fire=!!r1.trig&&!r1.rs.bad;r2.fire=!!r2.trig&&!r2.rs.bad;
+  const buyIn=r1.fire||r2.fire,ghost=[r1.trig&&r1.rs.bad?"\u898f\u5247\u4e00":"",r2.trig&&r2.rs.bad?"\u898f\u5247\u4e8c":""].filter(Boolean);
   const buy={st:buyIn?"in":"na",r1,r2,lots,
-    reason:buyIn?[r1.trig?`\u898f\u5247\u4e00\u6210\u7acb\uff1a\u8cb7 ${dkN(r1.trig.K)} Call`:"",r2.trig?`\u898f\u5247\u4e8c\u6210\u7acb\uff1a\u8cb7 ${dkN(r2.trig.K)} Call`:""].filter(Boolean).join("\uff1b"):"\u5169\u689d\u898f\u5247\u90fd\u672a\u6210\u7acb"};
+    reason:buyIn?[r1.fire?`\u898f\u5247\u4e00\u6210\u7acb\uff1a\u8cb7 ${dkN(r1.trig.K)} Call`:"",r2.fire?`\u898f\u5247\u4e8c\u6210\u7acb\uff1a\u8cb7 ${dkN(r2.trig.K)} Call`:""].filter(Boolean).join("\uff1b"):ghost.length?`${ghost.join("\u3001")}\u689d\u4ef6\u6210\u7acb\uff0c\u4f46\u56de\u6e2c\u4e0d\u652f\u6301\uff0c\u4e0d\u5217\u5165\u7d50\u8ad6`:"\u5169\u689d\u898f\u5247\u90fd\u672a\u6210\u7acb"};
 
   const headline=sellIn&&buyIn?"\u8ce3\u65b9\u3001\u8cb7\u65b9\u90fd\u6709\u9032\u5834\u8a0a\u865f":sellIn?"\u8ce3\u65b9\u9032\u5834\uff1a\u8ce3\u51fa\u52d2\u5f0f":buyIn?"\u8cb7\u65b9\u9032\u5834\uff1a\u8cb7 Call":"\u89c0\u671b\uff0c\u4eca\u5929\u4e0d\u5efa\u65b0\u5009";
 
@@ -965,6 +966,7 @@ function deskHtml(M,opt){
   const cond=(i,title,detail,g,ok,okTxt,noTxt,noCls)=>`<li><span class="dk-no">${i}</span><div class="dk-cb"><span class="dk-ct">${title}</span><span class="dk-cd">${detail}</span>${ok?"":gap(g)}</div><span class="dk-ok ${ok?"y":noCls||"n"}">${ok?okTxt||"\u7b26\u5408":noTxt||"\u672a\u7b26\u5408"}</span></li>`;
   const fld=(k,v,sub,mute)=>`<div class="dk-f"><span>${k}</span><b class="mono${mute?" mute":""}">${v}</b><span>${sub||""}</span></div>`;
   const lightTxt=x=>x==="red"?"\u7d05\u71c8":"\u7da0\u71c8";
+  const rtag=rs=>rs&&rs.st?`<span class="dk-ok ${rs.bad?"bad":rs.st==="\u56de\u6e2c\u652f\u6301"?"y":"n"}">${rs.st}</span>`:"";
 
   /* \u9801\u9996 */
   const hc=M.health,q=hc&&hc.quotes!=null?Math.round(hc.quotes*100):null,hOk=!hc||(hc.rows>=200&&(hc.quotes==null||hc.quotes>=0.3)&&hc.inst!==false&&hc.spot!==false&&hc.atr!==false);
@@ -1012,8 +1014,8 @@ ${ex?fld("\u7d50\u679c",t.status==="closed"?dkS(t.pnl)+" \u9ede":"\u6301\u6709\u
 ${fld("\u6bcf\u7d44\u4fdd\u8b49\u91d1","\u7d04 "+dkN(ps)+" \u5143",`B \u503c ${dkN(M.Bv)}\uff0b\u6b0a\u5229\u91d1`)}${fld("\u6b0a\u5229\u91d1\u00f7\u4fdd\u8b49\u91d1",(cr*50/ps*100).toFixed(2)+"%",net<=0?"\u6263\u624b\u7e8c\u8cbb\u5f8c\u70ba\u8ca0":`\u6263\u624b\u7e8c\u8cbb\u5f8c ${(net*50/ps*100).toFixed(2)}%`)}
 ${fld("\u640d\u76ca\u5169\u5e73",`${dkN(Kp-cr)} \u2013 ${dkN(Kc+cr)}`,"\u7d50\u7b97\u843d\u5728\u5340\u9593\u5167\u7372\u5229")}${fld("\u8ddd\u73fe\u50f9",`${(+t.k).toFixed(1)} \u500d\u9810\u4f30\u6ce2\u5e45`,`Call ${dkPct(Kc,ref)}\uff0fPut ${dkPct(Kp,ref)}`)}</div>
 ${net<=0?`<span class="dk-warn">\u6536 ${dkF(cr)} \u9ede\uff0c\u5169\u908a\u624b\u7e8c\u8cbb\u5171 ${dkF(2*M.cost)} \u9ede\uff1a\u6b0a\u5229\u91d1\u4f4e\u65bc\u6210\u672c${ex&&t.status==="closed"?`\uff0c\u7d50\u7b97\u5f8c ${dkS(t.pnl)} \u9ede`:"\uff0c\u4e0d\u503c\u5f97\u505a"}\u3002</span>`:""}`;};
-  const orders=s.tiers.map(t=>t.ok?`<div class="dk-order"><div class="h"><b>${t.name}\uff08${(+t.k).toFixed(1)} \u500d\uff09</b>${pill("in")}</div>${ticket(t)}</div>`
-    :`<div class="dk-row"><b>${t.name}\uff08${(+t.k).toFixed(1)} \u500d\uff09</b><span class="dk-ok n">\u7121\u55ae</span><span>${!s.green?"\u7d05\u71c8\u4e0d\u505a":t.D==null?"\u7f3a\u5c11 ATR":`Call \u2265 ${dkN(F+t.D)}\u3001Put \u2264 ${dkN(F-t.D)}\uff0c${t.fit?"\u5831\u50f9\u4e0d\u8db3":"\u7686\u7121\u639b\u724c"}`}</span></div>`).join("");
+  const orders=s.tiers.map(t=>t.ok?`<div class="dk-order${t.rs.bad?" ex":""}"><div class="h"><b>${t.name}\uff08${(+t.k).toFixed(1)} \u500d\uff09</b>${t.rs.bad?`${rtag(t.rs)}<span>\u6709\u55ae\uff0c\u4f46${t.rs.st}\uff0c\u4e0d\u5217\u5165\u7d50\u8ad6</span>`:pill("in")}</div>${ticket(t)}</div>`
+    :`<div class="dk-row"><b>${t.name}\uff08${(+t.k).toFixed(1)} \u500d\uff09</b><span class="dk-ok n">\u7121\u55ae</span>${rtag(t.rs)}<span>${!s.green?"\u7d05\u71c8\u4e0d\u505a":t.D==null?"\u7f3a\u5c11 ATR":`Call \u2265 ${dkN(F+t.D)}\u3001Put \u2264 ${dkN(F-t.D)}\uff0c${t.fit?"\u5831\u50f9\u4e0d\u8db3":"\u7686\u7121\u639b\u724c"}`}</span></div>`).join("");
   const pv=s.prev,prevH=pv?`<div class="dk-order ex"><div class="h"><b>\u9032\u5834\u6642\u7684\u6a23\u5b50</b><span>\u4ee5\u4e0a\u4e00\u7b46\u5be6\u969b\u8a0a\u865f\u70ba\u4f8b\uff1a${pv.date.slice(5).replace("-","/")} \u6a19\u6e96\uff0c${pv.code}\uff0c${pv.exp.slice(5).replace("-","/")} \u7d50\u7b97\uff0c\u7576\u6642\u73fe\u50f9 ${dkN(pv.F)}</span></div>${ticket(pv,true)}</div>`:"";
   const vr=s.vrp,sk=s.skew;
   const sellBody=`<div class="dk-h3"><h3>\u5efa\u5009\u689d\u4ef6\uff08\u5fc5\u9808\u5168\u90e8\u7b26\u5408\uff09</h3>${cnt(sMet,2)}</div>
@@ -1030,16 +1032,19 @@ ${cond("B","Put \u504f\u659c\u4e0d\u5728\u8fd1 60 \u65e5\u9ad8\u6a94",sk?`\u7b2c
   const r1=b.r1,r2=b.r2,one=px=>cfg&&px?Math.max(0,Math.floor(cfg.cap*cfg.loss/100/(px*50))):null;
   const bt1=t=>`<div class="dk-grid">${fld("\u8cb7 Call",dkN(t.K),`\u8ce3\u50f9 ${dkF(t.px)} \u9ede`)}${fld("\u5efa\u8b70\u53e3\u6578",one(t.px)!=null?one(t.px)+" \u53e3":"\u2014",one(t.px)==null?"\u9700\u5148\u8a2d\u5b9a\u8cc7\u91d1":one(t.px)===0?"\u4e00\u53e3\u5c31\u8d85\u904e\u55ae\u7b46\u8667\u640d\u4e0a\u9650":"\u4f9d\u90e8\u4f4d\u8a2d\u5b9a",one(t.px)==null)}${fld("\u6700\u5927\u8667\u640d",dkN((t.px+M.cost)*50)+" \u5143\uff0f\u53e3","\u6b0a\u5229\u91d1\uff0b\u624b\u7e8c\u8cbb")}${fld("\u640d\u76ca\u5169\u5e73",dkN(t.K+t.px+M.cost),`\u8ddd\u73fe\u50f9 ${dkPct(t.K+t.px+M.cost,F)}`)}</div>`;
   const r2conds=`<ol class="dk-conds">${cond(1,"\u4eca\u5929\u6536\u76e4\u8dcc\u7834 30\uff0f60\uff0f100MA \u5176\u4e2d\u4e00\u689d",r2.d1,r2.g1,r2.c1)}${cond(2,"\u88ab\u8dcc\u7834\u7684\u5747\u7dda\u4eca\u5929\u9ad8\u65bc\u6628\u5929\uff08\u4e0a\u63da\uff09",r2.d2,r2.g2,r2.c2)}${cond(3,"\u524d 10 \u500b\u4ea4\u6613\u65e5\u90fd\u6536\u5728\u8a72\u5747\u7dda\u4e4b\u4e0a\uff08\u9996\u6b21\u8dcc\u7834\uff09",r2.d3,r2.g3,r2.c3)}</ol><span class="dk-perf">\u898f\u5247\u5be6\u7e3e\uff1a${r2.rs.txt}${r2.rs.st?`\uff08${r2.rs.st}\uff09`:""}</span>`;
-  const r2H=r2.met===0&&!r2.trig?`<details class="dk-fold2"><summary><span class="pm" aria-hidden="true"></span><b>\u898f\u5247\u4e8c\uff1a\u9996\u6b21\u8dcc\u7834\u4e0a\u63da\u5747\u7dda \u2192 \u8cb7\u50f9\u5916 1% Call</b>${cnt(0,3)}<span class="far">\u8ddd\u96e2\u6210\u7acb\u5f88\u9060${r2.far?"\uff1a"+r2.far:""}\u3002\u9ede\u958b\u770b\u4e09\u500b\u689d\u4ef6\u3002</span></summary><div>${r2conds}</div></details>`
-    :`<div class="dk-h3"><h3>\u898f\u5247\u4e8c\uff1a\u9996\u6b21\u8dcc\u7834\u4e0a\u63da\u5747\u7dda \u2192 \u8cb7\u50f9\u5916 1% Call</h3>${cnt(r2.met,3)}</div>${r2conds}`;
-  const bOrders=[r1.trig?`<div class="dk-order"><div class="h"><b>\u898f\u5247\u4e00\uff1a\u8cb7\u50f9\u5e73 Call</b>${pill("in")}</div>${bt1(r1.trig)}</div>`:"",r2.trig?`<div class="dk-order"><div class="h"><b>\u898f\u5247\u4e8c\uff1a\u8cb7\u50f9\u5916 1% Call\uff08\u8dcc\u7834 ${r2.trig.lines.map(x=>x+"MA").join("\u3001")}\uff09</b>${pill("in")}</div>${bt1(r2.trig)}</div>`:""].join("");
-  const buyBody=`<div class="dk-h3"><h3>\u898f\u5247\u4e00\uff1a\u7d05\u71c8\uff0b\u7576\u65e5\u4e0b\u8dcc \u2192 \u8cb7\u50f9\u5e73 Call</h3>${cnt(r1.met,2)}</div>
-<ol class="dk-conds">${cond(1,"\u71c8\u865f\u662f\u7d05\u71c8",`\u4eca\u5929\u662f${lightTxt(M.dayLight)}`,r1.gap1,r1.c1)}${cond(2,"\u7576\u65e5\u6536\u8dcc",`\u53f0\u6307\u671f\u7576\u65e5 ${dkS(M.ret,2)}%`,"\u9700\u7576\u65e5\u6536\u8dcc\u3002",r1.c2)}</ol>
-<span class="dk-perf">\u898f\u5247\u5be6\u7e3e\uff1a${r1.rs.txt}${r1.rs.st?`\uff08${r1.rs.st}\uff09`:""}</span>
-${r2H}<div class="dk-h3"><h3>\u4eca\u65e5\u4ea4\u6613\u55ae</h3></div>${bOrders||`<span class="dk-perf">\u6c92\u6709\u8a0a\u865f\u3002\u6210\u7acb\u6642\u986f\u793a\uff1a\u8cb7\u54ea\u500b\u5c65\u7d04\u50f9\u7684 Call\u3001\u8ce3\u50f9\u3001\u5efa\u8b70\u53e3\u6578\u3001\u6700\u5927\u8667\u640d\uff08\uff1d\u6b0a\u5229\u91d1\uff0b\u624b\u7e8c\u8cbb\uff09\u3001\u640d\u76ca\u5169\u5e73\u9ede\u3002</span>`}`;
+  const badNote=r=>`${r.trig?"\u4eca\u5929\u689d\u4ef6\u6210\u7acb\uff0c\u4f46":""}${r.rs.st}\uff0c\u4e0d\u5217\u5165\u4eca\u65e5\u7d50\u8ad6\uff1b\u9ede\u958b\u770b\u689d\u4ef6\u8207\u5be6\u7e3e\u3002`;
+  const r2H=r2.rs.bad||(r2.met===0&&!r2.trig)?`<details class="dk-fold2"><summary><span class="pm" aria-hidden="true"></span><b>\u898f\u5247\u4e8c\uff1a\u9996\u6b21\u8dcc\u7834\u4e0a\u63da\u5747\u7dda \u2192 \u8cb7\u50f9\u5916 1% Call</b>${cnt(r2.met,3)}${rtag(r2.rs)}<span class="far">${r2.rs.bad?badNote(r2):`\u8ddd\u96e2\u6210\u7acb\u5f88\u9060${r2.far?"\uff1a"+r2.far:""}\u3002\u9ede\u958b\u770b\u4e09\u500b\u689d\u4ef6\u3002`}</span></summary><div>${r2conds}</div></details>`
+    :`<div class="dk-h3"><h3>\u898f\u5247\u4e8c\uff1a\u9996\u6b21\u8dcc\u7834\u4e0a\u63da\u5747\u7dda \u2192 \u8cb7\u50f9\u5916 1% Call</h3>${cnt(r2.met,3)}${rtag(r2.rs)}</div>${r2conds}`;
+  const bOrders=[r1.fire?`<div class="dk-order"><div class="h"><b>\u898f\u5247\u4e00\uff1a\u8cb7\u50f9\u5e73 Call</b>${pill("in")}</div>${bt1(r1.trig)}</div>`:"",r2.fire?`<div class="dk-order"><div class="h"><b>\u898f\u5247\u4e8c\uff1a\u8cb7\u50f9\u5916 1% Call\uff08\u8dcc\u7834 ${r2.trig.lines.map(x=>x+"MA").join("\u3001")}\uff09</b>${pill("in")}</div>${bt1(r2.trig)}</div>`:""].join("");
+  const r1conds=`<ol class="dk-conds">${cond(1,"\u71c8\u865f\u662f\u7d05\u71c8",`\u4eca\u5929\u662f${lightTxt(M.dayLight)}`,r1.gap1,r1.c1)}${cond(2,"\u7576\u65e5\u6536\u8dcc",`\u53f0\u6307\u671f\u7576\u65e5 ${dkS(M.ret,2)}%`,"\u9700\u7576\u65e5\u6536\u8dcc\u3002",r1.c2)}</ol>
+<span class="dk-perf">\u898f\u5247\u5be6\u7e3e\uff1a${r1.rs.txt}${r1.rs.st?`\uff08${r1.rs.st}\uff09`:""}</span>`;
+  const r1H=r1.rs.bad?`<details class="dk-fold2"><summary><span class="pm" aria-hidden="true"></span><b>\u898f\u5247\u4e00\uff1a\u7d05\u71c8\uff0b\u7576\u65e5\u4e0b\u8dcc \u2192 \u8cb7\u50f9\u5e73 Call</b>${cnt(r1.met,2)}${rtag(r1.rs)}<span class="far">${badNote(r1)}</span></summary><div>${r1conds}</div></details>`
+    :`<div class="dk-h3"><h3>\u898f\u5247\u4e00\uff1a\u7d05\u71c8\uff0b\u7576\u65e5\u4e0b\u8dcc \u2192 \u8cb7\u50f9\u5e73 Call</h3>${cnt(r1.met,2)}${rtag(r1.rs)}</div>${r1conds}`;
+  const buyBody=`${r1H}
+${r2H}<div class="dk-h3"><h3>\u4eca\u65e5\u4ea4\u6613\u55ae</h3></div>${bOrders||`<span class="dk-perf">\u6c92\u6709\u5217\u5165\u7d50\u8ad6\u7684\u8a0a\u865f\u3002\u6210\u7acb\u6642\u986f\u793a\uff1a\u8cb7\u54ea\u500b\u5c65\u7d04\u50f9\u7684 Call\u3001\u8ce3\u50f9\u3001\u5efa\u8b70\u53e3\u6578\u3001\u6700\u5927\u8667\u640d\uff08\uff1d\u6b0a\u5229\u91d1\uff0b\u624b\u7e8c\u8cbb\uff09\u3001\u640d\u76ca\u5169\u5e73\u9ede\u3002</span>`}`;
   const card=(cls,title,sub,st,meta,body,open)=>`<details class="dk-card dk-side ${cls}"${open?" open":""}><summary><div class="tl"><h2>${title}</h2><span class="sub">${sub}</span></div><span class="dk-st lg ${st}">\u4eca\u5929\uff1a${DK_ST[st]}</span><span class="meta">${meta}</span></summary><div class="bd">${body}</div></details>`;
   const sides=`<section class="dk-two">${card("sell","\u8ce3\u65b9","\u8ce3\u51fa\u52d2\u5f0f\uff0c\u6301\u6709\u5230\u7d50\u7b97",s.st,`${sMet}\uff0f2 \u7b26\u5408${sellGap?"\uff5c"+sellGap:""}`,sellBody,!nar||s.st==="in")}
-${card("buy","\u8cb7\u65b9","\u5169\u689d\u898f\u5247\u5404\u81ea\u7368\u7acb\uff0c\u4efb\u4e00\u689d\u5168\u90e8\u7b26\u5408\u5c31\u9032\u5834",b.st,`\u898f\u5247\u4e00 ${r1.met}\uff0f2\u3001\u898f\u5247\u4e8c ${r2.met}\uff0f3 \u7b26\u5408`,buyBody,!nar||b.st==="in")}</section>`;
+${card("buy","\u8cb7\u65b9","\u5169\u689d\u898f\u5247\u5404\u81ea\u7368\u7acb\uff1b\u56de\u6e2c\u4e0d\u652f\u6301\u7684\u898f\u5247\u4e0d\u5217\u5165\u7d50\u8ad6",b.st,`\u898f\u5247\u4e00 ${r1.met}\uff0f2\u3001\u898f\u5247\u4e8c ${r2.met}\uff0f3 \u7b26\u5408`,buyBody,!nar||b.st==="in")}</section>`;
 
   /* \u95dc\u9375\u50f9\u4f4d */
   const K=M.levels,all=K.lv.slice().sort((x,y)=>y.v-x.v);
