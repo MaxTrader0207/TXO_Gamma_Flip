@@ -1,7 +1,7 @@
-<title>TXO Gamma Flip 手機版</title>
+<title>TXO Gamma Flip 交易台手機版</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Saira+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Mono:wght@500;600&family=Saira+Condensed:wght@600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 /* Layout: 手機單欄 — 置頂體制列 → 主卡（Flip 大字）→ 價位梯 → 區塊分頁（小結＋操作）→ 曲線 → 走勢 → 到期開關 → 設定 */
@@ -28,8 +28,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
   padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bar h1{font-family:var(--f-display);font-size:21px;margin:0;line-height:1.1;letter-spacing:.02em}
+.bar h1{font-family:var(--f-body);font-weight:700;font-size:17px;margin:0;line-height:1.1;letter-spacing:.02em}
 .bar .date{font-size:12px;color:var(--muted)}
+.barst{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 6px;font-size:12px;color:var(--muted)}
+.barst .lt{width:10px;height:10px;border-radius:50%;background:var(--muted)}.barst .lt.green{background:var(--pos)}.barst .lt.red{background:var(--neg)}
 .pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--chip)}
 .pill.pos{color:var(--pos);background:color-mix(in srgb,var(--pos) 16%,transparent)}
 .pill.neg{color:var(--neg);background:color-mix(in srgb,var(--neg) 16%,transparent)}
@@ -171,16 +173,18 @@ table.mini th{color:var(--muted);font-weight:500}
 
 <header class="bar">
   <div class="bar-in">
-    <div><h1>TXO Gamma Flip</h1><div id="barDate" class="date">讀取每日資料中…</div></div>
-    <span id="barPill" class="pill">—</span>
+    <div><h1>台指期 Gamma Flip</h1><div id="barDate" class="date">讀取每日資料中…</div></div>
+    <div id="barSt" class="barst" aria-live="polite"></div>
   </div>
 </header>
 
 <main>
   <div id="healthBar" class="health" role="alert" hidden></div>
   <div id="emptyState" class="card empty">每日資料讀取中。資料在交易日 18:21 後自動更新。</div>
-
-  <section id="summaryCard" class="summary" hidden></section>
+  <div id="desk" class="dk dk-m" hidden></div>
+  <section class="rs" id="research" hidden>
+    <div class="rs-hd"><h2>研究與明細</h2><span>預設全部摺疊，需要查證時再展開</span></div>
+    <details id="rsGex"><summary><span class="pm" aria-hidden="true"></span><b>Gamma 曝險分布</b><span class="one" id="rsGexS"></span></summary><div class="rs-bd">
   <section id="heroCard" class="card hero" hidden>
     <div class="lab">合併 Gamma Flip</div>
     <div id="hFlip" class="flip">—</div>
@@ -191,16 +195,21 @@ table.mini th{color:var(--muted);font-weight:500}
       <div class="stat"><div class="k">近 5 日 ATR</div><div id="hAtr" class="v">—</div></div>
     </div>
     <p id="hRead" class="read"></p>
-    <div id="btLight" class="btlight" hidden></div>
     <p id="hDealer" class="note"></p>
   </section>
-
   <section id="ladderCard" class="card" hidden>
     <h2>關鍵價位梯 <small>由高到低，右側為距現價點數</small></h2>
     <ul id="ladder" class="ladder"></ul>
     <div class="legend"><span><i style="background:color-mix(in srgb,var(--pos) 55%,transparent)"></i>Flip 之上（正 Gamma 區）</span><span><i style="background:color-mix(in srgb,var(--neg) 55%,transparent)"></i>Flip 之下（負 Gamma 區）</span></div>
   </section>
-
+  <section id="curveCard" class="card" hidden>
+    <h2>Gamma 曲線 <small>億元／指數每 1%</small></h2>
+    <div class="chartbox"><canvas id="curveChart" aria-label="Gamma 曲線"></canvas></div>
+    <div class="legend"><span><i style="background:var(--all)"></i>合併</span><span><i style="background:var(--wed)"></i>週三</span><span><i style="background:var(--fri)"></i>週五</span><span><i style="background:var(--mon)"></i>月選</span></div>
+    <div class="note">曲線穿越 0 的位置就是 Flip；藍色直線為現價、紫色虛線為合併 Flip。</div>
+  </section>
+    </div></details>
+    <details id="rsExp"><summary><span class="pm" aria-hidden="true"></span><b>各到期別明細</b><span class="one" id="rsExpS"></span></summary><div class="rs-bd">
   <section id="blockCard" class="card" hidden>
     <div class="tabs" role="tablist" aria-label="區塊">
       <button type="button" role="tab" id="tab-W" data-k="W" aria-selected="false"><span class="dot" style="background:var(--wed)"></span>週三</button>
@@ -209,26 +218,6 @@ table.mini th{color:var(--muted);font-weight:500}
     </div>
     <div id="blockBody" role="tabpanel"></div>
   </section>
-
-  <section id="curveCard" class="card" hidden>
-    <h2>Gamma 曲線 <small>億元／指數每 1%</small></h2>
-    <div class="chartbox"><canvas id="curveChart" aria-label="Gamma 曲線"></canvas></div>
-    <div class="legend"><span><i style="background:var(--all)"></i>合併</span><span><i style="background:var(--wed)"></i>週三</span><span><i style="background:var(--fri)"></i>週五</span><span><i style="background:var(--mon)"></i>月選</span></div>
-    <div class="note">曲線穿越 0 的位置就是 Flip；藍色直線為現價、紫色虛線為合併 Flip。</div>
-  </section>
-
-  <section id="histCard" class="card" hidden>
-    <h2>每日 Flip 走勢 <small>近 40 個交易日</small></h2>
-    <div class="chartbox"><canvas id="histChart" aria-label="每日 Flip 走勢"></canvas></div>
-    <div id="histNote" class="note"></div>
-  </section>
-
-  <section id="paperCard" class="card" hidden>
-    <h2>規則總覽與模擬帳本</h2>
-    <div id="boardBody"></div>
-    <div id="paperBody"></div>
-  </section>
-
   <section id="expCard" class="card" hidden>
     <h2>納入的到期 <small>關閉即排除，全部重算</small></h2>
     <div class="chips" role="group" aria-label="快速選擇">
@@ -237,7 +226,25 @@ table.mini th{color:var(--muted);font-weight:500}
     <div id="status" class="status" aria-live="polite"></div>
     <ul id="expList" class="exp"></ul>
   </section>
-
+    </div></details>
+    <details id="rsInst"><summary><span class="pm" aria-hidden="true"></span><b>三大法人選擇權部位</b><span class="one" id="rsInstS"></span></summary><div class="rs-bd">
+  <div id="instBody" class="note">這份資料沒有三大法人部位。</div>
+    </div></details>
+    <details id="rsRules"><summary><span class="pm" aria-hidden="true"></span><b>規則總覽與回測</b><span class="one" id="rsRulesS"></span></summary><div class="rs-bd">
+  <div id="boardBody"></div>
+  <div id="btLight" class="btlight" hidden></div>
+    </div></details>
+    <details id="rsPaper"><summary><span class="pm" aria-hidden="true"></span><b>模擬帳本明細</b><span class="one" id="rsPaperS"></span></summary><div class="rs-bd">
+  <div id="paperBody"></div>
+    </div></details>
+    <details id="rsHist"><summary><span class="pm" aria-hidden="true"></span><b>歷史走勢</b><span class="one" id="rsHistS"></span></summary><div class="rs-bd">
+  <section id="histCard" class="card" hidden>
+    <h2>每日 Flip 走勢 <small>近 40 個交易日</small></h2>
+    <div class="chartbox"><canvas id="histChart" aria-label="每日 Flip 走勢"></canvas></div>
+    <div id="histNote" class="note"></div>
+  </section>
+    </div></details>
+    <details id="rsSrc"><summary><span class="pm" aria-hidden="true"></span><b>資料來源與設定</b><span class="one" id="rsSrcS"></span></summary><div class="rs-bd">
   <section id="setCard" class="card">
     <h2>設定</h2>
     <label class="set" for="signMode">造市商方向假設
@@ -249,6 +256,8 @@ table.mini th{color:var(--muted);font-weight:500}
     </label>
     <input type="hidden" id="rate" value="1.5">
     <input type="hidden" id="ivFallback" value="18">
+  </section>
+    </div></details>
   </section>
 
   <div class="foot">
@@ -308,11 +317,23 @@ function compute(){
 /* ---------- render ---------- */
 let curveChart,histChart,last=null;
 const P=v=>v==null||!isFinite(v)?"—":fmt(v,0);
+let deskM=null;
+function renderDesk(){
+  const el=$("desk");
+  deskM=deskModel({bt:state.bt,F:state.spot,atr:state.atr,rows:state.rows,val:state.val,night:NIGHT,hist:history,paper:state.paper,margin:MARGIN,tradeDate:state.tradeDate,
+    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,oiTotals:state.oiTotals,gen:state.gen});
+  el.hidden=!deskM;
+  if(!deskM){$("barSt").innerHTML="";for(const k of ["Gex","Exp","Inst","Rules","Paper","Hist","Src"])$("rs"+k+"S").textContent="";return;}
+  el.innerHTML=deskHtml(deskM,{narrow:true});deskWire(el,deskM,renderDesk);
+  $("barSt").innerHTML=`<span>賣</span><span class="dk-st sm ${deskM.sell.st}">${DK_ST[deskM.sell.st]}</span><span>買</span><span class="dk-st sm ${deskM.buy.st}">${DK_ST[deskM.buy.st]}</span><span class="lt ${deskM.light}" role="img" aria-label="${deskM.light==="red"?"紅燈":"綠燈"}"></span>`;
+  const sm=deskSummaries(deskM);for(const [k,v] of [["Gex",sm.gex],["Exp",sm.exp],["Inst",sm.inst],["Rules",sm.rules],["Paper",sm.paper],["Hist",sm.hist],["Src",sm.src]])$("rs"+k+"S").textContent=v||"";
+}
 function render(){
-  {const el=$("summaryCard"),pl=state.bt?todayPlan({...state.bt,tradeDate:state.tradeDate},state.spot,state.atr,state.rows,state.val,NIGHT):null,h=summaryHtml(pl,sizeCfg(),MARGIN);
-   el.hidden=!h;el.className="summary "+(pl?pl.light:"");el.innerHTML=h;wireSummary(el,render);}
+  renderDesk();
   {const el=$("healthBar"),h=healthHtml(state.tradeDate,NIGHT,undefined,HEALTH);el.hidden=!h;el.innerHTML=h;}
-  {const h=paperHtml(state.paper,12),b=boardHtml(state.bt?.stats?._board,state.paper);$("paperCard").hidden=!(h||b);$("paperBody").innerHTML=h;$("boardBody").innerHTML=b;}
+  {const h=paperHtml(state.paper,12),b=boardHtml(state.bt?.stats?._board,state.paper);$("rsPaper").hidden=!h;$("rsRules").hidden=!b&&!state.bt;$("paperBody").innerHTML=h;$("boardBody").innerHTML=b;}
+  {const I=state.inst,f=v=>v==null?"—":(v>0?"+":"")+fmt(v,0);$("rsInst").hidden=!I;
+   if(I)$("instBody").innerHTML=`<div class="tablewrap"><table class="inst"><thead><tr><th>身分</th><th>Call 淨額</th><th>Put 淨額</th></tr></thead><tbody>${Object.entries(I).map(([k,d])=>`<tr><td>${k}<small style="display:block;color:var(--muted)">Call 多 ${fmt(d.C?.long,0)}／空 ${fmt(d.C?.short,0)}；Put 多 ${fmt(d.P?.long,0)}／空 ${fmt(d.P?.short,0)}</small></td><td><b>${f(d.C?.net)}</b></td><td><b>${f(d.P?.net)}</b></td></tr>`).join("")}</tbody></table></div><p class="note">單位：口（未平倉）。資料來源：期交所三大法人選擇權買賣權分計。</p>`;}
   {const el=$("btLight"),h=btHtml(state.bt,state.spot,state.atr,state.rows,state.val);el.hidden=!h;el.className="btlight "+(state.bt?.bucket||"");el.innerHTML=h;}
   if(!state.rows.length)return;
   {const d=state.inst&&state.inst["自營商"],w=state.dw,f=v=>(v>0?"+":"")+fmt(v,0),pc=v=>(v>0?"+":"")+fmt(v*100,1)+"%";
@@ -320,11 +341,10 @@ function render(){
   const m=compute();last=m;
   const {S,fl,gNow,hNow,W,sdRef,atr,atrReal,blocks}=m;
   $("emptyState").hidden=true;
-  for(const id of ["heroCard","ladderCard","blockCard","curveCard","histCard","expCard"])$(id).hidden=false;
+  for(const id of ["heroCard","ladderCard","blockCard","curveCard","histCard","expCard"])$(id).hidden=false;$("research").hidden=false;
   const near=fl!==null&&Math.abs(S-fl)<0.5*sdRef;
   const reg=near?"near":gNow>=0?"pos":"neg";
   const regTxt={near:"貼近 Flip",pos:"正 Gamma｜波動壓抑",neg:"負 Gamma｜波動放大"}[reg];
-  $("barPill").className="pill "+reg;$("barPill").textContent=regTxt;
   $("barDate").textContent=`資料日 ${state.tradeDate?state.tradeDate.replace(/-/g,"/"):"—"}｜台指期 ${fmt(S,0)}`;
   const hero=$("heroCard");hero.className="card hero "+reg;
   $("hFlip").textContent=fl===null?"區間內無":fmt(fl,0);
@@ -461,7 +481,7 @@ function applySnapshot(snap){
     return {code,grp:groupOf(code),exp:new Date(y,mo-1,d),K:+K,isCall:cp==="C",px:px==null?NaN:+px,oi:+oi,
       ...(hasQ?{bid:bid==null?null:+bid,ask:ask==null?null:+ask}:{})};});
   const keep=state.tradeDate===snap.tradeDate?state.included:{};
-  state={rows,spot:+snap.F,val:new Date(snap.valuation||snap.tradeDate+"T13:45:00+08:00"),source:"auto",tradeDate:snap.tradeDate,included:keep,atr:+snap.atr5||null,dw:snap.dealerWeights||null,inst:snap.institutional||null,bt:snap.btSignal||null,paper:snap.paper||null};
+  state={rows,spot:+snap.F,val:new Date(snap.valuation||snap.tradeDate+"T13:45:00+08:00"),source:"auto",tradeDate:snap.tradeDate,included:keep,atr:+snap.atr5||null,dw:snap.dealerWeights||null,inst:snap.institutional||null,bt:snap.btSignal||null,paper:snap.paper||null,oiTotals:snap.oiTotals||null,ohlc:snap.ohlc||null,fut:snap.futContract||"",closes:Array.isArray(snap.closes)?snap.closes:null,gen:snap.generatedAt||""};
   render();return true;
 }
 async function load(){
@@ -471,7 +491,7 @@ async function load(){
   if(db){
     db.doc("txo/latest").onSnapshot(s=>{if(s.exists&&applySnapshot(s.data())){got=true;clearTimeout(timer);}else if(!s.metadata?.fromCache&&!got)$("emptyState").textContent="尚未寫入每日資料。資料在交易日 18:21 後自動更新。";},
       ()=>{if(!got)$("emptyState").textContent="每日資料讀取失敗，請稍後再開啟。";});
-    db.doc("txo/history").onSnapshot(s=>{if(s.exists){history=s.data().items||[];if(last)renderHistory();}},()=>{});
+    db.doc("txo/history").onSnapshot(s=>{if(s.exists){history=s.data().items||[];if(last){renderHistory();renderDesk();}}},()=>{});
     $("deskLink").href=DESKTOP_ARTIFACT;
     return;
   }
@@ -482,6 +502,8 @@ async function load(){
 }
 const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener&&mq.addEventListener("change",()=>last&&render());
 new MutationObserver(()=>last&&render()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+{const st=document.createElement("style");st.textContent=DESK_CSS;document.head.appendChild(st);}
+for(const d of document.querySelectorAll("#research>details"))d.addEventListener("toggle",()=>{if(d.open)for(const ch of [curveChart,histChart])if(ch)ch.resize();});
 if(window.Chart)load();else window.addEventListener("load",load);
 })();
 </script>

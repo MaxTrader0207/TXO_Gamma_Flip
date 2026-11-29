@@ -173,3 +173,10 @@ def test_night_map_premarket():
     # 當天日盤出來之後，對應結果不變
     day[d[3]] = ("202611", 130, 123, 131, 122, 130)
     assert night_bt.night_map(day, night)[0][d[2]][5] == 123
+
+
+def test_close_series():
+    """收盤價序列：回測每日資料＋每日歷史合併，截到指定日期、最多 n 筆，歷史優先"""
+    items = {"2026-11-26": {"close": 100.0}, "2026-11-27": {"close": 101.0}, "2026-11-30": {"close": 999.0}}
+    c = tg.close_series(items, "2026-11-27", n=50)
+    assert len(c) == 50 and c[-2:] == [100.0, 101.0]

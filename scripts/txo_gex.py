@@ -396,6 +396,22 @@ def vol_ind(rows, F, val):
 MA_LIST = (30, 60, 100)
 
 
+def close_series(items, upto, n=372):
+    """台指期近月收盤價序列（到 upto 為止最多 n 筆）：頁面用來計算不同天數的實際波動。
+    每日歷史只留 250 筆，更早的部分用回測的每日資料補上。"""
+    cl = {}
+    try:
+        for it in json.load(open(os.path.join(os.path.dirname(__file__), "..", "backtest", "daily.json"), encoding="utf-8")):
+            if it.get("close"):
+                cl[it["date"]] = it["close"]
+    except Exception:  # noqa: BLE001
+        pass
+    for d, it in items.items():
+        if it.get("close"):
+            cl[d] = it["close"]
+    return [cl[d] for d in sorted(cl) if d <= upto][-n:]
+
+
 def vol_status(past):
     """VRP＝30 天價平 IV − 近 20 日實現波動（年化）；偏斜的 60 日百分位"""
     cur = past[-1] if past else {}
@@ -587,6 +603,7 @@ def main():
                             "inst": bool(latest.get("dealerWeights")), "spot": bool(seq and seq[-1].get("spot")),
                             "atr": bool(latest.get("atr5"))}
         latest["margin"] = margin
+        latest["closes"] = close_series(items, latest["tradeDate"])
         latest["holidays"] = sorted(x.isoformat() for x in holi if x >= today - timedelta(days=7))
         latest["btSignal"] = attach_signal(latest, seq)
         try:

@@ -18,8 +18,8 @@ const server = http.createServer((req, res) => {
   const chart = fs.readFileSync(path.join(ROOT, "vendor/chart.umd.min.js"), "utf8");
   let fail = 0;
   const cases = [
-    ["index.html", { width: 1300, height: 900 }, ["#btLight", ".expchips", "#summaryCard", "#paperPanel"]],
-    ["mobile.html", { width: 390, height: 844 }, ["#btLight", ".expchips", "#summaryCard", "#paperCard"]],
+    ["index.html", { width: 1300, height: 900 }, ["#desk .dk-hero", "#desk .dk-vgrid", "#btLight", ".expchips", "#paperBody"]],
+    ["mobile.html", { width: 390, height: 844 }, ["#desk .dk-hero", "#desk .dk-vgrid", "#btLight", ".expchips", "#paperBody", "#barSt"]],
   ];
   for (const [u, vp, sels] of cases) {
     const p = await b.newPage({ viewport: vp });
