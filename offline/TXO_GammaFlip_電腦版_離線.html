@@ -801,7 +801,9 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk details[open]>summary .pm::before,.rs details[open]>summary .pm::before{content:"\uff0d"}
 .dk-levels,.dk-vol,.dk-pos{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .dk-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.dk-hd h2{font-size:17px;font-weight:700}.dk-hd span{font-size:13px;color:var(--d-mut)}
-.dk-axw{overflow-x:auto}.dk-axis{position:relative;min-width:860px}
+.dk-levels{container-type:inline-size}.dk-axw,.dk-out{display:none}.dk-axis{position:relative}
+.dk-klg span:has(i){display:none}.dk table td,.dk table th{font-family:inherit}.dk table td.mono{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace}
+@container (min-width:1000px){.dk-axw{display:block}.dk-out{display:flex}.dk-klg span:has(i){display:inline-flex}}
 .dk-axis .bar{position:absolute;left:0;right:0;top:74px;height:14px;border-radius:7px;background:var(--d-bar)}
 .dk-axis .bnd{position:absolute;top:74px;height:14px}.dk-axis .bnd.e{background:var(--d-est)}.dk-axis .bnd.d{background:var(--d-navy)}
 .dk-axis .spot{position:absolute;top:58px;width:2px;height:46px;margin-left:-1px;background:var(--d-ink)}
@@ -813,10 +815,10 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-axis .tick.est{background:var(--d-navy)}
 .dk-axis .lab.est *{color:var(--d-navy)}.dk-axis .lab.flip *{color:var(--d-flip)}.dk-axis .tick.flip{background:var(--d-flip)}.dk-axis .lab.coi *{color:var(--d-coi)}.dk-axis .tick.coi{background:var(--d-coi)}
 .dk-axis .ends{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:12px;color:var(--d-mut)}
-.dk-out{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:12px;color:var(--d-mut)}
+.dk-out{flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:12px;color:var(--d-mut)}
 .dk-klg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--d-mut)}.dk-klg span{display:inline-flex;align-items:center;gap:6px}
 .dk-klg i{width:18px;height:8px}.dk-klg i.day{background:var(--d-navy)}.dk-klg i.est{background:var(--d-est)}
-.dk-lvt{display:none;width:100%;border-collapse:collapse;font-size:13px}
+.dk-lvt{width:100%;max-width:760px;border-collapse:collapse;font-size:13px}
 .dk-lvt td{padding:8px 6px;border-bottom:1px solid var(--d-line2);vertical-align:top}.dk-lvt td:first-child{width:84px;font-weight:600;font-size:15px;padding-left:0}.dk-lvt td:last-child{text-align:right;white-space:nowrap;padding-right:0}
 .dk-lvt tr.now td{background:#0F1B2D;color:#fff;font-weight:700;border:0}.dk-lvt tr.now td:first-child{padding-left:8px;border-radius:8px 0 0 8px}.dk-lvt tr.now td:last-child{border-radius:0 8px 8px 0}
 .dk-lvt tr.est td{color:var(--d-navy)}.dk-lvt tr.flip td{color:var(--d-flip)}
@@ -860,7 +862,6 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-side>summary{padding:16px 16px 0}.dk-side:not([open])>summary{padding-bottom:14px}.dk-side .bd{padding:12px 16px 18px}.dk-side h2{font-size:18px}
 .dk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dk-levels,.dk-vol,.dk-pos{padding:16px}
-.dk-axw,.dk-out{display:none}.dk-lvt{display:table}
 .dk-vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dk-tile{padding:10px}.dk-tv{font-size:19px}
 .rs-hd{padding:14px 16px}.rs>details>summary{padding:12px 16px}.rs>details>summary b{flex:1 1 auto}.rs>details>summary .one{flex:1 1 100%;padding-left:26px}.rs-bd{padding:4px 12px 16px}
 }
@@ -1144,9 +1145,9 @@ ${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*
 <div class="ends"><span>${dkN(lo)}\uff08${dkPct(lo,S0)}\uff09</span><span>${dkN(hi)}\uff08${dkPct(hi,S0)}\uff09</span></div></div>`;
   const outT=l=>`${l.label} ${dkN(l.v)}\uff08${l.pct}\uff0c${l.tag}${l.note?"\uff0c"+l.note:""}\uff09`;
   const tbl=[...all,{v:S0,label:"\u73fe\u50f9\uff08\u53f0\u6307\u671f\uff09",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");
-  const levels=`<section class="dk-card dk-levels"><div class="dk-hd"><h2>\u95dc\u9375\u50f9\u4f4d</h2><span>\u4ee5\u73fe\u50f9\u70ba\u4e2d\u5fc3\uff1b\u767e\u5206\u6bd4\uff1d\u8ddd\u73fe\u50f9\uff0c\u73fe\u50f9\u4e0a\u65b9\u4ee5 Call\u3001\u4e0b\u65b9\u4ee5 Put \u6a19\u793a\u50f9\u5167\u5916\u3002${K.lo!=null?`\u6700\u8fd1\u5230\u671f\u639b\u724c\u7bc4\u570d ${dkN(K.lo)} \u2013 ${dkN(K.hi)}`:""}</span></div>
-<div class="dk-axw">${lineH}</div>${outLo.length||outHi.length?`<div class="dk-out">${outLo.length?`<span>\u2190 \u5716\u5916\u4e0b\u65b9\uff1a${outLo.map(outT).join("\uff1b")}</span>`:""}${outHi.length?`<span>\u5716\u5916\u4e0a\u65b9\uff1a${outHi.sort((x,y)=>x.v-y.v).map(outT).join("\uff1b")} \u2192</span>`:""}</div>`:""}
+  const levels=`<section class="dk-card dk-levels"><div class="dk-hd"><h2>\u95dc\u9375\u50f9\u4f4d</h2><span>\u4ee5\u73fe\u50f9\u70ba\u4e2d\u5fc3\uff0c\u7531\u9ad8\u5230\u4f4e\u6392\u5217\uff1b\u767e\u5206\u6bd4\uff1d\u8ddd\u73fe\u50f9\uff0c\u73fe\u50f9\u4e0a\u65b9\u4ee5 Call\u3001\u4e0b\u65b9\u4ee5 Put \u6a19\u793a\u50f9\u5167\u5916\u3002${K.lo!=null?`\u6700\u8fd1\u5230\u671f\u639b\u724c\u7bc4\u570d ${dkN(K.lo)} \u2013 ${dkN(K.hi)}`:""}</span></div>
 <table class="dk-lvt"><tbody>${tbl}</tbody></table>
+<div class="dk-axw">${lineH}</div>${outLo.length||outHi.length?`<div class="dk-out">${outLo.length?`<span>\u2190 \u5716\u5916\u4e0b\u65b9\uff1a${outLo.map(outT).join("\uff1b")}</span>`:""}${outHi.length?`<span>\u5716\u5916\u4e0a\u65b9\uff1a${outHi.sort((x,y)=>x.v-y.v).map(outT).join("\uff1b")} \u2192</span>`:""}</div>`:""}
 <div class="dk-klg"><span><i class="day"></i>\u7576\u65e5\u9ad8\u4f4e</span><span><i class="est"></i>\u9810\u4f30${M.night?"\u4eca\u5929\u65e5\u76e4":"\u4e0b\u4e00\u4ea4\u6613\u65e5"}\u5340\u9593</span><span>\u5747\u7dda\u4ee5${r2.src}\u8a08\u7b97\uff0c\u8207\u53f0\u6307\u671f\u6709\u50f9\u5dee</span></div></section>`;
 
   /* \u6ce2\u52d5\u8207\u98a8\u96aa\uff0b\u6301\u5009\u76e3\u63a7 */

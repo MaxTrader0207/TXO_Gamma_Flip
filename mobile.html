@@ -695,7 +695,9 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk details[open]>summary .pm::before,.rs details[open]>summary .pm::before{content:"－"}
 .dk-levels,.dk-vol,.dk-pos{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .dk-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.dk-hd h2{font-size:17px;font-weight:700}.dk-hd span{font-size:13px;color:var(--d-mut)}
-.dk-axw{overflow-x:auto}.dk-axis{position:relative;min-width:860px}
+.dk-levels{container-type:inline-size}.dk-axw,.dk-out{display:none}.dk-axis{position:relative}
+.dk-klg span:has(i){display:none}.dk table td,.dk table th{font-family:inherit}.dk table td.mono{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace}
+@container (min-width:1000px){.dk-axw{display:block}.dk-out{display:flex}.dk-klg span:has(i){display:inline-flex}}
 .dk-axis .bar{position:absolute;left:0;right:0;top:74px;height:14px;border-radius:7px;background:var(--d-bar)}
 .dk-axis .bnd{position:absolute;top:74px;height:14px}.dk-axis .bnd.e{background:var(--d-est)}.dk-axis .bnd.d{background:var(--d-navy)}
 .dk-axis .spot{position:absolute;top:58px;width:2px;height:46px;margin-left:-1px;background:var(--d-ink)}
@@ -707,10 +709,10 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-axis .tick.est{background:var(--d-navy)}
 .dk-axis .lab.est *{color:var(--d-navy)}.dk-axis .lab.flip *{color:var(--d-flip)}.dk-axis .tick.flip{background:var(--d-flip)}.dk-axis .lab.coi *{color:var(--d-coi)}.dk-axis .tick.coi{background:var(--d-coi)}
 .dk-axis .ends{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:12px;color:var(--d-mut)}
-.dk-out{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:12px;color:var(--d-mut)}
+.dk-out{flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:12px;color:var(--d-mut)}
 .dk-klg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--d-mut)}.dk-klg span{display:inline-flex;align-items:center;gap:6px}
 .dk-klg i{width:18px;height:8px}.dk-klg i.day{background:var(--d-navy)}.dk-klg i.est{background:var(--d-est)}
-.dk-lvt{display:none;width:100%;border-collapse:collapse;font-size:13px}
+.dk-lvt{width:100%;max-width:760px;border-collapse:collapse;font-size:13px}
 .dk-lvt td{padding:8px 6px;border-bottom:1px solid var(--d-line2);vertical-align:top}.dk-lvt td:first-child{width:84px;font-weight:600;font-size:15px;padding-left:0}.dk-lvt td:last-child{text-align:right;white-space:nowrap;padding-right:0}
 .dk-lvt tr.now td{background:#0F1B2D;color:#fff;font-weight:700;border:0}.dk-lvt tr.now td:first-child{padding-left:8px;border-radius:8px 0 0 8px}.dk-lvt tr.now td:last-child{border-radius:0 8px 8px 0}
 .dk-lvt tr.est td{color:var(--d-navy)}.dk-lvt tr.flip td{color:var(--d-flip)}
@@ -754,7 +756,6 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-side>summary{padding:16px 16px 0}.dk-side:not([open])>summary{padding-bottom:14px}.dk-side .bd{padding:12px 16px 18px}.dk-side h2{font-size:18px}
 .dk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dk-levels,.dk-vol,.dk-pos{padding:16px}
-.dk-axw,.dk-out{display:none}.dk-lvt{display:table}
 .dk-vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dk-tile{padding:10px}.dk-tv{font-size:19px}
 .rs-hd{padding:14px 16px}.rs>details>summary{padding:12px 16px}.rs>details>summary b{flex:1 1 auto}.rs>details>summary .one{flex:1 1 100%;padding-left:26px}.rs-bd{padding:4px 12px 16px}
 }
@@ -1038,9 +1039,9 @@ ${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*
 <div class="ends"><span>${dkN(lo)}（${dkPct(lo,S0)}）</span><span>${dkN(hi)}（${dkPct(hi,S0)}）</span></div></div>`;
   const outT=l=>`${l.label} ${dkN(l.v)}（${l.pct}，${l.tag}${l.note?"，"+l.note:""}）`;
   const tbl=[...all,{v:S0,label:"現價（台指期）",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");
-  const levels=`<section class="dk-card dk-levels"><div class="dk-hd"><h2>關鍵價位</h2><span>以現價為中心；百分比＝距現價，現價上方以 Call、下方以 Put 標示價內外。${K.lo!=null?`最近到期掛牌範圍 ${dkN(K.lo)} – ${dkN(K.hi)}`:""}</span></div>
-<div class="dk-axw">${lineH}</div>${outLo.length||outHi.length?`<div class="dk-out">${outLo.length?`<span>← 圖外下方：${outLo.map(outT).join("；")}</span>`:""}${outHi.length?`<span>圖外上方：${outHi.sort((x,y)=>x.v-y.v).map(outT).join("；")} →</span>`:""}</div>`:""}
+  const levels=`<section class="dk-card dk-levels"><div class="dk-hd"><h2>關鍵價位</h2><span>以現價為中心，由高到低排列；百分比＝距現價，現價上方以 Call、下方以 Put 標示價內外。${K.lo!=null?`最近到期掛牌範圍 ${dkN(K.lo)} – ${dkN(K.hi)}`:""}</span></div>
 <table class="dk-lvt"><tbody>${tbl}</tbody></table>
+<div class="dk-axw">${lineH}</div>${outLo.length||outHi.length?`<div class="dk-out">${outLo.length?`<span>← 圖外下方：${outLo.map(outT).join("；")}</span>`:""}${outHi.length?`<span>圖外上方：${outHi.sort((x,y)=>x.v-y.v).map(outT).join("；")} →</span>`:""}</div>`:""}
 <div class="dk-klg"><span><i class="day"></i>當日高低</span><span><i class="est"></i>預估${M.night?"今天日盤":"下一交易日"}區間</span><span>均線以${r2.src}計算，與台指期有價差</span></div></section>`;
 
   /* 波動與風險＋持倉監控 */
