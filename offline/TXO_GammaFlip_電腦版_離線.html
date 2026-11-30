@@ -177,6 +177,7 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--chip);padding:1px
 .sizeform{display:flex;flex-wrap:wrap;gap:8px;align-items:end;font-size:12px}
 .sizeform label{display:grid;gap:2px}.sizeform input{width:130px;max-width:100%}
 .ghost{background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 10px;color:var(--ink);cursor:pointer;font-size:12px}
+.exl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-weight:400}.exl li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;text-align:left}.exl li b{font-weight:700}.exl li span{grid-column:2}
 </style>
 
 <div class="wrap">
@@ -1339,7 +1340,7 @@ function render(){
       <div class="summary">
         <b>\u5c0f\u7d50</b>
         <p class="verdict">${adv.verdict}</p>
-        <dl class="kv lv">${adv.levels.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+        <dl class="kv lv">${adv.levels.map(([k,v])=>`<dt>${k}</dt><dd>${k==="\u5230\u671f\u7d50\u7b97"&&adv.expList?`<ul class="exl">${adv.expList.map(x=>`<li><b>${x.code}</b><span>${x.date}\u7d50\u7b97</span><span>\u5269 ${x.cal} \u5929\uff08${x.td} \u500b\u4ea4\u6613\u65e5\uff09</span></li>`).join("")}</ul>`:v}</dd>`).join("")}</dl>
         <b>\u5177\u9ad4\u64cd\u4f5c</b>
         <ol>${adv.plan.map(t=>`<li>${hlPlan(t)}</li>`).join("")}</ol>
       </div>
