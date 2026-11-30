@@ -840,6 +840,13 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-tw{overflow-x:auto}.dk-pos table{width:100%;min-width:460px;border-collapse:collapse;font-size:13px}
 .dk-pos th{text-align:left;padding:6px 8px;font-weight:500;color:var(--d-mut);border-bottom:1px solid var(--d-line)}.dk-pos td{padding:8px;border-bottom:1px solid var(--d-line2);vertical-align:top}
 .dk-pos th:first-child,.dk-pos td:first-child{padding-left:0}.dk-pos td.none{padding:18px 0;color:var(--d-mut);border:0}
+.dk,#m2{--ma30:#0E7C86;--ma60:#7B3FD1;--ma100:#B0267A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dk,:root:not([data-theme="light"]) #m2{--ma30:#5FD4D0;--ma60:#C0A2FF;--ma100:#FF8FC7}}
+:root[data-theme="dark"] .dk,:root[data-theme="dark"] #m2{--ma30:#5FD4D0;--ma60:#C0A2FF;--ma100:#FF8FC7}
+.ma30{--mc:var(--ma30)}.ma60{--mc:var(--ma60)}.ma100{--mc:var(--ma100)}
+.dk-lvt tr.ma td:first-child,.dk-lvt tr.ma td:nth-child(2),.m2-lad li.ma>b,.m2-lad li.ma>span{color:var(--mc);font-weight:600}
+.dk-lvt tr.ma td:nth-child(2)::before,.m2-lad li.ma>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mc);margin-right:7px}
+.dk-axis .lab.ma b,.dk-axis .lab.ma span{color:var(--mc)}.dk-axis .tick.ma{background:var(--mc);opacity:1}
 .dk-m .dk-title{display:none}.dk-pos td,.dk-pos th{text-align:left;white-space:normal}.dk .dk-lvt{min-width:0}.dk-lvt td{white-space:normal;text-align:left}.dk-lvt td:first-child{white-space:nowrap}.dk-lvt td:last-child{white-space:nowrap;text-align:right}.dk table small{white-space:normal}
 @media (max-width:720px){.dk-pos table{min-width:0}.dk-pos td:nth-child(3),.dk-pos th:nth-child(3){display:none}}
 
@@ -1047,7 +1054,7 @@ function deskModel(c){
   add(mx(true),"Call 最大未平倉","coi","C");add(mx(false),"Put 最大未平倉","","P");
   if(bt.flip)add(bt.flip,"合併 Flip（紅綠燈分界）","flip");
   if(flipM&&(!bt.flip||Math.abs(flipM-bt.flip)>1))add(flipM,dayRed?"月選 Flip":"月選 Flip（跌破轉紅燈）","flip");
-  for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA（${l.rising?"上揚":"下彎"}）`,"");
+  for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA（${l.rising?"上揚":"下彎"}）`,"ma ma"+l.n);
   if(t0&&t0.D!=null){add(t0.ok?t0.Kc:F+t0.D,`賣方 Call 最近可賣（${t0.name}）`,"sell","C",t0.ok?"":t0.fit?"":"無掛牌");add(t0.ok?t0.Kp:F-t0.D,`賣方 Put 最近可賣（${t0.name}）`,"sell","P",t0.ok?"":t0.fit?"":"無掛牌");}
   const oh=c.ohlc||[];
   const levels={S0,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E};
