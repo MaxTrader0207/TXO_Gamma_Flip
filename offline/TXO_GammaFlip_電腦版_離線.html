@@ -830,7 +830,7 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-klg i{width:18px;height:8px}.dk-klg i.day{background:var(--d-navy)}.dk-klg i.est{background:var(--d-est)}
 .dk-lvt{width:100%;max-width:760px;border-collapse:collapse;font-size:13px}
 .dk-lvt td{padding:8px 6px;border-bottom:1px solid var(--d-line2);vertical-align:top}.dk-lvt td:first-child{width:84px;font-weight:600;font-size:15px;padding-left:0}.dk-lvt td:last-child{text-align:right;white-space:nowrap;padding-right:0}
-.dk-lvt tr.now td{background:#0F1B2D;color:#fff;font-weight:700;border:0}.dk-lvt tr.now td:first-child{padding-left:8px;border-radius:8px 0 0 8px}.dk-lvt tr.now td:last-child{border-radius:0 8px 8px 0}
+.dk-lvt tr.now td{background:#0F1B2D;color:#fff;font-weight:700;border:0}.dk-lvt tr.now small{color:#BFD0EA}.dk-lvt tr.now td:first-child{padding-left:8px;border-radius:8px 0 0 8px}.dk-lvt tr.now td:last-child{border-radius:0 8px 8px 0}
 .dk-lvt tr.est td{color:var(--d-navy)}.dk-lvt tr.flip td{color:var(--d-flip)}
 .dk-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
 .dk-sl{min-width:0;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;gap:2px}
@@ -1065,16 +1065,18 @@ function deskModel(c){
   const oiNote=b=>{if(!b)return "";const v=isFinite(b.px)&&b.px>0?b.oi*b.px*50:null;return `${plan.code}\uff5c${dkN(b.oi)} \u53e3${v==null?"":`\uff5c\u5e02\u503c\u7d04 ${v>=1e8?(v/1e8).toFixed(1)+" \u5104\u5143":dkN(v/1e4)+" \u842c\u5143"}\uff08\u7d50\u7b97\u50f9 ${dkF(b.px)} \u9ede\uff09`}`;};
   const mxC=mx(true),mxP=mx(false);
   const t0=tiers[0],lv=[];
-  const tag=(v,kind)=>v===S0?"":kind==="C"?(v>S0?"Call \u50f9\u5916":"Call \u50f9\u5167"):kind==="P"?(v<S0?"Put \u50f9\u5916":"Put \u50f9\u5167"):v>S0?"Call \u50f9\u5916":"Put \u50f9\u5916";
-  const add=(v,label,cls,kind,note)=>{if(v!=null&&isFinite(v))lv.push({v,label,cls:cls||"",tag:tag(v,kind),pct:dkPct(v,S0),note:note||""});};
-  if(E){add(S0+E/2,"\u9810\u4f30\u4e0a\u7de3","est");add(S0-E/2,"\u9810\u4f30\u4e0b\u7de3","est");}
+  /* \u95dc\u9375\u50f9\u4f4d\u7684\u4e2d\u5fc3\uff1a\u65e5\u76e4\u7528\u52a0\u6b0a\u6307\u6578\u6536\u76e4\uff08\u5747\u7dda\u3001\u9078\u64c7\u6b0a\u7d50\u7b97\u90fd\u4ee5\u6307\u6578\u70ba\u6e96\uff09\uff1b\u591c\u76e4\u91cd\u7b97\u6216\u7f3a\u6307\u6578\u6642\u9000\u56de\u53f0\u6307\u671f */
+  const useIdx=!plan.useN&&last&&last.spot>0,R=useIdx?last.spot:S0;
+  const tag=(v,kind)=>v===R?"":kind==="C"?(v>R?"Call \u50f9\u5916":"Call \u50f9\u5167"):kind==="P"?(v<R?"Put \u50f9\u5916":"Put \u50f9\u5167"):v>R?"Call \u50f9\u5916":"Put \u50f9\u5916";
+  const add=(v,label,cls,kind,note)=>{if(v!=null&&isFinite(v))lv.push({v,label,cls:cls||"",tag:tag(v,kind),pct:dkPct(v,R),note:note||""});};
+  if(E){add(R+E/2,"\u9810\u4f30\u4e0a\u7de3","est");add(R-E/2,"\u9810\u4f30\u4e0b\u7de3","est");}
   add(mxC&&mxC.K,"Call \u6700\u5927\u672a\u5e73\u5009","coi","C",oiNote(mxC));add(mxP&&mxP.K,"Put \u6700\u5927\u672a\u5e73\u5009","","P",oiNote(mxP));
   if(bt.flip)add(bt.flip,"\u5408\u4f75 Flip\uff08\u7d05\u7da0\u71c8\u5206\u754c\uff09","flip");
   if(flipM&&(!bt.flip||Math.abs(flipM-bt.flip)>1))add(flipM,dayRed?"\u6708\u9078 Flip":"\u6708\u9078 Flip\uff08\u8dcc\u7834\u8f49\u7d05\u71c8\uff09","flip");
   for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA\uff08${l.rising?"\u2191 \u4e0a\u63da":"\u2193 \u4e0b\u5f4e"}\uff09`,"ma ma"+l.n);
   if(t0&&t0.D!=null){add(t0.ok?t0.Kc:F+t0.D,`\u8ce3\u65b9 Call \u6700\u8fd1\u53ef\u8ce3\uff08${t0.name}\uff09`,"sell","C",t0.ok?"":t0.fit?"":"\u7121\u639b\u724c");add(t0.ok?t0.Kp:F-t0.D,`\u8ce3\u65b9 Put \u6700\u8fd1\u53ef\u8ce3\uff08${t0.name}\uff09`,"sell","P",t0.ok?"":t0.fit?"":"\u7121\u639b\u724c");}
   const oh=c.ohlc||[];
-  const levels={S0,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E};
+  const levels={S0:R,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E,refName:useIdx?"\u52a0\u6b0a\u6307\u6578":"\u53f0\u6307\u671f",fut:useIdx?S0:null};
 
   /* \u6301\u5009\u76e3\u63a7\uff08\u6a21\u64ec\u5e33\u672c\u672a\u5e73\u5009\uff09 */
   const pos=((paper&&paper.recent)||[]).filter(e=>e.status==="open").map(e=>{const ex=dkDate(e.exp),dc=e.Kc?e.Kc-S0:null,dp=e.Kp?S0-e.Kp:null,md=Math.min(dc==null?Infinity:dc,dp==null?Infinity:dp);
@@ -1195,21 +1197,21 @@ ${r2H}<div class="dk-h3"><h3>\u4eca\u65e5\u4ea4\u6613\u55ae</h3></div>${bOrders|
 ${card("buy","\u8cb7\u65b9","\u5169\u689d\u898f\u5247\u5404\u81ea\u7368\u7acb\uff1b\u56de\u6e2c\u4e0d\u652f\u6301\u7684\u898f\u5247\u4e0d\u5217\u5165\u7d50\u8ad6",b.st,`\u898f\u5247\u4e00 ${r1.met}\uff0f2\u3001\u898f\u5247\u4e8c ${r2.met}\uff0f3 \u7b26\u5408`,buyBody,!nar||b.st==="in")}</section>`;
 
   /* \u95dc\u9375\u50f9\u4f4d */
-  const K=M.levels,all=K.lv.slice().sort((x,y)=>y.v-x.v);
-  const lo=K.lo!=null?Math.min(K.lo,S0*0.97):S0*0.9,hi=K.hi!=null?Math.max(K.hi,S0*1.03):S0*1.1,X=v=>(v-lo)/(hi-lo)*100;
+  const K=M.levels,KS=K.S0,all=K.lv.slice().sort((x,y)=>y.v-x.v);
+  const lo=K.lo!=null?Math.min(K.lo,KS*0.97):KS*0.9,hi=K.hi!=null?Math.max(K.hi,KS*1.03):KS*1.1,X=v=>(v-lo)/(hi-lo)*100;
   const inR=all.filter(l=>l.v>=lo&&l.v<=hi).sort((x,y)=>x.v-y.v),outLo=all.filter(l=>l.v<lo),outHi=all.filter(l=>l.v>hi);
   const rowsEnd=[];const placed=inR.map(l=>{const x=X(l.v),w=15;let r=0;while(rowsEnd[r]!=null&&x-w/2<rowsEnd[r]+1)r++;rowsEnd[r]=x+w/2;return {...l,x,r};});
   const nRow=Math.max(1,rowsEnd.length),lineH=`<div class="dk-axis" style="height:${96+nRow*58+26}px"><div class="bar"></div>
-${K.E?`<div class="bnd e" style="left:${X(S0-K.E/2)}%;width:${X(S0+K.E/2)-X(S0-K.E/2)}%"></div>`:""}${K.dayHi&&K.dayLo?`<div class="bnd d" style="left:${X(K.dayLo)}%;width:${X(K.dayHi)-X(K.dayLo)}%"></div>`:""}
-<div class="spot" style="left:${X(S0)}%"></div><div class="spotl${X(S0)>80?" r":""}" style="left:${X(S0)}%"><span>\u73fe\u50f9</span><b class="mono">${dkN(S0)}</b></div>
+${K.E?`<div class="bnd e" style="left:${X(KS-K.E/2)}%;width:${X(KS+K.E/2)-X(KS-K.E/2)}%"></div>`:""}${K.dayHi&&K.dayLo?`<div class="bnd d" style="left:${X(K.dayLo)}%;width:${X(K.dayHi)-X(K.dayLo)}%"></div>`:""}
+<div class="spot" style="left:${X(KS)}%"></div><div class="spotl${X(KS)>80?" r":""}" style="left:${X(KS)}%"><span>\u73fe\u50f9\uff08${K.refName}\uff09</span><b class="mono">${dkN(KS)}</b></div>
 ${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note&&l.note.length<8?"\u30fb"+l.note:""}</span><i>${l.pct}\uff5c${l.tag}</i></div>`).join("")}
-<div class="ends"><span>${dkN(lo)}\uff08${dkPct(lo,S0)}\uff09</span><span>${dkN(hi)}\uff08${dkPct(hi,S0)}\uff09</span></div></div>`;
+<div class="ends"><span>${dkN(lo)}\uff08${dkPct(lo,KS)}\uff09</span><span>${dkN(hi)}\uff08${dkPct(hi,KS)}\uff09</span></div></div>`;
   const outT=l=>`${l.label} ${dkN(l.v)}\uff08${l.pct}\uff0c${l.tag}${l.note?"\uff0c"+l.note:""}\uff09`;
-  const tbl=[...all,{v:S0,label:"\u73fe\u50f9\uff08\u53f0\u6307\u671f\uff09",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");
-  const levels=`<section class="dk-card dk-levels"><div class="dk-hd"><h2>\u95dc\u9375\u50f9\u4f4d</h2><span>\u4ee5\u73fe\u50f9\u70ba\u4e2d\u5fc3\uff0c\u7531\u9ad8\u5230\u4f4e\u6392\u5217\uff1b\u767e\u5206\u6bd4\uff1d\u8ddd\u73fe\u50f9\uff0c\u73fe\u50f9\u4e0a\u65b9\u4ee5 Call\u3001\u4e0b\u65b9\u4ee5 Put \u6a19\u793a\u50f9\u5167\u5916\u3002${K.lo!=null?`\u6700\u8fd1\u5230\u671f\u639b\u724c\u7bc4\u570d ${dkN(K.lo)} \u2013 ${dkN(K.hi)}`:""}</span></div>
+  const tbl=[...all,{v:KS,label:`\u73fe\u50f9\uff08${K.refName}\uff09`,cls:"now",tag:"",pct:"",note:K.fut?`\u53f0\u6307\u671f ${dkN(K.fut)}\uff0c\u50f9\u5dee ${dkSN(K.fut-KS)} \u9ede`:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");
+  const levels=`<section class="dk-card dk-levels"><div class="dk-hd"><h2>\u95dc\u9375\u50f9\u4f4d</h2><span>\u4ee5\u73fe\u50f9\uff08${K.refName}\uff09\u70ba\u4e2d\u5fc3\uff0c\u7531\u9ad8\u5230\u4f4e\u6392\u5217\uff1b\u767e\u5206\u6bd4\uff1d\u8ddd\u73fe\u50f9\uff0c\u73fe\u50f9\u4e0a\u65b9\u4ee5 Call\u3001\u4e0b\u65b9\u4ee5 Put \u6a19\u793a\u50f9\u5167\u5916\u3002${K.lo!=null?`\u6700\u8fd1\u5230\u671f\u639b\u724c\u7bc4\u570d ${dkN(K.lo)} \u2013 ${dkN(K.hi)}`:""}</span></div>
 <table class="dk-lvt"><tbody>${tbl}</tbody></table>
 <div class="dk-axw">${lineH}</div>${outLo.length||outHi.length?`<div class="dk-out">${outLo.length?`<span>\u2190 \u5716\u5916\u4e0b\u65b9\uff1a${outLo.map(outT).join("\uff1b")}</span>`:""}${outHi.length?`<span>\u5716\u5916\u4e0a\u65b9\uff1a${outHi.sort((x,y)=>x.v-y.v).map(outT).join("\uff1b")} \u2192</span>`:""}</div>`:""}
-<div class="dk-klg"><span><i class="day"></i>\u7576\u65e5\u9ad8\u4f4e</span><span><i class="est"></i>\u9810\u4f30${M.night?"\u4eca\u5929\u65e5\u76e4":"\u4e0b\u4e00\u4ea4\u6613\u65e5"}\u5340\u9593</span><span>\u5747\u7dda\u4ee5${r2.src}\u8a08\u7b97\uff0c\u8207\u53f0\u6307\u671f\u6709\u50f9\u5dee</span></div></section>`;
+<div class="dk-klg"><span><i class="day"></i>\u53f0\u6307\u671f\u7576\u65e5\u9ad8\u4f4e</span><span><i class="est"></i>\u9810\u4f30${M.night?"\u4eca\u5929\u65e5\u76e4":"\u4e0b\u4e00\u4ea4\u6613\u65e5"}\u5340\u9593</span><span>${K.fut?"\u8ce3\u65b9\u6700\u8fd1\u53ef\u8ce3\u7684\u5c65\u7d04\u50f9\u4ecd\u4f9d\u53f0\u6307\u671f\u8a08\u7b97\uff1b\u591c\u76e4\u91cd\u7b97\u6642\u4e2d\u5fc3\u6539\u7528\u53f0\u6307\u671f\u591c\u76e4\u50f9":"\u4e2d\u5fc3\u70ba\u53f0\u6307\u671f\uff1b\u5747\u7dda\u4ee5"+r2.src+"\u8a08\u7b97\uff0c\u8207\u53f0\u6307\u671f\u6709\u50f9\u5dee"}</span></div></section>`;
 
   /* \u6ce2\u52d5\u8207\u98a8\u96aa\uff0b\u6301\u5009\u76e3\u63a7 */
   const vc=M.volCfg,apx=d=>d<=22?"\u7d04 1 \u500b\u6708":d>=245?"\u7d04 1 \u5e74":"\u7d04 "+Math.round(d/21)+" \u500b\u6708";

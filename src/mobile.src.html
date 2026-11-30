@@ -497,12 +497,12 @@ ${rule("一","紅燈＋當日下跌","買價平 Call",r1.met,2,r1.rs,cond("燈�
 ${rule("二","首次跌破上揚均線","買價外 1% Call",r2.met,3,r2.rs,cond("今天收盤跌破 30／60／100MA 其中一條",r2.d1,r2.g1,r2.c1)+cond("被跌破的均線上揚",r2.d2,r2.g2,r2.c2)+cond("前 10 個交易日都收在該均線之上",r2.d3,r2.g3,r2.c3),r2.trig,r2.fire,r2.met===0&&!r2.trig?(r2.far||"三個條件都未成立"):"")}`;
 
   /* ---------- 市場：關鍵價位＋波動 ---------- */
-  const K=M.levels,all=[...K.lv,{v:S0,label:"現價（台指期）",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v);
-  const lad=all.map(l=>`<li class="${l.cls}${l.v>S0?" up":l.v<S0?" dn":""}"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note?`<small>${l.note}</small>`:""}</span>${l.pct?`<em><b>${l.pct}</b><small>${l.tag}</small></em>`:`<em><small>${K.dayLo?`今日 ${dkN(K.dayLo)} – ${dkN(K.dayHi)}`:""}</small></em>`}</li>`).join("");
+  const K=M.levels,KS=K.S0,all=[...K.lv,{v:KS,label:`現價（${K.refName}）`,cls:"now",tag:"",pct:"",note:K.fut?`台指期 ${dkN(K.fut)}，價差 ${dkSN(K.fut-KS)} 點`:""}].sort((x,y)=>y.v-x.v);
+  const lad=all.map(l=>`<li class="${l.cls}${l.v>KS?" up":l.v<KS?" dn":""}"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note?`<small>${l.note}</small>`:""}</span>${l.pct?`<em><b>${l.pct}</b><small>${l.tag}</small></em>`:`<em></em>`}</li>`).join("");
   const vc=M.volCfg,apx=d=>d<=22?"約 1 個月":d>=245?"約 1 年":"約 "+Math.round(d/21)+" 個月";
   const market=`<header class="m2-ph"><div><h2>市場</h2><span>關鍵價位與波動</span></div></header>
-<section class="m2-card"><div class="m2-h"><h3>關鍵價位</h3><span>以現價為中心，由高到低</span></div><ol class="m2-lad">${lad}</ol>
-<p class="m2-perf">百分比＝距現價；現價上方以 Call、下方以 Put 標示價內外。均線以${r2.src}計算。</p></section>
+<section class="m2-card"><div class="m2-h"><h3>關鍵價位</h3><span>以${K.refName}為中心，由高到低</span></div><ol class="m2-lad">${lad}</ol>
+<p class="m2-perf">百分比＝距現價；現價上方以 Call、下方以 Put 標示價內外。${K.fut?"賣方最近可賣的履約價仍依台指期計算；夜盤重算時中心改用台指期夜盤價。":"中心為台指期；均線以"+r2.src+"計算，與台指期有價差。"}</p></section>
 <section class="m2-card dk"><div class="m2-h"><h3>波動與風險</h3><span>目前在比較期內偏高或偏低</span></div>
 <div class="dk-sl a"><div class="hd"><span class="no">1</span><b>比較期</b><span>近 <b class="mono" data-m2="daysTxt">${vc.days}</b> 個交易日（<span data-m2="apxTxt">${apx(vc.days)}</span>）</span></div><input data-m2="days" type="range" min="20" max="250" step="5" value="${vc.days}" aria-label="比較期（交易日）"><span class="tip">影響標 ① 的格子：百分位與高中低檔；大字不變。</span></div>
 <div class="dk-sl b"><div class="hd"><span class="no">2</span><b>實際波動的計算天數</b><span>近 <b class="mono" data-m2="rvTxt">${vc.rv}</b> 個交易日</span></div><input data-m2="rv" type="range" min="5" max="120" step="5" value="${vc.rv}" aria-label="實際波動的計算天數"><span class="tip">只影響標 ② 的兩格：實際波動與波動溢價。</span></div>
