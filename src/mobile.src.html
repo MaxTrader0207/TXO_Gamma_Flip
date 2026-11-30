@@ -409,7 +409,7 @@ let deskM=null;
 function renderDesk(){
   const el=$("desk");
   deskM=deskModel({bt:state.bt,F:state.spot,atr:state.atr,rows:state.rows,val:state.val,night:NIGHT,hist:history,paper:state.paper,margin:MARGIN,tradeDate:state.tradeDate,
-    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,oiTotals:state.oiTotals,gen:state.gen});
+    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,instHist:state.instHist,oiTotals:state.oiTotals,gen:state.gen});
   el.hidden=true;
   if(!deskM){m2Render();$("barSt").innerHTML="";for(const k of ["Gex","Exp","Inst","Rules","Paper","Hist","Src"])$("rs"+k+"S").textContent="";return;}
   $("barSt").innerHTML=`<span>賣</span><span class="dk-st sm ${deskM.sell.st}">${DK_ST[deskM.sell.st]}</span><span>買</span><span class="dk-st sm ${deskM.buy.st}">${DK_ST[deskM.buy.st]}</span><span class="lt ${deskM.light}" role="img" aria-label="${deskM.light==="red"?"紅燈":"綠燈"}"></span>`;
@@ -533,8 +533,7 @@ function render(){
   renderDesk();
   {const el=$("healthBar"),h=healthHtml(state.tradeDate,NIGHT,undefined,HEALTH);el.hidden=!h;el.innerHTML=h;}
   {const h=paperHtml(state.paper,12),b=boardHtml(state.bt?.stats?._board,state.paper);$("rsPaper").hidden=!h;$("rsRules").hidden=!b&&!state.bt;$("paperBody").innerHTML=h;$("boardBody").innerHTML=b;}
-  {const I=state.inst,f=v=>v==null?"—":(v>0?"+":"")+fmt(v,0);$("rsInst").hidden=!I;
-   if(I)$("instBody").innerHTML=`<div class="tablewrap"><table class="inst"><thead><tr><th>身分</th><th>Call 淨額</th><th>Put 淨額</th></tr></thead><tbody>${Object.entries(I).map(([k,d])=>`<tr><td>${k}<small style="display:block;color:var(--muted)">Call 多 ${fmt(d.C?.long,0)}／空 ${fmt(d.C?.short,0)}；Put 多 ${fmt(d.P?.long,0)}／空 ${fmt(d.P?.short,0)}</small></td><td><b>${f(d.C?.net)}</b></td><td><b>${f(d.P?.net)}</b></td></tr>`).join("")}</tbody></table></div><p class="note">單位：口（未平倉）。資料來源：期交所三大法人選擇權買賣權分計。</p>`;}
+  {const I=state.inst;$("rsInst").hidden=!I;if(I)$("instBody").innerHTML=instHtml(I,state.instHist);}
   {const el=$("btLight"),h=btHtml(state.bt,state.spot,state.atr,state.rows,state.val);el.hidden=!h;el.className="btlight "+(state.bt?.bucket||"");el.innerHTML=h;}
   if(!state.rows.length)return;
   {const d=state.inst&&state.inst["自營商"],w=state.dw,f=v=>(v>0?"+":"")+fmt(v,0),pc=v=>(v>0?"+":"")+fmt(v*100,1)+"%";
@@ -682,7 +681,7 @@ function applySnapshot(snap){
     return {code,grp:groupOf(code),exp:new Date(y,mo-1,d),K:+K,isCall:cp==="C",px:px==null?NaN:+px,oi:+oi,
       ...(hasQ?{bid:bid==null?null:+bid,ask:ask==null?null:+ask}:{})};});
   const keep=state.tradeDate===snap.tradeDate?state.included:{};
-  state={rows,spot:+snap.F,val:new Date(snap.valuation||snap.tradeDate+"T13:45:00+08:00"),source:"auto",tradeDate:snap.tradeDate,included:keep,atr:+snap.atr5||null,dw:snap.dealerWeights||null,inst:snap.institutional||null,bt:snap.btSignal||null,paper:snap.paper||null,oiTotals:snap.oiTotals||null,ohlc:snap.ohlc||null,fut:snap.futContract||"",closes:Array.isArray(snap.closes)?snap.closes:null,gen:snap.generatedAt||""};
+  state={rows,spot:+snap.F,val:new Date(snap.valuation||snap.tradeDate+"T13:45:00+08:00"),source:"auto",tradeDate:snap.tradeDate,included:keep,atr:+snap.atr5||null,dw:snap.dealerWeights||null,inst:snap.institutional||null,instHist:snap.instHist||null,bt:snap.btSignal||null,paper:snap.paper||null,oiTotals:snap.oiTotals||null,ohlc:snap.ohlc||null,fut:snap.futContract||"",closes:Array.isArray(snap.closes)?snap.closes:null,gen:snap.generatedAt||""};
   render();return true;
 }
 async function load(){

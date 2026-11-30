@@ -396,6 +396,26 @@ def vol_ind(rows, F, val):
 MA_LIST = (30, 60, 100)
 
 
+def inst_history(latest, n=6):
+    """三大法人選擇權未平倉淨部位的近 n 個交易日紀錄（含當日），頁面用來列出每日變化。
+    來源是每日快照 data/daily/*.json；當日以 latest 為準。"""
+    days = {}
+    dd = os.path.join(os.path.dirname(__file__), "..", "data", "daily")
+    for f in sorted(os.listdir(dd))[-(n + 4):] if os.path.isdir(dd) else []:
+        try:
+            x = json.load(open(os.path.join(dd, f), encoding="utf-8"))
+            if x.get("institutional"):
+                days[x["tradeDate"]] = x["institutional"]
+        except Exception:  # noqa: BLE001
+            continue
+    if latest.get("institutional"):
+        days[latest["tradeDate"]] = latest["institutional"]
+    out = []
+    for d in sorted(k for k in days if k <= latest["tradeDate"])[-n:]:
+        out.append({"date": d, "inst": {k: {"C": v["C"]["net"], "P": v["P"]["net"]} for k, v in days[d].items()}})
+    return out
+
+
 def close_series(items, upto, n=372):
     """台指期近月收盤價序列（到 upto 為止最多 n 筆）：頁面用來計算不同天數的實際波動。
     每日歷史只留 250 筆，更早的部分用回測的每日資料補上。"""
@@ -604,6 +624,7 @@ def main():
                             "atr": bool(latest.get("atr5"))}
         latest["margin"] = margin
         latest["closes"] = close_series(items, latest["tradeDate"])
+        latest["instHist"] = inst_history(latest)
         latest["holidays"] = sorted(x.isoformat() for x in holi if x >= today - timedelta(days=7))
         latest["btSignal"] = attach_signal(latest, seq)
         try:

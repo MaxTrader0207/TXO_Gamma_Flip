@@ -180,3 +180,13 @@ def test_close_series():
     items = {"2026-11-26": {"close": 100.0}, "2026-11-27": {"close": 101.0}, "2026-11-30": {"close": 999.0}}
     c = tg.close_series(items, "2026-11-27", n=50)
     assert len(c) == 50 and c[-2:] == [100.0, 101.0]
+
+
+def test_inst_history_shape():
+    """三大法人近 6 個交易日淨額：日期遞增、最後一筆是當日、每筆有 C／P 淨額"""
+    import json as _j
+    L = _j.load(open(os.path.join(os.path.dirname(__file__), "..", "data", "latest.json"), encoding="utf-8"))
+    h = tg.inst_history(L)
+    assert 2 <= len(h) <= 6 and h[-1]["date"] == L["tradeDate"]
+    assert [x["date"] for x in h] == sorted(x["date"] for x in h)
+    assert all({"C", "P"} <= set(v) for x in h for v in x["inst"].values())
