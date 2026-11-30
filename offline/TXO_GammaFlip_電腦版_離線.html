@@ -889,6 +889,15 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .hn-lg i{flex:0 0 22px;height:0}.hn-lg i.ln{border-top:3px solid var(--accent)}.hn-lg i.ln.f{border-top:3px dashed var(--flip)}.hn-lg i.dt{flex:0 0 10px;height:10px;border-radius:50%;margin:0 6px;background:var(--pos)}.hn-lg i.dt.n{background:var(--neg)}.hn li>span{color:var(--d-mut,#51607A)}
 .hn .hn-t{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin:2px 0}.hn .hn-t th,.hn .hn-t td{padding:4px 6px;text-align:right;white-space:normal;font-family:inherit;border-bottom:1px solid var(--d-line2,#E4E9F0)}.hn .hn-t th{font-weight:500;color:var(--d-mut,#51607A)}.hn .hn-t th:first-child,.hn .hn-t td:first-child{text-align:left;padding-left:0;font-weight:700}
 @media (max-width:480px){.hn li{grid-template-columns:1fr}.hn li>span,.hn li>table,.hn li>ul{grid-column:1}}
+.pl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;--c:#51607A;--cb:#EEF1F4}
+.pl-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:9px 12px 9px 10px;border-radius:10px;border-left:4px solid var(--c);background:var(--cb);font-size:14px;line-height:1.6;color:var(--d-ink,inherit);margin:0}
+.pl-list li::before,.pl-list li::marker{content:none}
+.pl-no{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:700 12px "IBM Plex Mono",ui-monospace,monospace;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.pl-tag{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px}
+.pl-list .hl{color:var(--c)!important;font-weight:700;background:none}
+.pl-long{--c:#B3261E;--cb:#FDF0EE}.pl-short{--c:#17693A;--cb:#EAF6EF}.pl-opt{--c:#6B3FA0;--cb:#F3EDFA}.pl-stop{--c:#9A4A00;--cb:#FDF2E3}.pl-exp{--c:#1B5AA8;--cb:#EAF1FB}.pl-ctrl{--c:#33415A;--cb:#EEF1F4}.pl-note{--c:#6B778C;--cb:#F4F6F9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-long{--c:#FF8F80;--cb:#3A1D1A}:root:not([data-theme="light"]) .pl-short{--c:#5FD39A;--cb:#12301F}:root:not([data-theme="light"]) .pl-opt{--c:#C7A6FF;--cb:#2A2147}:root:not([data-theme="light"]) .pl-stop{--c:#FFB86B;--cb:#3A2A10}:root:not([data-theme="light"]) .pl-exp{--c:#8DB8F5;--cb:#16263F}:root:not([data-theme="light"]) .pl-ctrl{--c:#C6D0DE;--cb:#222C3A}:root:not([data-theme="light"]) .pl-note{--c:#9AA8BD;--cb:#1C2532}:root:not([data-theme="light"]) .pl-no{color:#0F1B2D}}
+:root[data-theme="dark"] .pl-long{--c:#FF8F80;--cb:#3A1D1A}:root[data-theme="dark"] .pl-short{--c:#5FD39A;--cb:#12301F}:root[data-theme="dark"] .pl-opt{--c:#C7A6FF;--cb:#2A2147}:root[data-theme="dark"] .pl-stop{--c:#FFB86B;--cb:#3A2A10}:root[data-theme="dark"] .pl-exp{--c:#8DB8F5;--cb:#16263F}:root[data-theme="dark"] .pl-ctrl{--c:#C6D0DE;--cb:#222C3A}:root[data-theme="dark"] .pl-note{--c:#9AA8BD;--cb:#1C2532}:root[data-theme="dark"] .pl-no{color:#0F1B2D}
 .rs h4{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--d-mut);letter-spacing:.04em}.rs .inst-blk{display:flex;flex-direction:column;gap:2px;min-width:0}.rs .inst-blk>b{font-size:14px}.rs .inst-note{margin:0;font-size:12px;color:var(--d-mut)}
 .rs table.inst{min-width:0;table-layout:auto}.rs table.inst td,.rs table.inst th{white-space:normal;font-family:inherit;padding:7px 6px}.rs table.inst small{display:block;font-size:11px;color:var(--d-mut);font-weight:400}.rs table.inst .ch{white-space:nowrap}.rs table.inst th{white-space:nowrap}.rs table.inst b{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;font-weight:600;white-space:nowrap}.rs table.inst td:first-child b{font-family:inherit}
 @media (max-width:720px){
@@ -1342,7 +1351,7 @@ function render(){
         <p class="verdict">${adv.verdict}</p>
         <dl class="kv lv">${adv.levels.map(([k,v])=>`<dt>${k}</dt><dd>${k==="\u5230\u671f\u7d50\u7b97"&&adv.expList?`<ul class="exl">${adv.expList.map(x=>`<li><b>${x.code}</b><span>${x.date}\u7d50\u7b97</span><span>\u5269 ${x.cal} \u5929\uff08${x.td} \u500b\u4ea4\u6613\u65e5\uff09</span></li>`).join("")}</ul>`:v}</dd>`).join("")}</dl>
         <b>\u5177\u9ad4\u64cd\u4f5c</b>
-        <ol>${adv.plan.map(t=>`<li>${hlPlan(t)}</li>`).join("")}</ol>
+        <ol class="pl-list">${adv.plan.map(planLi).join("")}</ol>
       </div>
       <dl class="kv"><dt>\u672c\u5340\u584a GEX\uff08\u6bcf 1%\uff09</dt><dd>${sgn(gg,2)} \u5104</dd><dt>\u672c\u5340\u584a Flip</dt><dd>${f===null?"\u5340\u9593\u5167\u7121":fmt(f,0)}</dd><dt>\u672c\u5340\u584a Call / Put Wall</dt><dd>${w.call?fmt(w.call,0):"\u2014"} / ${w.put?fmt(w.put,0):"\u2014"}</dd><dt>\u672a\u5e73\u5009\u5408\u8a08</dt><dd>${fmt(oi,0)} \u53e3</dd></dl>
       <div class="tablewrap"><table class="mini"><thead><tr><th>\u5230\u671f</th><th>\u7d50\u7b97\u65e5\uff5c\u5269\u9918</th><th>\u6700\u5927\u672a\u5e73\u5009</th><th>\u75db\u9ede</th></tr></thead><tbody>${
@@ -1511,6 +1520,10 @@ function strikeNear(rows,target,isCall,dir){
 function px(rows,K,isCall){const o=rows.find(x=>x.K===K&&x.isCall===isCall);return o&&isFinite(o.px)?o.px:null;}
 const r10=v=>Math.round(v/10)*10;
 /* \u5177\u9ad4\u64cd\u4f5c\u7684\u91cd\u9ede\u6a19\u7d05\uff1a\u505c\u640d\u3001\u76ee\u6a19\u3001\u5931\u6548\uff0f\u7ffb\u8f49\u689d\u4ef6\u3001\u95dc\u9375\u52d5\u4f5c\uff08\u532f\u51fa\u6642\u6703\u88ab strip \u62ff\u6389\uff0c\u4e0d\u5f71\u97ff\u6587\u5b57\uff09 */
+/* \u5177\u9ad4\u64cd\u4f5c\uff1a\u4f9d\u7b56\u7565\u985e\u578b\u5206\u8272\uff08\u505a\u591a\u7d05\u3001\u505a\u7a7a\u7da0\u3001\u9078\u64c7\u6b0a\u7d2b\u3001\u505c\u640d\u5931\u6548\u6a58\u3001\u7d50\u7b97\u85cd\u3001\u63a7\u7ba1\u7070\u85cd\uff09\uff0c\u6bcf\u689d\u524d\u9762\u6a19\u51fa\u985e\u578b */
+const PLAN_CAT=[[/^\u671f\u8ca8\u4f4e\u63a5/,"long","\u505a\u591a"],[/^(\u671f\u8ca8\u9ad8\u51fa|\u671f\u8ca8\u9806\u52e2)/,"short","\u505a\u7a7a"],[/^\u9078\u64c7\u6b0a/,"opt","\u9078\u64c7\u6b0a"],[/^(\u5931\u6548\u689d\u4ef6|\u7ffb\u591a\u689d\u4ef6|\u8f49\u5f37\u689d\u4ef6)/,"stop","\u505c\u640d\u5931\u6548"],[/^(\u7d50\u7b97\u5f8c|\u7d50\u7b97\u65e5\u63d0\u9192)/,"exp","\u7d50\u7b97"],[/^(\u90e8\u4f4d\u63a7\u7ba1|\u89c0\u671b\u70ba\u4e3b|\u689d\u4ef6\u55ae)/,"ctrl","\u63a7\u7ba1"]];
+function planLi(t,i){const c=PLAN_CAT.find(x=>x[0].test(t))||[null,"note","\u5099\u8a3b"];
+  return `<li class="pl-${c[1]}"><span class="pl-no">${i+1}</span><div><span class="pl-tag">${c[2]}</span>${hlPlan(t)}</div></li>`;}
 function hlPlan(t){
   if(/<[a-z]/i.test(t))return t;
   return t

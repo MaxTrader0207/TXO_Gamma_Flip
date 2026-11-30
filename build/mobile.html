@@ -872,6 +872,15 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .hn-lg i{flex:0 0 22px;height:0}.hn-lg i.ln{border-top:3px solid var(--accent)}.hn-lg i.ln.f{border-top:3px dashed var(--flip)}.hn-lg i.dt{flex:0 0 10px;height:10px;border-radius:50%;margin:0 6px;background:var(--pos)}.hn-lg i.dt.n{background:var(--neg)}.hn li>span{color:var(--d-mut,#51607A)}
 .hn .hn-t{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin:2px 0}.hn .hn-t th,.hn .hn-t td{padding:4px 6px;text-align:right;white-space:normal;font-family:inherit;border-bottom:1px solid var(--d-line2,#E4E9F0)}.hn .hn-t th{font-weight:500;color:var(--d-mut,#51607A)}.hn .hn-t th:first-child,.hn .hn-t td:first-child{text-align:left;padding-left:0;font-weight:700}
 @media (max-width:480px){.hn li{grid-template-columns:1fr}.hn li>span,.hn li>table,.hn li>ul{grid-column:1}}
+.pl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;--c:#51607A;--cb:#EEF1F4}
+.pl-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:9px 12px 9px 10px;border-radius:10px;border-left:4px solid var(--c);background:var(--cb);font-size:14px;line-height:1.6;color:var(--d-ink,inherit);margin:0}
+.pl-list li::before,.pl-list li::marker{content:none}
+.pl-no{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:700 12px "IBM Plex Mono",ui-monospace,monospace;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.pl-tag{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px}
+.pl-list .hl{color:var(--c)!important;font-weight:700;background:none}
+.pl-long{--c:#B3261E;--cb:#FDF0EE}.pl-short{--c:#17693A;--cb:#EAF6EF}.pl-opt{--c:#6B3FA0;--cb:#F3EDFA}.pl-stop{--c:#9A4A00;--cb:#FDF2E3}.pl-exp{--c:#1B5AA8;--cb:#EAF1FB}.pl-ctrl{--c:#33415A;--cb:#EEF1F4}.pl-note{--c:#6B778C;--cb:#F4F6F9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-long{--c:#FF8F80;--cb:#3A1D1A}:root:not([data-theme="light"]) .pl-short{--c:#5FD39A;--cb:#12301F}:root:not([data-theme="light"]) .pl-opt{--c:#C7A6FF;--cb:#2A2147}:root:not([data-theme="light"]) .pl-stop{--c:#FFB86B;--cb:#3A2A10}:root:not([data-theme="light"]) .pl-exp{--c:#8DB8F5;--cb:#16263F}:root:not([data-theme="light"]) .pl-ctrl{--c:#C6D0DE;--cb:#222C3A}:root:not([data-theme="light"]) .pl-note{--c:#9AA8BD;--cb:#1C2532}:root:not([data-theme="light"]) .pl-no{color:#0F1B2D}}
+:root[data-theme="dark"] .pl-long{--c:#FF8F80;--cb:#3A1D1A}:root[data-theme="dark"] .pl-short{--c:#5FD39A;--cb:#12301F}:root[data-theme="dark"] .pl-opt{--c:#C7A6FF;--cb:#2A2147}:root[data-theme="dark"] .pl-stop{--c:#FFB86B;--cb:#3A2A10}:root[data-theme="dark"] .pl-exp{--c:#8DB8F5;--cb:#16263F}:root[data-theme="dark"] .pl-ctrl{--c:#C6D0DE;--cb:#222C3A}:root[data-theme="dark"] .pl-note{--c:#9AA8BD;--cb:#1C2532}:root[data-theme="dark"] .pl-no{color:#0F1B2D}
 .rs h4{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--d-mut);letter-spacing:.04em}.rs .inst-blk{display:flex;flex-direction:column;gap:2px;min-width:0}.rs .inst-blk>b{font-size:14px}.rs .inst-note{margin:0;font-size:12px;color:var(--d-mut)}
 .rs table.inst{min-width:0;table-layout:auto}.rs table.inst td,.rs table.inst th{white-space:normal;font-family:inherit;padding:7px 6px}.rs table.inst small{display:block;font-size:11px;color:var(--d-mut);font-weight:400}.rs table.inst .ch{white-space:nowrap}.rs table.inst th{white-space:nowrap}.rs table.inst b{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;font-weight:600;white-space:nowrap}.rs table.inst td:first-child b{font-family:inherit}
 @media (max-width:720px){
@@ -1252,6 +1261,10 @@ function strikeNear(rows,target,isCall,dir){
 function px(rows,K,isCall){const o=rows.find(x=>x.K===K&&x.isCall===isCall);return o&&isFinite(o.px)?o.px:null;}
 const r10=v=>Math.round(v/10)*10;
 /* 具體操作的重點標紅：停損、目標、失效／翻轉條件、關鍵動作（匯出時會被 strip 拿掉，不影響文字） */
+/* 具體操作：依策略類型分色（做多紅、做空綠、選擇權紫、停損失效橘、結算藍、控管灰藍），每條前面標出類型 */
+const PLAN_CAT=[[/^期貨低接/,"long","做多"],[/^(期貨高出|期貨順勢)/,"short","做空"],[/^選擇權/,"opt","選擇權"],[/^(失效條件|翻多條件|轉強條件)/,"stop","停損失效"],[/^(結算後|結算日提醒)/,"exp","結算"],[/^(部位控管|觀望為主|條件單)/,"ctrl","控管"]];
+function planLi(t,i){const c=PLAN_CAT.find(x=>x[0].test(t))||[null,"note","備註"];
+  return `<li class="pl-${c[1]}"><span class="pl-no">${i+1}</span><div><span class="pl-tag">${c[2]}</span>${hlPlan(t)}</div></li>`;}
 function hlPlan(t){
   if(/<[a-z]/i.test(t))return t;
   return t
@@ -1578,7 +1591,7 @@ function renderBlock(){
     <p class="verdict">${adv.verdict}</p>
     <dl class="lv">${adv.levels.map(([k,v])=>`<div${k==="到期結算"?' class="wide"':""}><dt>${k}</dt><dd>${k==="到期結算"&&adv.expList?`<ul class="exl">${adv.expList.map(x=>`<li><b>${x.code}</b><span>${x.date}結算</span><span>剩 ${x.cal} 天（${x.td} 個交易日）</span></li>`).join("")}</ul>`:v}</dd></div>`).join("")}</dl>
     <h2>具體操作</h2>
-    <ol class="plan">${adv.plan.map(t=>`<li><span>${hlPlan(t)}</span></li>`).join("")}</ol>
+    <ol class="pl-list">${adv.plan.map(planLi).join("")}</ol>
     <div class="acts"><button type="button" class="btn primary" data-ex="copy">複製到 LINE／筆記</button><button type="button" class="btn dl" data-ex="txt">下載 .txt</button></div>
     <div class="acts"><button type="button" class="btn" data-ex="copyall">複製三個區塊</button></div>`;
 }
