@@ -246,7 +246,7 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans 
 .m2-lad li+li{border-top:1px solid var(--line)}
 .m2-lad li>b{font-size:15px;font-weight:600}.m2-lad em{font-style:normal;text-align:right;white-space:nowrap}.m2-lad em b{font-weight:700}
 .m2-lad li.up{border-left-color:#C2410C}.m2-lad li.dn{border-left-color:#1D4ED8}
-.m2-lad li.now{background:#0F1B2D;color:#fff;border-left-color:#0F1B2D;border-radius:10px;border-top:0;font-weight:700;margin:4px 0}.m2-lad li.now small{color:#BFD0EA}.m2-lad li.now+li{border-top:0}
+.m2-lad li.now{background:#0F1B2D;color:#fff;border-left-color:#0F1B2D;border-radius:10px;border-top:0;font-weight:700;margin:4px 0}#m2 .m2-lad li.now small{color:#BFD0EA}.m2-lad li.ma>span{font-size:12.5px;white-space:nowrap}.m2-lad li.now+li{border-top:0}
 .m2-lad li.est>b,.m2-lad li.est>span{color:var(--navy)}.m2-lad li.flip>b,.m2-lad li.flip>span{color:var(--badfg)}
 #m2 .dk-sl{margin:0}#m2 .dk-vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .m2-pos{padding:10px 0;display:flex;flex-direction:column;gap:6px}.m2-pos+.m2-pos{border-top:1px solid var(--line)}.m2-pos>span{font-size:13px;color:var(--mut)}
@@ -840,6 +840,10 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk,#m2{--ma30:#0E7C86;--ma60:#7B3FD1;--ma100:#B0267A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dk,:root:not([data-theme="light"]) #m2{--ma30:#5FD4D0;--ma60:#C0A2FF;--ma100:#FF8FC7}}
 :root[data-theme="dark"] .dk,:root[data-theme="dark"] #m2{--ma30:#5FD4D0;--ma60:#C0A2FF;--ma100:#FF8FC7}
+.dk,#m2{--on-c:#1B5AA8;--on-o:#B45309;--on-v:#17693A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dk,:root:not([data-theme="light"]) #m2{--on-c:#8DB8F5;--on-o:#FFB86B;--on-v:#5FD39A}}
+:root[data-theme="dark"] .dk,:root[data-theme="dark"] #m2{--on-c:#8DB8F5;--on-o:#FFB86B;--on-v:#5FD39A}
+.on-c,.on-o,.on-v{font-weight:700}.on-c{color:var(--on-c)}.on-o{color:var(--on-o)}.on-v{color:var(--on-v)}
 .ma30{--mc:var(--ma30)}.ma60{--mc:var(--ma60)}.ma100{--mc:var(--ma100)}
 .dk-lvt tr.ma td:first-child,.dk-lvt tr.ma td:nth-child(2),.m2-lad li.ma>b,.m2-lad li.ma>span{color:var(--mc);font-weight:600}
 .dk-lvt tr.ma td:nth-child(2)::before,.m2-lad li.ma>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mc);margin-right:7px}
@@ -1045,7 +1049,7 @@ function deskModel(c){
 
   /* 關鍵價位 */
   const nearRows=rows.filter(x=>x.exp>val&&x.code===plan.code),mx=isC=>{let b=null;for(const x of nearRows)if(x.isCall===isC&&x.oi>0&&(!b||x.oi>b.oi))b=x;return b;};
-  const oiNote=b=>{if(!b)return "";const v=isFinite(b.px)&&b.px>0?b.oi*b.px*50:null;return `${plan.code}｜${dkN(b.oi)} 口${v==null?"":`｜市值約 ${v>=1e8?(v/1e8).toFixed(1)+" 億元":dkN(v/1e4)+" 萬元"}（結算價 ${dkF(b.px)} 點）`}`;};
+  const oiNote=b=>{if(!b)return "";const v=isFinite(b.px)&&b.px>0?b.oi*b.px*50:null;return `<span class="on-c">${plan.code}</span>｜<span class="on-o">${dkN(b.oi)} 口</span>${v==null?"":`｜<span class="on-v">市值約 ${v>=1e8?(v/1e8).toFixed(1)+" 億元":dkN(v/1e4)+" 萬元"}</span>（結算價 ${dkF(b.px)} 點）`}`;};
   const mxC=mx(true),mxP=mx(false);
   const t0=tiers[0],lv=[];
   /* 關鍵價位的中心：日盤用加權指數收盤（均線、選擇權結算都以指數為準）；夜盤重算或缺指數時退回台指期 */
@@ -1187,7 +1191,7 @@ ${card("buy","買方","兩條規則各自獨立；回測不支持的規則不列
   const nRow=Math.max(1,rowsEnd.length),lineH=`<div class="dk-axis" style="height:${96+nRow*58+26}px"><div class="bar"></div>
 ${K.E?`<div class="bnd e" style="left:${X(KS-K.E/2)}%;width:${X(KS+K.E/2)-X(KS-K.E/2)}%"></div>`:""}${K.dayHi&&K.dayLo?`<div class="bnd d" style="left:${X(K.dayLo)}%;width:${X(K.dayHi)-X(K.dayLo)}%"></div>`:""}
 <div class="spot" style="left:${X(KS)}%"></div><div class="spotl${X(KS)>80?" r":""}" style="left:${X(KS)}%"><span>現價（${K.refName}）</span><b class="mono">${dkN(KS)}</b></div>
-${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note&&l.note.length<8?"・"+l.note:""}</span><i>${l.pct}｜${l.tag}</i></div>`).join("")}
+${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note&&l.note.length<8&&l.note.indexOf("<")<0?"・"+l.note:""}</span><i>${l.pct}｜${l.tag}</i></div>`).join("")}
 <div class="ends"><span>${dkN(lo)}（${dkPct(lo,KS)}）</span><span>${dkN(hi)}（${dkPct(hi,KS)}）</span></div></div>`;
   const outT=l=>`${l.label} ${dkN(l.v)}（${l.pct}，${l.tag}${l.note?"，"+l.note:""}）`;
   const tbl=[...all,{v:KS,label:`現價（${K.refName}）`,cls:"now",tag:"",pct:"",note:K.fut?`台指期 ${dkN(K.fut)}，價差 ${dkSN(K.fut-KS)} 點`:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");
