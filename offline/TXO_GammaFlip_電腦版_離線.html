@@ -1068,7 +1068,7 @@ function deskModel(c){
   add(mx(true),"Call \u6700\u5927\u672a\u5e73\u5009","coi","C");add(mx(false),"Put \u6700\u5927\u672a\u5e73\u5009","","P");
   if(bt.flip)add(bt.flip,"\u5408\u4f75 Flip\uff08\u7d05\u7da0\u71c8\u5206\u754c\uff09","flip");
   if(flipM&&(!bt.flip||Math.abs(flipM-bt.flip)>1))add(flipM,dayRed?"\u6708\u9078 Flip":"\u6708\u9078 Flip\uff08\u8dcc\u7834\u8f49\u7d05\u71c8\uff09","flip");
-  for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA\uff08${l.rising?"\u4e0a\u63da":"\u4e0b\u5f4e"}\uff09`,"ma ma"+l.n);
+  for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA\uff08${l.rising?"\u2191 \u4e0a\u63da":"\u2193 \u4e0b\u5f4e"}\uff09`,"ma ma"+l.n);
   if(t0&&t0.D!=null){add(t0.ok?t0.Kc:F+t0.D,`\u8ce3\u65b9 Call \u6700\u8fd1\u53ef\u8ce3\uff08${t0.name}\uff09`,"sell","C",t0.ok?"":t0.fit?"":"\u7121\u639b\u724c");add(t0.ok?t0.Kp:F-t0.D,`\u8ce3\u65b9 Put \u6700\u8fd1\u53ef\u8ce3\uff08${t0.name}\uff09`,"sell","P",t0.ok?"":t0.fit?"":"\u7121\u639b\u724c");}
   const oh=c.ohlc||[];
   const levels={S0,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E};

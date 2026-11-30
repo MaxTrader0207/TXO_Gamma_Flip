@@ -1054,7 +1054,7 @@ function deskModel(c){
   add(mx(true),"Call 最大未平倉","coi","C");add(mx(false),"Put 最大未平倉","","P");
   if(bt.flip)add(bt.flip,"合併 Flip（紅綠燈分界）","flip");
   if(flipM&&(!bt.flip||Math.abs(flipM-bt.flip)>1))add(flipM,dayRed?"月選 Flip":"月選 Flip（跌破轉紅燈）","flip");
-  for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA（${l.rising?"上揚":"下彎"}）`,"ma ma"+l.n);
+  for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA（${l.rising?"↑ 上揚":"↓ 下彎"}）`,"ma ma"+l.n);
   if(t0&&t0.D!=null){add(t0.ok?t0.Kc:F+t0.D,`賣方 Call 最近可賣（${t0.name}）`,"sell","C",t0.ok?"":t0.fit?"":"無掛牌");add(t0.ok?t0.Kp:F-t0.D,`賣方 Put 最近可賣（${t0.name}）`,"sell","P",t0.ok?"":t0.fit?"":"無掛牌");}
   const oh=c.ohlc||[];
   const levels={S0,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E};
