@@ -852,6 +852,7 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .iv-fig svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;overflow:visible}
 .iv-fig path.iv-up{fill:var(--iv-up)}.iv-fig path.iv-dn{fill:var(--iv-dn)}.iv-ax{stroke:var(--d-line);stroke-width:1}
 .iv-t{font:600 11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-ink)}.iv-x{font:11px "Noto Sans TC",system-ui,sans-serif;fill:var(--d-mut)}.iv-n{font:500 11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-ink)}
+.iv-p{font:11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-mut)}
 .iv-g:hover path{opacity:.75}
 .iv-lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--d-mut)}.iv-lg span{display:inline-flex;align-items:center;gap:6px}.iv-lg i{width:12px;height:12px;border-radius:3px}.iv-lg i.iv-up{background:var(--iv-up)}.iv-lg i.iv-dn{background:var(--iv-dn)}
 .rs details.iv-tb{border:0}.rs details.iv-tb>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--d-mut);padding:0}.rs details.iv-tb>summary::-webkit-details-marker{display:none}
@@ -1199,22 +1200,22 @@ function instHtml(I,hist){
     return `<span class="ch">${d>0?"▲":d<0?"▼":"－"} ${Math.round(Math.abs(d)).toLocaleString("zh-TW")}</span><small>${p==null?"前一日為 0":(d>0?"+":d<0?"−":"")+Math.abs(p).toFixed(1)+"%"}</small>`;};
   const T=days.slice().reverse(),num=v=>Math.round(Math.abs(v)).toLocaleString("zh-TW");
   const chart=(k,leg,name)=>{const pts=T.map(({cur,prev})=>{const c=cur.inst[k],p=prev.inst[k];return {d:cur.date,net:c?c[leg]:null,ch:c&&p&&c[leg]!=null&&p[leg]!=null?c[leg]-p[leg]:null,prev:p?p[leg]:null};});
-    const mx=Math.max(1,...pts.map(x=>Math.abs(x.ch||0))),W=300,Hh=46,y0=74,step=W/pts.length,bw=Math.min(30,step*0.5);
+    const mx=Math.max(1,...pts.map(x=>Math.abs(x.ch||0))),W=300,Hh=46,y0=78,step=W/pts.length,bw=Math.min(30,step*0.5);
     const bars=pts.map((x,i)=>{const cx=step*i+step/2,dt=dkDate(x.d),lab=`${String(dt.getMonth()+1).padStart(2,"0")}/${String(dt.getDate()).padStart(2,"0")}`;
-      if(x.ch==null)return `<text x="${cx}" y="${y0+4}" class="iv-t" text-anchor="middle">—</text><text x="${cx}" y="150" class="iv-x" text-anchor="middle">${lab}</text>`;
+      if(x.ch==null)return `<text x="${cx}" y="${y0+4}" class="iv-t" text-anchor="middle">—</text><text x="${cx}" y="168" class="iv-x" text-anchor="middle">${lab}</text>`;
       const h=Math.max(x.ch===0?0:2,Math.abs(x.ch)/mx*Hh),up=x.ch>0,y=up?y0-h:y0,r=Math.min(4,h);
       const path=up?`M${cx-bw/2},${y0}v${-(h-r)}q0,${-r} ${r},${-r}h${bw-2*r}q${r},0 ${r},${r}v${h-r}z`:`M${cx-bw/2},${y0}v${h-r}q0,${r} ${r},${r}h${bw-2*r}q${r},0 ${r},${-r}v${-(h-r)}z`;
-      const pc=x.prev?x.ch/Math.abs(x.prev)*100:null;
-      return `<g class="iv-g"><title>${dkMD(dt)} ${k} ${name}：淨額 ${sg(x.net)} 口，較前一日 ${x.ch>0?"增加":x.ch<0?"減少":"持平"} ${num(x.ch)} 口${pc==null?"":`（${pc>0?"+":"−"}${Math.abs(pc).toFixed(1)}%）`}</title><rect x="${step*i}" y="0" width="${step}" height="176" fill="transparent"/>
-${h?`<path d="${path}" class="${up?"iv-up":"iv-dn"}"/>`:""}<text x="${cx}" y="${up?y-5:y+h+13}" class="iv-t" text-anchor="middle">${x.ch>0?"▲":x.ch<0?"▼":""}${num(x.ch)}</text>
-<text x="${cx}" y="150" class="iv-x" text-anchor="middle">${lab}（${wk(dt)}）</text><text x="${cx}" y="168" class="iv-n" text-anchor="middle">${sg(x.net)}</text></g>`;}).join("");
-    return `<figure class="iv-fig"><figcaption><b>${name} 淨額的每日變化</b><span>單位：口</span></figcaption><svg viewBox="0 0 ${W} 176" role="img" aria-label="${k} ${name} 淨額近 ${pts.length} 個交易日的每日變化"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" class="iv-ax"/>${bars}</svg><span class="iv-cap">日期下方的數字是當日淨額</span></figure>`;};
+      const pc=x.prev?x.ch/Math.abs(x.prev)*100:null,pcT=pc==null?"—":(pc>0?"+":pc<0?"−":"")+Math.abs(pc).toFixed(1)+"%";
+      return `<g class="iv-g"><title>${dkMD(dt)} ${k} ${name}：淨額 ${sg(x.net)} 口，較前一日 ${x.ch>0?"增加":x.ch<0?"減少":"持平"} ${num(x.ch)} 口${pc==null?"":`（${pc>0?"+":"−"}${Math.abs(pc).toFixed(1)}%）`}</title><rect x="${step*i}" y="0" width="${step}" height="194" fill="transparent"/>
+${h?`<path d="${path}" class="${up?"iv-up":"iv-dn"}"/>`:""}<text x="${cx}" y="${up?y-17:y+h+13}" class="iv-t" text-anchor="middle">${x.ch>0?"▲":x.ch<0?"▼":""}${num(x.ch)}</text><text x="${cx}" y="${up?y-5:y+h+25}" class="iv-p" text-anchor="middle">${pcT}</text>
+<text x="${cx}" y="168" class="iv-x" text-anchor="middle">${lab}（${wk(dt)}）</text><text x="${cx}" y="186" class="iv-n" text-anchor="middle">${sg(x.net)}</text></g>`;}).join("");
+    return `<figure class="iv-fig"><figcaption><b>${name} 淨額的每日變化</b><span>單位：口</span></figcaption><svg viewBox="0 0 ${W} 194" role="img" aria-label="${k} ${name} 淨額近 ${pts.length} 個交易日的每日變化"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" class="iv-ax"/>${bars}</svg><span class="iv-cap">長條旁：變化口數與百分比（相對前一日淨額）；日期下方：當日淨額</span></figure>`;};
   const tbl=k=>`<table class="inst wk"><thead><tr><th>日期</th><th>Call 淨額</th><th>日變化</th><th>Put 淨額</th><th>日變化</th></tr></thead><tbody>${days.map(({cur,prev})=>{const c=cur.inst[k],p=prev.inst[k];if(!c)return "";
       return `<tr><td>${dkMD(dkDate(cur.date))}</td><td><b>${sg(c.C)}</b></td><td>${chg(c.C,p&&p.C)}</td><td><b>${sg(c.P)}</b></td><td>${chg(c.P,p&&p.P)}</td></tr>`;}).join("")}</tbody></table>`;
   const wkTxt=days.length?`<h4>近 ${days.length} 個交易日每日變化</h4><div class="iv-lg"><span><i class="iv-up"></i>▲ 淨額增加（往淨多方向）</span><span><i class="iv-dn"></i>▼ 淨額減少（往淨空方向）</span></div>
 ${order.map(k=>`<div class="inst-blk"><b>${k}</b><div class="iv-row">${chart(k,"C","Call")}${chart(k,"P","Put")}</div><details class="iv-tb"><summary><span class="pm" aria-hidden="true"></span>看數字表</summary>${tbl(k)}</details></div>`).join("")}`
     :`<p class="inst-note">每日變化需要至少兩個交易日的紀錄，累積後自動顯示。</p>`;
-  return `<h4>今日部位（未平倉，單位：口）</h4>${today}${wkTxt}<p class="inst-note">淨額＝多方未平倉 − 空方未平倉，正值為淨多、負值為淨空。日變化＝當日淨額 − 前一交易日淨額；長條由中線往上是增加、往下是減少，每張圖的高度各自以該圖最大變化為準，不能跨圖比較長短。數字表裡的百分比以前一日淨額的絕對值為基準。資料來源：期交所三大法人選擇權買賣權分計。</p>`;
+  return `<h4>今日部位（未平倉，單位：口）</h4>${today}${wkTxt}<p class="inst-note">淨額＝多方未平倉 − 空方未平倉，正值為淨多、負值為淨空。日變化＝當日淨額 − 前一交易日淨額；長條由中線往上是增加、往下是減少，每張圖的高度各自以該圖最大變化為準，不能跨圖比較長短。百分比以前一日淨額的絕對值為基準，前一日淨額很小或多空翻轉時百分比會很大，這時看口數較準。資料來源：期交所三大法人選擇權買賣權分計。</p>`;
 }
 /* ---------- render ---------- */
 let profileChart,strikeChart;
