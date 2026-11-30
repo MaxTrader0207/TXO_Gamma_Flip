@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
   let fail = 0;
   const cases = [
     ["index.html", { width: 1300, height: 900 }, ["#desk .dk-hero", "#desk .dk-vgrid", "#btLight", ".expchips", "#paperBody"]],
-    ["mobile.html", { width: 390, height: 844 }, ["#desk .dk-hero", "#desk .dk-vgrid", "#btLight", ".expchips", "#paperBody", "#barSt"]],
+    ["mobile.html", { width: 390, height: 844 }, ["#m2 .m2-verdict", "#m2 .m2-nav", "#btLight", ".expchips", "#paperBody"]],
   ];
   for (const [u, vp, sels] of cases) {
     const p = await b.newPage({ viewport: vp });

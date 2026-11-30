@@ -169,8 +169,96 @@ table.mini th{color:var(--muted);font-weight:500}
 .sizeform{display:flex;flex-wrap:wrap;gap:8px;align-items:end;font-size:12px}
 .sizeform label{display:grid;gap:2px}.sizeform input{width:130px;max-width:100%}
 .ghost{background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 10px;color:var(--ink);cursor:pointer;font-size:12px}
+body.m2on>header.bar,body.m2on>main{display:none!important}
+#m2{--bg:#EEF1F4;--card:#FFFFFF;--ink:#0F1B2D;--mut:#51607A;--line:#DCE2EA;--soft:#F3F5F8;--navy:#12305C;--navybg:#E5ECF7;--okbg:#E3F3EA;--okfg:#0A5A39;--badbg:#FBE9E7;--badfg:#8C1D18;--chip:#E9EDF2;--chipink:#33415A;--nav:#FFFFFF;
+min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #m2{--bg:#0C121A;--card:#161D27;--ink:#E6EBF2;--mut:#9AA8BD;--line:#2A3443;--soft:#1C2532;--navy:#9DBEFF;--navybg:#1B2A44;--okbg:#123B2B;--okfg:#8BE5B5;--badbg:#4A1F1B;--badfg:#FFB4AB;--chip:#243042;--chipink:#C6D0DE;--nav:#121923}}
+:root[data-theme="dark"] #m2{--bg:#0C121A;--card:#161D27;--ink:#E6EBF2;--mut:#9AA8BD;--line:#2A3443;--soft:#1C2532;--navy:#9DBEFF;--navybg:#1B2A44;--okbg:#123B2B;--okfg:#8BE5B5;--badbg:#4A1F1B;--badfg:#FFB4AB;--chip:#243042;--chipink:#C6D0DE;--nav:#121923}
+#m2 *{box-sizing:border-box}#m2 .mono{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#m2 h1,#m2 h2,#m2 h3,#m2 p{margin:0}#m2 button{font:inherit;color:inherit}
+#m2 small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.m2-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:48px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line)}
+.m2-top b{font-size:16px}.m2-top span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.m2-top i{width:9px;height:9px;border-radius:50%;background:#1F7A4D}.m2-top i.bad{background:#B3261E}
+.m2-main{max-width:560px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.m2-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.m2-nav button{position:relative;min-height:54px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mut);border-radius:10px;cursor:pointer}
+.m2-nav button.on{color:var(--navy);font-weight:700;background:var(--navybg)}
+.m2-nav .dot{position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;border:2px solid var(--nav)}
+.m2-nav .dot.in{background:#1F7A4D}.m2-nav .dot.no{background:#B45309}.m2-nav .dot.na{background:#8794A8}
+.m2-st{flex:0 0 auto;padding:2px 11px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.m2-st.in{background:#1F7A4D}.m2-st.no{background:#B45309}.m2-st.na{background:#51607A}.m2-st.lg{padding:6px 14px;font-size:14px}
+.m2-verdict{border-radius:16px;background:#0F1B2D;color:#fff;padding:18px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.m2-verdict .eb{font-size:12px;font-weight:700;letter-spacing:.08em;color:#9FB3D1}
+.m2-verdict h1{font-size:27px;line-height:1.25;font-weight:700;text-wrap:balance}
+.m2-side{width:100%;min-height:52px;text-align:left;border:0;border-radius:12px;background:#16263F;padding:10px 30px 10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;position:relative;cursor:pointer}
+.m2-side .k{font-size:13px;font-weight:700;color:#9FB3D1}.m2-side .w{flex:1 1 150px;min-width:0;font-size:14px;color:#E3EAF5}
+.m2-side .g{flex:1 1 100%;font-size:13px;color:#BFD0EA}.m2-side em,.m2-gap em{font-style:normal;font-size:12px;font-weight:700;padding:1px 7px;margin-right:6px;border-radius:4px}
+.m2-side em{background:#27406B;color:#D6E4FA}.m2-gap em{background:var(--navybg);color:var(--navy)}
+.chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:#9FB3D1}
+.m2-card{border-radius:14px;background:var(--card);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.m2-card.dim{opacity:.8}
+.m2-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.m2-sub{font-size:13px;color:var(--mut);flex:1 1 180px}
+.m2-light{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.m2-light i{width:10px;height:10px;border-radius:50%}.m2-light.green{background:var(--okbg);color:var(--okfg)}.m2-light.green i{background:#1F9D62}.m2-light.red{background:var(--badbg);color:var(--badfg)}.m2-light.red i{background:#D9382C}
+.m2-chip{padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--chipink);font-size:13px}
+.m2-strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.m2-d{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.m2-d .mk{font-size:11px;line-height:14px;color:var(--mut)}.m2-d .mk.on{font-weight:700;color:var(--ink)}
+.m2-d .bx{width:100%;height:26px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--chip);color:var(--mut)}
+.m2-d .bx.green{background:#1F7A4D;color:#fff}.m2-d .bx.red{background:#B3261E;color:#fff}
+.m2-d .dt{font-size:12px;font-weight:600;line-height:15px}.m2-d .wk{font-size:10px;line-height:12px;color:var(--mut)}
+.se{font-style:normal;min-width:22px;height:16px;padding:0 3px;border-radius:4px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.se.W{background:#1E4E8C;color:#fff}.se.F{background:#6B3FA0;color:#fff}.se.M{background:#0E7C86;color:#fff}
+.m2-lgl{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)}
+.m2-lgl li{display:flex;align-items:center;gap:10px}.m2-lgl .k{flex:0 0 40px;display:flex;gap:3px;justify-content:flex-start}.m2-lgl .k b{color:var(--ink);font-size:12px}
+.m2-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mut)}.m2-lg span{display:inline-flex;align-items:center;gap:4px}.m2-lg b{color:var(--ink)}
+.m2-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.m2-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+.m2-grid2>.m2-kv{border-radius:14px;background:var(--card);border:1px solid var(--line);padding:11px 12px}.m2-grid2.in>.m2-kv{background:var(--soft);border:0}
+.m2-kv{display:flex;flex-direction:column;min-width:0}.m2-kv>span{font-size:12px;color:var(--mut)}.m2-kv>b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.m2-grid2>.m2-kv>b{font-size:21px}
+.m2-note,.m2-perf{font-size:12px;color:var(--mut)}.m2-note{padding:0 4px}
+.m2-link{width:100%;min-height:50px;position:relative;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 34px 10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.m2-link span{font-size:13px;color:var(--mut)}.m2-link b{font-size:14px;font-weight:500}.m2-link .chev{color:var(--mut)}
+.m2-card.night.on{border-color:#B45309}
+.m2-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}.m2-ph h2{font-size:22px;font-weight:700}.m2-ph span:not(.m2-st){font-size:13px;color:var(--mut)}.m2-ph>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.m2-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.m2-h h3{font-size:15px;font-weight:700}.m2-h>span:not(.m2-tag){font-size:12px;color:var(--mut);text-align:right}
+.m2-prog{display:flex;align-items:center;gap:5px}.m2-prog i{flex:1 1 0;height:6px;border-radius:3px;background:var(--chip)}.m2-prog i.on{background:#1F7A4D}.m2-prog span{flex:0 0 auto;margin-left:6px;font-size:12px;font-weight:700;color:var(--chipink)}
+.m2-conds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.m2-conds li{display:flex;align-items:flex-start;gap:10px;padding:10px 0}.m2-conds li+li{border-top:1px solid var(--line)}
+.m2-conds li>div{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}.m2-conds li>div>b{font-weight:500;font-size:14px}.m2-conds li>div>span{font-size:13px;color:var(--mut)}
+.m2-ck{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--chip);color:var(--chipink)}
+.m2-ck.y{background:#1F7A4D;color:#fff}.m2-ck.bad{background:#B3261E;color:#fff}
+.m2-gap{font-size:13px;color:var(--navy);padding:8px 10px;border-radius:8px;background:var(--navybg)}.m2-gap em{background:var(--card)}
+.m2-tag{flex:0 0 auto;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--chip);color:var(--chipink)}.m2-tag.y{background:var(--okbg);color:var(--okfg)}.m2-tag.bad{background:var(--badbg);color:var(--badfg)}
+.m2-none{padding:10px 12px;border-radius:10px;background:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px}.m2-none>span:last-child{flex:1 1 100%;color:var(--mut)}
+.m2-order{border:2px solid #1F7A4D;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}.m2-order.ex{border:1px dashed var(--mut)}
+.m2-order .h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.m2-legs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m2-legs.one{grid-template-columns:1fr}
+.m2-legs>div{padding:8px 10px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column}.m2-legs span{font-size:12px;color:var(--mut)}.m2-legs b{font-size:22px;font-weight:600;line-height:1.2}
+.m2-warn{font-size:13px;color:var(--badfg)}
+.m2-fold{border-radius:10px;background:var(--soft)}.m2-fold>summary{list-style:none;cursor:pointer;min-height:46px;padding:10px 12px;font-size:13px;display:flex;align-items:center;gap:8px}.m2-fold>summary::-webkit-details-marker{display:none}
+.m2-fold>:not(summary){margin:0 10px 10px}.m2-fold>ul.m2-conds{padding:0 2px}
+#m2 .pm::before{content:"＋";color:var(--mut)}#m2 details[open]>summary .pm::before{content:"－"}
+.m2-rule{display:flex;flex-direction:column}.m2-rule b{font-size:16px}.m2-rule span{font-size:14px;color:var(--navy);font-weight:500}
+.m2-lad{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.m2-lad li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 8px 9px 10px;border-left:3px solid var(--line);font-size:13px}
+.m2-lad li+li{border-top:1px solid var(--line)}
+.m2-lad li>b{font-size:15px;font-weight:600}.m2-lad em{font-style:normal;text-align:right;white-space:nowrap}.m2-lad em b{font-weight:700}
+.m2-lad li.up{border-left-color:#C2410C}.m2-lad li.dn{border-left-color:#1D4ED8}
+.m2-lad li.now{background:#0F1B2D;color:#fff;border-left-color:#0F1B2D;border-radius:10px;border-top:0;font-weight:700;margin:4px 0}.m2-lad li.now small{color:#BFD0EA}.m2-lad li.now+li{border-top:0}
+.m2-lad li.est>b,.m2-lad li.est>span{color:var(--navy)}.m2-lad li.flip>b,.m2-lad li.flip>span{color:var(--badfg)}
+#m2 .dk-sl{margin:0}#m2 .dk-vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m2-pos{padding:10px 0;display:flex;flex-direction:column;gap:6px}.m2-pos+.m2-pos{border-top:1px solid var(--line)}.m2-pos>span{font-size:13px;color:var(--mut)}
+.m2-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.m2-form label{display:grid;gap:3px;font-size:12px;color:var(--mut)}
+.m2-form input{min-height:44px;width:100%;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.m2-form button{grid-column:1/-1;min-height:46px;border:0;border-radius:10px;background:#12305C;color:#fff!important;font-weight:700;cursor:pointer}
+#m2Research .rs{border-radius:14px}
+.m2-health{border-radius:12px}
+.m2-foot{font-size:12px;color:var(--mut);padding:0 4px}
 </style>
 
+<div id="m2"></div><div id="m2Stash" hidden></div>
 <header class="bar">
   <div class="bar-in">
     <div><h1>台指期 Gamma Flip</h1><div id="barDate" class="date">讀取每日資料中…</div></div>
@@ -1232,12 +1320,125 @@ function renderDesk(){
   const el=$("desk");
   deskM=deskModel({bt:state.bt,F:state.spot,atr:state.atr,rows:state.rows,val:state.val,night:NIGHT,hist:history,paper:state.paper,margin:MARGIN,tradeDate:state.tradeDate,
     health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,oiTotals:state.oiTotals,gen:state.gen});
-  el.hidden=!deskM;
-  if(!deskM){$("barSt").innerHTML="";for(const k of ["Gex","Exp","Inst","Rules","Paper","Hist","Src"])$("rs"+k+"S").textContent="";return;}
-  el.innerHTML=deskHtml(deskM,{narrow:true});deskWire(el,deskM,renderDesk);
+  el.hidden=true;
+  if(!deskM){m2Render();$("barSt").innerHTML="";for(const k of ["Gex","Exp","Inst","Rules","Paper","Hist","Src"])$("rs"+k+"S").textContent="";return;}
   $("barSt").innerHTML=`<span>賣</span><span class="dk-st sm ${deskM.sell.st}">${DK_ST[deskM.sell.st]}</span><span>買</span><span class="dk-st sm ${deskM.buy.st}">${DK_ST[deskM.buy.st]}</span><span class="lt ${deskM.light}" role="img" aria-label="${deskM.light==="red"?"紅燈":"綠燈"}"></span>`;
   const sm=deskSummaries(deskM);for(const [k,v] of [["Gex",sm.gex],["Exp",sm.exp],["Inst",sm.inst],["Rules",sm.rules],["Paper",sm.paper],["Hist",sm.hist],["Src",sm.src]])$("rs"+k+"S").textContent=v||"";
+  m2Render();
 }
+/* ===== 手機版新排版模版（M2）：底部分頁，每個分頁一個畫面，不再一路往下捲 ===== */
+const M2_TABS=[["today","今日"],["sell","賣方"],["buy","買方"],["market","市場"],["more","更多"]];
+const M2_ICON={today:'<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/>',sell:'<path d="M12 4v14m0 0-5-5m5 5 5-5M5 21h14"/>',buy:'<path d="M12 20V6m0 0-5 5m5-5 5 5M5 3h14"/>',market:'<path d="M4 19h16M7 16V9m5 7V5m5 11v-5"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+let m2Tab="today";
+function m2Go(t){if(!M2_TABS.some(x=>x[0]===t))t="today";m2Tab=t;try{history_.replaceState(null,"","#"+t);}catch(e){}m2Render();scrollTo(0,0);}
+const history_=window.history;
+function m2Render(){
+  const M=deskM,root=$("m2");if(!root)return;
+  document.body.classList.toggle("m2on",!!M);
+  if(!M){const k=$("research");if(k&&k.parentNode&&k.parentNode.id==="m2Research")$("m2Stash").appendChild(k);root.innerHTML="";return;}
+  const hl=healthHtml(state.tradeDate,NIGHT,undefined,HEALTH);
+  const s=M.sell,b=M.buy,F=M.F,S0=M.S0,cfg=M.cfg,lt=x=>x==="red"?"紅燈":"綠燈";
+  const st=k=>`<span class="m2-st ${k}">${DK_ST[k]}</span>`;
+  const ck=(ok,cls)=>`<span class="m2-ck ${ok?"y":cls||"n"}" aria-hidden="true">${ok?"✓":cls==="bad"?"!":"✕"}</span>`;
+  const bar=(a,n)=>`<div class="m2-prog" role="img" aria-label="${a}／${n} 符合">${Array.from({length:n},(_,i)=>`<i class="${i<a?"on":""}"></i>`).join("")}<span>${a}／${n} 符合</span></div>`;
+  const cond=(title,detail,gap,ok,okT,noT,cls)=>`<li class="${ok?"ok":""}">${ck(ok,cls)}<div><b>${title}</b><span>${detail}</span>${!ok&&gap?`<p class="m2-gap"><em>還差</em>${gap}</p>`:""}</div><span class="m2-tag ${ok?"y":cls||"n"}">${ok?okT||"符合":noT||"未符合"}</span></li>`;
+  const kv=(k,v,sub)=>`<div class="m2-kv"><span>${k}</span><b class="mono">${v}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+  const sMet=(s.green?1:0)+(s.fit?1:0),r1=b.r1,r2=b.r2,t0=s.tiers[0]||{};
+  const dPct=t=>t.D!=null?`±${(t.D/F*100).toFixed(1)}%（±${dkN(t.D)} 點）`:"—";
+  const thrT=t=>t.thr!=null&&t.thr>0?`近 5 日 ATR 降到現價的 ${t.thr.toFixed(1)}% 以下（約 ${dkN(t.thr/100*F)} 點${M.atrPct?`；現在 ${M.atrPct.toFixed(1)}%`:""}）`:"即使 ATR 再低，目前掛牌範圍也不夠";
+  const sellGapS=s.st==="in"?"":!s.green?(M.actFlip?`站回 Flip ${dkN(M.actFlip)}（${dkPct(M.actFlip,S0)}）才轉綠`:"等總 GEX 轉正、燈號轉綠"):!s.fit&&t0.thr>0?`ATR 降到 ${t0.thr.toFixed(1)}% 以下（現在 ${M.atrPct?M.atrPct.toFixed(1):"—"}%）或接近結算`:"等接近結算";
+  const buyGapS=b.st==="in"?"":r1.c1?(r1.c2?"":"紅燈已成立，還差當日收跌"):M.flip?`跌破 Flip ${dkN(M.flip)}（${dkPct(M.flip,F)}）才轉紅`:M.flipM?`±8% 內無 Flip；參考月選 Flip ${dkN(M.flipM)}（${dkPct(M.flipM,F)}）`:"等燈號轉紅";
+
+  /* ---------- 今日 ---------- */
+  const strip=M.strip.map(x=>`<div class="m2-d"><span class="mk${x.mk?" on":""}">${x.mk||"·"}</span><span class="bx ${x.b||"na"}">${x.b==="red"?"紅":x.b==="green"?"綠":"–"}</span><span class="dt">${x.d.slice(3,5)}</span><span class="wk">${x.d.slice(6,7)}</span>${x.st?`<span class="se ${x.st.code==="月選"?"M":x.st.t}">${x.st.code==="月選"?"月":x.st.code}</span>`:`<span class="se"></span>`}</div>`).join("");
+  const ng=M.night,eTxt=M.E?`±${dkN(M.E/2)}`:"—",mon=M.fut?+String(M.fut).slice(4,6):null;
+  const today=`<section class="m2-verdict"><span class="eb">今日結論｜${ng?"盤前版":"盤後版"}　適用 ${M.nextDay}</span><h1>${M.headline}</h1>
+<button type="button" class="m2-side" data-go="sell"><span class="k">賣方</span>${st(s.st)}<span class="w">${s.reason}</span><i class="chev" aria-hidden="true">›</i>${sellGapS?`<span class="g"><em>還差</em>${sellGapS}</span>`:""}</button>
+<button type="button" class="m2-side" data-go="buy"><span class="k">買方</span>${st(b.st)}<span class="w">${b.reason}</span><i class="chev" aria-hidden="true">›</i>${buyGapS?`<span class="g"><em>還差</em>${buyGapS}</span>`:""}</button></section>
+<section class="m2-card"><div class="m2-row"><span class="m2-light ${M.light}"><i></i>${lt(M.light)}</span><span class="m2-sub">${M.lightWhy}</span></div>
+<div class="m2-row"><span class="m2-chip">${M.turned?`今日轉向：${M.dayLight==="red"?"由綠轉紅":"由紅轉綠"}`:M.streak?`連續 ${M.streak} 日${lt(M.dayLight)}，未轉向`:"日盤燈號"}</span></div>
+<div class="m2-h"><h3>近 10 個交易日燈號</h3><span>最右邊是資料日</span></div><div class="m2-strip" aria-label="近 10 個交易日燈號">${strip}</div>
+<ul class="m2-lgl"><li><span class="k"><b>賣</b><b>買</b></span><span>當天有進場訊號（標在燈號上方）</span></li>
+<li><span class="k"><i class="se W">W</i></span><span>週三結算的週選，數字是當月第幾週</span></li>
+<li><span class="k"><i class="se F">F</i></span><span>週五結算的週選，數字是當月第幾週</span></li>
+<li><span class="k"><i class="se M">月</i></span><span>月選，每月第三個週三結算</span></li></ul></section>
+<section class="m2-grid2">${kv(`台指期${mon?` ${mon} 月`:""}`,dkN(F),`當日 ${dkS(M.ret,2)}%${M.ohlc&&M.ohlc[1]?`｜${dkN(M.ohlc[2])} – ${dkN(M.ohlc[1])}`:""}`)}
+${kv(`預估${ng?"今天日盤":"下一交易日"}區間`,eTxt,M.E?`${dkN(S0-M.E/2)} – ${dkN(S0+M.E/2)}`:"缺少 ATR")}
+${kv("Gamma Flip",M.flip?dkN(M.flip):"±8% 內無",M.flip?`距現價 ${dkPct(M.flip,F)}`:M.flipM?`月選 ${dkN(M.flipM)}（${dkPct(M.flipM,F)}）`:"")}
+${kv("最近結算",M.exp.slice(0,5),`${M.code}｜剩 ${M.n} 個交易日`)}</section>
+${ng?`<section class="m2-card night on"><b>盤前更新｜夜盤已更新${ng.t?`（${ng.t}）`:""}</b>${ng.changed?`<span class="m2-tag bad">燈號${ng.bucket==="red"?"由綠轉紅":"由紅轉綠"}</span>`:""}<div class="m2-grid2 in">${kv("夜盤收盤",dkN(ng.close),`${dkSN(ng.chg)} 點（${dkS(ng.chgPct,2)}%）`)}${kv("夜盤燈號",lt(ng.bucket),"結論已用夜盤重算")}</div></section>`
+    :`<p class="m2-note">盤前版：早上夜盤資料更新後，這裡會出現夜盤收盤、燈號，結論改用夜盤重算。</p>`}
+<button type="button" class="m2-link" data-go="more"><span>持倉監控</span><b>${M.pos.length?`${M.pos.length} 筆未平倉`:"目前沒有未平倉部位"}</b><i class="chev" aria-hidden="true">›</i></button>`;
+
+  /* ---------- 賣方 ---------- */
+  const c2d=s.Kmax==null?"最近到期合約沒有可用報價":s.tiers.map(t=>`${t.name} ${dPct(t)}${s.fit?(t.fit?"，有掛牌":"，無掛牌"):""}`).join("；")+`。掛牌最遠${s.fit?"到":"只到"} ${dkPct(s.Kmax,F)}／${dkPct(s.Kmin,F)}`;
+  const c2g=s.fit||s.room==null||!t0.D?"":`${thrT(t0)}${M.n>1?`；或等到結算前 1 日，所需距離縮為 ±${(t0.D1/F*100).toFixed(1)}%${t0.D1>s.room?"（仍超出掛牌範圍）":""}`:""}。`;
+  const ticket=(t,ex)=>{const cr=t.credit,ref=ex?t.F:F,ps=t.perSet,net=t.net;
+    return `<div class="m2-legs"><div><span>賣 Call</span><b class="mono">${dkN(t.Kc)}</b><small>${ex?"成交":t.lc} ${dkF(t.pc)} 點｜${dkPct(t.Kc,ref)}</small></div><div><span>賣 Put</span><b class="mono">${dkN(t.Kp)}</b><small>${ex?"成交":t.lp} ${dkF(t.pp)} 點｜${dkPct(t.Kp,ref)}</small></div></div>
+<div class="m2-grid3">${kv("權利金",dkF(cr)+" 點",dkN(cr*50)+" 元／組")}${ex?kv("結果",t.status==="closed"?dkS(t.pnl)+" 點":"持有中",t.status==="closed"?`結算 ${dkN(t.S)}`:""):kv("建議口數",t.lots!=null?t.lots+" 口":"—",t.lots!=null?"依部位設定":"先設定資金")}${kv("每組保證金",dkN(ps),"元")}
+${kv("權利金÷保證金",(cr*50/ps*100).toFixed(2)+"%",net<=0?"扣費後為負":`扣費後 ${(net*50/ps*100).toFixed(2)}%`)}${kv("損益兩平",`${dkN(t.Kp-cr)}`,"下緣")}${kv("　",`${dkN(t.Kc+cr)}`,"上緣")}</div>
+${net<=0?`<p class="m2-warn">收 ${dkF(cr)} 點，兩邊手續費共 ${dkF(2*M.cost)} 點：權利金低於成本${ex&&t.status==="closed"?`，結算後 ${dkS(t.pnl)} 點`:"，不值得做"}。</p>`:""}`;};
+  const orders=s.tiers.map(t=>t.ok?`<div class="m2-order${t.rs.bad?" ex":""}"><div class="h"><b>${t.name}｜${(+t.k).toFixed(1)} 倍預估波幅</b>${t.rs.bad?`<span class="m2-tag bad">${t.rs.st}</span>`:st("in")}</div>${ticket(t)}</div>`
+    :`<div class="m2-none"><b>${t.name}｜${(+t.k).toFixed(1)} 倍</b><span class="m2-tag n">無單</span><span>${!s.green?"紅燈不做":t.D==null?"缺少 ATR":`需 Call ≥ ${dkN(F+t.D)}、Put ≤ ${dkN(F-t.D)}，${t.fit?"報價不足":"皆無掛牌"}`}</span></div>`).join("");
+  const pv=s.prev,vr=s.vrp,sk=s.skew;
+  const sell=`<header class="m2-ph"><div><h2>賣方</h2><span>賣出勒式，持有到結算</span></div><span class="m2-st lg ${s.st}">今天：${DK_ST[s.st]}</span></header>
+<section class="m2-card"><div class="m2-h"><h3>建倉條件</h3><span>必須全部符合</span></div>${bar(sMet,2)}
+<ul class="m2-conds">${cond("燈號是綠燈",`${lt(M.light)}${M.night?"（夜盤後）":M.streak&&M.light===M.dayLight?`，連續 ${M.streak} 日`:""}；${M.lightWhy}`,M.actFlip?`站回合併 Flip ${dkN(M.actFlip)} 之上（距現價 ${dkPct(M.actFlip,S0)}）。`:"總 GEX 要轉正。",s.green)}
+${cond("安全距離外有掛牌的履約價",c2d,c2g,s.fit)}</ul></section>
+<section class="m2-card"><div class="m2-h"><h3>今日交易單</h3><span>${M.code}｜${M.exp}結算｜剩 ${M.n} 日</span></div>${orders}
+${pv?`<details class="m2-fold"><summary><span class="pm" aria-hidden="true"></span>進場時長什麼樣子（上一筆實際訊號 ${pv.date.slice(5).replace("-","/")}）</summary><div class="m2-order ex"><div class="h"><b>標準｜${pv.code}｜當時現價 ${dkN(pv.F)}</b></div>${ticket(pv,true)}</div></details>`:""}</section>
+<section class="m2-card"><div class="m2-h"><h3>風險提醒</h3><span>不擋進場，影響口數</span></div>
+<ul class="m2-conds">${cond("波動溢價為正",vr?`${dkS(vr.v)} 個百分點：IV30 ${vr.iv.toFixed(1)}%、RV20 ${vr.rv.toFixed(1)}%`:"資料不足","",!!vr&&vr.v>=0,"有利",vr?"不利":"—",vr?"bad":"n")}
+${cond("Put 偏斜不在近 60 日高檔",sk?`第 ${sk.pct} 百分位；進入高檔時口數減半`:"資料不足","",!!sk&&!sk.hi,"正常",sk?"高檔":"—",sk?"bad":"n")}</ul></section>
+<p class="m2-note">規則實績：${s.tiers.map(t=>`${t.name} ${t.rs.txt}（${t.rs.st}）`).join("；")}</p>`;
+
+  /* ---------- 買方 ---------- */
+  const one=px=>cfg&&px?Math.max(0,Math.floor(cfg.cap*cfg.loss/100/(px*50))):null;
+  const bt1=t=>{const L=one(t.px);return `<div class="m2-legs one"><div><span>買 Call</span><b class="mono">${dkN(t.K)}</b><small>賣價 ${dkF(t.px)} 點</small></div></div><div class="m2-grid3">${kv("建議口數",L!=null?L+" 口":"—",L==null?"先設定資金":L===0?"超過單筆上限":"依部位設定")}${kv("最大虧損",dkN((t.px+M.cost)*50),"元／口")}${kv("損益兩平",dkN(t.K+t.px+M.cost),dkPct(t.K+t.px+M.cost,F))}</div>`;};
+  const rule=(no,title,act,met,n,rs,conds,trig,fire,far)=>`<section class="m2-card${rs.bad?" dim":""}"><div class="m2-h"><h3>規則${no}</h3><span class="m2-tag ${rs.bad?"bad":rs.st==="回測支持"?"y":"n"}">${rs.st||"—"}</span></div>
+<p class="m2-rule"><b>${title}</b><span>→ ${act}</span></p>${bar(met,n)}
+${far?`<details class="m2-fold"><summary><span class="pm" aria-hidden="true"></span>距離成立還遠：${far}</summary><ul class="m2-conds">${conds}</ul></details>`:`<ul class="m2-conds">${conds}</ul>`}
+${fire?`<div class="m2-order"><div class="h"><b>今日交易單</b>${st("in")}</div>${bt1(trig)}</div>`:trig&&rs.bad?`<p class="m2-warn">條件成立，但${rs.st}，不列入結論。</p>`:""}
+<p class="m2-perf">實績：${rs.txt}</p></section>`;
+  const buy=`<header class="m2-ph"><div><h2>買方</h2><span>兩條規則各自獨立</span></div><span class="m2-st lg ${b.st}">今天：${DK_ST[b.st]}</span></header>
+${rule("一","紅燈＋當日下跌","買價平 Call",r1.met,2,r1.rs,cond("燈號是紅燈",`今天是${lt(M.dayLight)}`,r1.gap1,r1.c1)+cond("當日收跌",`台指期當日 ${dkS(M.ret,2)}%`,"需當日收跌。",r1.c2),r1.trig,r1.fire,"")}
+${rule("二","首次跌破上揚均線","買價外 1% Call",r2.met,3,r2.rs,cond("今天收盤跌破 30／60／100MA 其中一條",r2.d1,r2.g1,r2.c1)+cond("被跌破的均線上揚",r2.d2,r2.g2,r2.c2)+cond("前 10 個交易日都收在該均線之上",r2.d3,r2.g3,r2.c3),r2.trig,r2.fire,r2.met===0&&!r2.trig?(r2.far||"三個條件都未成立"):"")}`;
+
+  /* ---------- 市場：關鍵價位＋波動 ---------- */
+  const K=M.levels,all=[...K.lv,{v:S0,label:"現價（台指期）",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v);
+  const lad=all.map(l=>`<li class="${l.cls}${l.v>S0?" up":l.v<S0?" dn":""}"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note?`<small>${l.note}</small>`:""}</span>${l.pct?`<em><b>${l.pct}</b><small>${l.tag}</small></em>`:`<em><small>${K.dayLo?`今日 ${dkN(K.dayLo)} – ${dkN(K.dayHi)}`:""}</small></em>`}</li>`).join("");
+  const vc=M.volCfg,apx=d=>d<=22?"約 1 個月":d>=245?"約 1 年":"約 "+Math.round(d/21)+" 個月";
+  const market=`<header class="m2-ph"><div><h2>市場</h2><span>關鍵價位與波動</span></div></header>
+<section class="m2-card"><div class="m2-h"><h3>關鍵價位</h3><span>以現價為中心，由高到低</span></div><ol class="m2-lad">${lad}</ol>
+<p class="m2-perf">百分比＝距現價；現價上方以 Call、下方以 Put 標示價內外。均線以${r2.src}計算。</p></section>
+<section class="m2-card dk"><div class="m2-h"><h3>波動與風險</h3><span>目前在比較期內偏高或偏低</span></div>
+<div class="dk-sl a"><div class="hd"><span class="no">1</span><b>比較期</b><span>近 <b class="mono" data-m2="daysTxt">${vc.days}</b> 個交易日（<span data-m2="apxTxt">${apx(vc.days)}</span>）</span></div><input data-m2="days" type="range" min="20" max="250" step="5" value="${vc.days}" aria-label="比較期（交易日）"><span class="tip">影響標 ① 的格子：百分位與高中低檔；大字不變。</span></div>
+<div class="dk-sl b"><div class="hd"><span class="no">2</span><b>實際波動的計算天數</b><span>近 <b class="mono" data-m2="rvTxt">${vc.rv}</b> 個交易日</span></div><input data-m2="rv" type="range" min="5" max="120" step="5" value="${vc.rv}" aria-label="實際波動的計算天數"><span class="tip">只影響標 ② 的兩格：實際波動與波動溢價。</span></div>
+<div class="dk-vgrid" data-m2="volgrid">${dkVolGrid(M.vol,vc.days,vc.rv,F)}</div></section>`;
+
+  /* ---------- 更多：持倉、部位設定、研究與明細 ---------- */
+  const more=`<header class="m2-ph"><div><h2>更多</h2><span>持倉、部位設定、研究與明細</span></div></header>
+<section class="m2-card"><div class="m2-h"><h3>持倉監控</h3><span>模擬帳本未平倉</span></div>${M.pos.length?M.pos.map(p=>`<div class="m2-pos"><b>${p.name}</b><span>${p.legs}</span><div class="m2-grid3">${kv("距現價",p.dist)}${kv("預估波幅倍數",p.mult!=null?p.mult.toFixed(1)+" 倍":"—")}${kv("剩餘",p.left+" 日",p.exp+"結算")}</div></div>`).join(""):`<p class="m2-perf">目前沒有未平倉部位。</p>`}</section>
+<section class="m2-card"><div class="m2-h"><h3>部位設定</h3><span>${cfg?"已設定":"尚未設定"}</span></div>
+<form class="m2-form" data-m2="sizeform"><label>資金（元）<input name="cap" type="number" min="0" step="10000" inputmode="numeric" value="${cfg?cfg.cap:""}"></label><label>可承受最大回撤 %<input name="dd" type="number" min="1" max="50" value="${cfg?cfg.dd:10}"></label><label>保證金最多使用 %<input name="mu" type="number" min="5" max="100" step="5" value="${cfg?cfg.mu:50}"></label><label>買方單筆最多虧 %<input name="loss" type="number" min="0.1" max="10" step="0.1" value="${cfg?cfg.loss:1}"></label><button type="submit">儲存</button></form>
+<p class="m2-perf">設定後每張交易單直接顯示建議口數；只存在這台裝置的瀏覽器。每組保證金以期交所 B 值 ${dkN(M.Bv)} 元加權利金估算。</p></section>
+<div id="m2Research"></div>
+<p class="m2-foot">小結與操作依當日 Gamma 結構與回測規則自動產生，僅供判讀參考，不構成投資建議。資料來源：臺灣期貨交易所。</p>`;
+
+  const panes={today,sell,buy,market,more};
+  const keep=$("research");if(keep&&keep.parentNode&&keep.parentNode.id==="m2Research")$("m2Stash").appendChild(keep);
+  const hc=M.health,hOk=!hc||(hc.rows>=200&&(hc.quotes==null||hc.quotes>=0.3)&&hc.inst!==false&&hc.spot!==false&&hc.atr!==false);
+  root.innerHTML=`<header class="m2-top"><b>台指期 Gamma Flip</b><span>${M.dataDay} ${ng?"盤前":"盤後"}<i class="${hOk?"ok":"bad"}" role="img" aria-label="${hOk?"資料正常":"資料不完整"}"></i></span></header>
+<main class="m2-main" data-tab="${m2Tab}">${hl&&m2Tab==="today"?`<div class="health m2-health" role="alert">${hl}</div>`:""}${panes[m2Tab]}</main>
+<nav class="m2-nav" aria-label="分頁">${M2_TABS.map(([k,t])=>`<button type="button" data-go="${k}" class="${k===m2Tab?"on":""}" ${k===m2Tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${M2_ICON[k]}</svg><span>${t}</span>${k==="sell"?`<i class="dot ${s.st}"></i>`:k==="buy"?`<i class="dot ${b.st}"></i>`:""}</button>`).join("")}</nav>`;
+  for(const e of root.querySelectorAll("[data-go]"))e.onclick=()=>m2Go(e.dataset.go);
+  const q=k=>root.querySelector(`[data-m2="${k}"]`);
+  if(m2Tab==="more"&&keep){$("m2Research").appendChild(keep);keep.hidden=false;
+    q("sizeform").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),v={cap:+d.get("cap")||0,dd:+d.get("dd")||10,mu:+d.get("mu")||50,loss:+d.get("loss")||1};if(v.cap>0)sizeSave(v);else{try{localStorage.removeItem(SIZE_KEY);}catch(x){}}renderDesk();};}
+  if(m2Tab==="market"){const sd=q("days"),sr=q("rv"),g=q("volgrid"),up=()=>{const d=+sd.value,n=+sr.value;q("daysTxt").textContent=d;q("rvTxt").textContent=n;q("apxTxt").textContent=apx(d);g.innerHTML=dkVolGrid(M.vol,d,n,F);M.volCfg={days:d,rv:n};try{localStorage.setItem(DK_VOLKEY,JSON.stringify({days:d,rv:n}));}catch(x){}};sd.oninput=up;sr.oninput=up;}
+}
+{const h=(location.hash||"").slice(1);if(M2_TABS.some(x=>x[0]===h))m2Tab=h;window.addEventListener("hashchange",()=>{const t=(location.hash||"").slice(1);if(t&&t!==m2Tab&&M2_TABS.some(x=>x[0]===t)){m2Tab=t;m2Render();}});}
+
 function render(){
   renderDesk();
   {const el=$("healthBar"),h=healthHtml(state.tradeDate,NIGHT,undefined,HEALTH);el.hidden=!h;el.innerHTML=h;}
