@@ -686,6 +686,14 @@ function btTrack(items){
 function btTrackText(items){const t=btTrack(items),f=x=>x==null?"—":x.toFixed(2)+"%",p=x=>x==null?"—":Math.round(x*100)+"%";
   if(!t.red.n&&!t.green.n)return "";
   return `燈號實績（近 ${t.red.n+t.green.n} 日）：紅燈 ${t.red.n} 天，隔日平均真實波幅 ${f(t.red.tr)}、大波動 ${p(t.red.big)}；綠燈 ${t.green.n} 天，${f(t.green.tr)}、${p(t.green.big)}。`;}
+/* 歷史走勢圖下方的重點條列 */
+function histNoteHtml(items,tot,pos,last,flip){
+  const t=btTrack(items),f=x=>x==null?"—":x.toFixed(2)+"%",p=x=>x==null?"—":Math.round(x*100)+"%",n=t.red.n+t.green.n;
+  return `<ul class="hn"><li><b>圖例</b><span>藍線＝台指期結算價；紫色虛線＝合併 Flip；綠點＝正 Gamma 日、紅點＝負 Gamma 日</span></li>
+<li><b>近 ${tot} 日</b><span>正 Gamma ${pos} 天、負 Gamma ${tot-pos} 天（沒有 Flip 的日子看總 GEX 正負）</span></li>
+${last?`<li><b>最新 ${last.date.slice(5).replace("-","/")}</b><span>結算價 ${dkN(last.F)}；合併 Flip ${flip==null?"±8% 內無":dkN(flip)}</span></li>`:""}
+${n?`<li><b>燈號實績</b><span>近 ${n} 日，看燈號隔日的實際波動</span><table class="hn-t"><thead><tr><th>燈號</th><th>天數</th><th>隔日平均真實波幅</th><th>隔日大波動比例</th></tr></thead><tbody><tr><td>紅燈</td><td>${t.red.n}</td><td>${f(t.red.tr)}</td><td>${p(t.red.big)}</td></tr><tr><td>綠燈</td><td>${t.green.n}</td><td>${f(t.green.tr)}</td><td>${p(t.green.big)}</td></tr></tbody></table><span>大波動＝隔日收盤漲跌 1.5% 以上</span></li>`:""}</ul>`;
+}
 
 const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-line:#D9DFE7;--d-line2:#E4E9F0;--d-soft:#F4F6F9;--d-chip:#E9EDF2;--d-chipink:#33415A;
 --d-navy:#12305C;--d-navybg:#E5ECF7;--d-okbg:#E3F3EA;--d-okfg:#0A5A39;--d-okline:#A9D9BF;--d-badbg:#FBE9E7;--d-badfg:#8C1D18;--d-teal:#0F766E;--d-tealbg:#DDF3EF;--d-dash:#9AA8BD;--d-bar:#E4E9F0;--d-est:#B9CBE8;
@@ -855,6 +863,11 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .iv-lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--d-mut)}.iv-lg span{display:inline-flex;align-items:center;gap:6px}.iv-lg i{width:12px;height:12px;border-radius:3px}.iv-lg i.iv-up{background:var(--iv-up)}.iv-lg i.iv-dn{background:var(--iv-dn)}
 .rs details.iv-tb{border:0}.rs details.iv-tb>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--d-mut);padding:0}.rs details.iv-tb>summary::-webkit-details-marker{display:none}
 .rs .inst-blk{gap:8px!important;padding-top:6px}
+.hn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:13px;line-height:1.5}
+.hn li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 10px;padding:7px 0}.hn li+li{border-top:1px solid var(--d-line2,#E4E9F0)}
+.hn li>b{font-weight:700}.hn li>span,.hn li>table{grid-column:2;min-width:0}.hn li>span{color:var(--d-mut,#51607A)}
+.hn .hn-t{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin:2px 0}.hn .hn-t th,.hn .hn-t td{padding:4px 6px;text-align:right;white-space:normal;font-family:inherit;border-bottom:1px solid var(--d-line2,#E4E9F0)}.hn .hn-t th{font-weight:500;color:var(--d-mut,#51607A)}.hn .hn-t th:first-child,.hn .hn-t td:first-child{text-align:left;padding-left:0;font-weight:700}
+@media (max-width:480px){.hn li{grid-template-columns:1fr}.hn li>span,.hn li>table{grid-column:1}}
 .rs h4{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--d-mut);letter-spacing:.04em}.rs .inst-blk{display:flex;flex-direction:column;gap:2px;min-width:0}.rs .inst-blk>b{font-size:14px}.rs .inst-note{margin:0;font-size:12px;color:var(--d-mut)}
 .rs table.inst{min-width:0;table-layout:auto}.rs table.inst td,.rs table.inst th{white-space:normal;font-family:inherit;padding:7px 6px}.rs table.inst small{display:block;font-size:11px;color:var(--d-mut);font-weight:400}.rs table.inst .ch{white-space:nowrap}.rs table.inst th{white-space:nowrap}.rs table.inst b{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;font-weight:600;white-space:nowrap}.rs table.inst td:first-child b{font-family:inherit}
 @media (max-width:720px){
@@ -1588,7 +1601,7 @@ function renderHistory(){
       scales:{x:{ticks:{color:css("--muted"),maxTicksLimit:5,maxRotation:0},grid:{display:false}},y:{ticks:{color:css("--muted"),maxTicksLimit:6,callback:v=>fmt(v,0)},grid:{color:css("--line")}}}}});
   const reg=items.map((it,i)=>{const g=it[`${mode}_gex`];return flips[i]!=null?it.F>=flips[i]:g==null?null:g>=0;});
   const pos=reg.filter(v=>v===true).length,tot=reg.filter(v=>v!=null).length;
-  $("histNote").textContent=`藍線為台指期、紫色虛線為合併 Flip。近 ${tot} 日有 ${pos} 天為正 Gamma（綠點），${tot-pos} 天為負 Gamma（紅點）；沒有 Flip 的日子依總 GEX 正負判斷。`+" "+btTrackText(history.slice(-120));
+  $("histNote").innerHTML=histNoteHtml(history.slice(-120),tot,pos,items[items.length-1],flips[flips.length-1]);
 }
 
 /* ---------- export ---------- */

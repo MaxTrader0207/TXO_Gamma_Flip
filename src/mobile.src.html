@@ -631,7 +631,7 @@ function renderHistory(){
       scales:{x:{ticks:{color:css("--muted"),maxTicksLimit:5,maxRotation:0},grid:{display:false}},y:{ticks:{color:css("--muted"),maxTicksLimit:6,callback:v=>fmt(v,0)},grid:{color:css("--line")}}}}});
   const reg=items.map((it,i)=>{const g=it[`${mode}_gex`];return flips[i]!=null?it.F>=flips[i]:g==null?null:g>=0;});
   const pos=reg.filter(v=>v===true).length,tot=reg.filter(v=>v!=null).length;
-  $("histNote").textContent=`藍線為台指期、紫色虛線為合併 Flip。近 ${tot} 日有 ${pos} 天為正 Gamma（綠點），${tot-pos} 天為負 Gamma（紅點）；沒有 Flip 的日子依總 GEX 正負判斷。`+" "+btTrackText(history.slice(-120));
+  $("histNote").innerHTML=histNoteHtml(history.slice(-120),tot,pos,items[items.length-1],flips[flips.length-1]);
 }
 
 /* ---------- export ---------- */

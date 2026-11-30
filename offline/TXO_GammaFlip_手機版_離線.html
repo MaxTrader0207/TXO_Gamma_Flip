@@ -700,6 +700,14 @@ function btTrack(items){
 function btTrackText(items){const t=btTrack(items),f=x=>x==null?"\u2014":x.toFixed(2)+"%",p=x=>x==null?"\u2014":Math.round(x*100)+"%";
   if(!t.red.n&&!t.green.n)return "";
   return `\u71c8\u865f\u5be6\u7e3e\uff08\u8fd1 ${t.red.n+t.green.n} \u65e5\uff09\uff1a\u7d05\u71c8 ${t.red.n} \u5929\uff0c\u9694\u65e5\u5e73\u5747\u771f\u5be6\u6ce2\u5e45 ${f(t.red.tr)}\u3001\u5927\u6ce2\u52d5 ${p(t.red.big)}\uff1b\u7da0\u71c8 ${t.green.n} \u5929\uff0c${f(t.green.tr)}\u3001${p(t.green.big)}\u3002`;}
+/* \u6b77\u53f2\u8d70\u52e2\u5716\u4e0b\u65b9\u7684\u91cd\u9ede\u689d\u5217 */
+function histNoteHtml(items,tot,pos,last,flip){
+  const t=btTrack(items),f=x=>x==null?"\u2014":x.toFixed(2)+"%",p=x=>x==null?"\u2014":Math.round(x*100)+"%",n=t.red.n+t.green.n;
+  return `<ul class="hn"><li><b>\u5716\u4f8b</b><span>\u85cd\u7dda\uff1d\u53f0\u6307\u671f\u7d50\u7b97\u50f9\uff1b\u7d2b\u8272\u865b\u7dda\uff1d\u5408\u4f75 Flip\uff1b\u7da0\u9ede\uff1d\u6b63 Gamma \u65e5\u3001\u7d05\u9ede\uff1d\u8ca0 Gamma \u65e5</span></li>
+<li><b>\u8fd1 ${tot} \u65e5</b><span>\u6b63 Gamma ${pos} \u5929\u3001\u8ca0 Gamma ${tot-pos} \u5929\uff08\u6c92\u6709 Flip \u7684\u65e5\u5b50\u770b\u7e3d GEX \u6b63\u8ca0\uff09</span></li>
+${last?`<li><b>\u6700\u65b0 ${last.date.slice(5).replace("-","/")}</b><span>\u7d50\u7b97\u50f9 ${dkN(last.F)}\uff1b\u5408\u4f75 Flip ${flip==null?"\u00b18% \u5167\u7121":dkN(flip)}</span></li>`:""}
+${n?`<li><b>\u71c8\u865f\u5be6\u7e3e</b><span>\u8fd1 ${n} \u65e5\uff0c\u770b\u71c8\u865f\u9694\u65e5\u7684\u5be6\u969b\u6ce2\u52d5</span><table class="hn-t"><thead><tr><th>\u71c8\u865f</th><th>\u5929\u6578</th><th>\u9694\u65e5\u5e73\u5747\u771f\u5be6\u6ce2\u5e45</th><th>\u9694\u65e5\u5927\u6ce2\u52d5\u6bd4\u4f8b</th></tr></thead><tbody><tr><td>\u7d05\u71c8</td><td>${t.red.n}</td><td>${f(t.red.tr)}</td><td>${p(t.red.big)}</td></tr><tr><td>\u7da0\u71c8</td><td>${t.green.n}</td><td>${f(t.green.tr)}</td><td>${p(t.green.big)}</td></tr></tbody></table><span>\u5927\u6ce2\u52d5\uff1d\u9694\u65e5\u6536\u76e4\u6f32\u8dcc 1.5% \u4ee5\u4e0a</span></li>`:""}</ul>`;
+}
 
 const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-line:#D9DFE7;--d-line2:#E4E9F0;--d-soft:#F4F6F9;--d-chip:#E9EDF2;--d-chipink:#33415A;
 --d-navy:#12305C;--d-navybg:#E5ECF7;--d-okbg:#E3F3EA;--d-okfg:#0A5A39;--d-okline:#A9D9BF;--d-badbg:#FBE9E7;--d-badfg:#8C1D18;--d-teal:#0F766E;--d-tealbg:#DDF3EF;--d-dash:#9AA8BD;--d-bar:#E4E9F0;--d-est:#B9CBE8;
@@ -869,6 +877,11 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .iv-lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--d-mut)}.iv-lg span{display:inline-flex;align-items:center;gap:6px}.iv-lg i{width:12px;height:12px;border-radius:3px}.iv-lg i.iv-up{background:var(--iv-up)}.iv-lg i.iv-dn{background:var(--iv-dn)}
 .rs details.iv-tb{border:0}.rs details.iv-tb>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--d-mut);padding:0}.rs details.iv-tb>summary::-webkit-details-marker{display:none}
 .rs .inst-blk{gap:8px!important;padding-top:6px}
+.hn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:13px;line-height:1.5}
+.hn li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 10px;padding:7px 0}.hn li+li{border-top:1px solid var(--d-line2,#E4E9F0)}
+.hn li>b{font-weight:700}.hn li>span,.hn li>table{grid-column:2;min-width:0}.hn li>span{color:var(--d-mut,#51607A)}
+.hn .hn-t{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin:2px 0}.hn .hn-t th,.hn .hn-t td{padding:4px 6px;text-align:right;white-space:normal;font-family:inherit;border-bottom:1px solid var(--d-line2,#E4E9F0)}.hn .hn-t th{font-weight:500;color:var(--d-mut,#51607A)}.hn .hn-t th:first-child,.hn .hn-t td:first-child{text-align:left;padding-left:0;font-weight:700}
+@media (max-width:480px){.hn li{grid-template-columns:1fr}.hn li>span,.hn li>table{grid-column:1}}
 .rs h4{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--d-mut);letter-spacing:.04em}.rs .inst-blk{display:flex;flex-direction:column;gap:2px;min-width:0}.rs .inst-blk>b{font-size:14px}.rs .inst-note{margin:0;font-size:12px;color:var(--d-mut)}
 .rs table.inst{min-width:0;table-layout:auto}.rs table.inst td,.rs table.inst th{white-space:normal;font-family:inherit;padding:7px 6px}.rs table.inst small{display:block;font-size:11px;color:var(--d-mut);font-weight:400}.rs table.inst .ch{white-space:nowrap}.rs table.inst th{white-space:nowrap}.rs table.inst b{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;font-weight:600;white-space:nowrap}.rs table.inst td:first-child b{font-family:inherit}
 @media (max-width:720px){
@@ -1602,7 +1615,7 @@ function renderHistory(){
       scales:{x:{ticks:{color:css("--muted"),maxTicksLimit:5,maxRotation:0},grid:{display:false}},y:{ticks:{color:css("--muted"),maxTicksLimit:6,callback:v=>fmt(v,0)},grid:{color:css("--line")}}}}});
   const reg=items.map((it,i)=>{const g=it[`${mode}_gex`];return flips[i]!=null?it.F>=flips[i]:g==null?null:g>=0;});
   const pos=reg.filter(v=>v===true).length,tot=reg.filter(v=>v!=null).length;
-  $("histNote").textContent=`\u85cd\u7dda\u70ba\u53f0\u6307\u671f\u3001\u7d2b\u8272\u865b\u7dda\u70ba\u5408\u4f75 Flip\u3002\u8fd1 ${tot} \u65e5\u6709 ${pos} \u5929\u70ba\u6b63 Gamma\uff08\u7da0\u9ede\uff09\uff0c${tot-pos} \u5929\u70ba\u8ca0 Gamma\uff08\u7d05\u9ede\uff09\uff1b\u6c92\u6709 Flip \u7684\u65e5\u5b50\u4f9d\u7e3d GEX \u6b63\u8ca0\u5224\u65b7\u3002`+" "+btTrackText(history.slice(-120));
+  $("histNote").innerHTML=histNoteHtml(history.slice(-120),tot,pos,items[items.length-1],flips[flips.length-1]);
 }
 
 /* ---------- export ---------- */
