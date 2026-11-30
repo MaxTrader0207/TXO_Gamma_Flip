@@ -847,6 +847,7 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-lvt tr.ma td:first-child,.dk-lvt tr.ma td:nth-child(2),.m2-lad li.ma>b,.m2-lad li.ma>span{color:var(--mc);font-weight:600}
 .dk-lvt tr.ma td:nth-child(2)::before,.m2-lad li.ma>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mc);margin-right:7px}
 .dk-axis .lab.ma b,.dk-axis .lab.ma span{color:var(--mc)}.dk-axis .tick.ma{background:var(--mc);opacity:1}
+.dk-axis .lab span{white-space:normal;max-width:190px;text-align:center}
 .dk-m .dk-title{display:none}.dk-pos td,.dk-pos th{text-align:left;white-space:normal}.dk .dk-lvt{min-width:0}.dk-lvt td{white-space:normal;text-align:left}.dk-lvt td:first-child{white-space:nowrap}.dk-lvt td:last-child{white-space:nowrap;text-align:right}.dk table small{white-space:normal}
 @media (max-width:720px){.dk-pos table{min-width:0}.dk-pos td:nth-child(3),.dk-pos th:nth-child(3){display:none}}
 
@@ -1046,12 +1047,14 @@ function deskModel(c){
   const strip=H.slice(-10).map(h=>{const d=dkDate(h.date);return {d:dkMD(d),b:btBucketOf(h),mk:marks[h.date]?[...marks[h.date]].join(""):"",st:dkSettle(d,known)};});
 
   /* 關鍵價位 */
-  const nearRows=rows.filter(x=>x.exp>val&&x.code===plan.code),mx=isC=>{let b=null;for(const x of nearRows)if(x.isCall===isC&&x.oi>0&&(!b||x.oi>b.oi))b=x;return b?b.K:null;};
+  const nearRows=rows.filter(x=>x.exp>val&&x.code===plan.code),mx=isC=>{let b=null;for(const x of nearRows)if(x.isCall===isC&&x.oi>0&&(!b||x.oi>b.oi))b=x;return b;};
+  const oiNote=b=>{if(!b)return "";const v=isFinite(b.px)&&b.px>0?b.oi*b.px*50:null;return `${plan.code}｜${dkN(b.oi)} 口${v==null?"":`｜市值約 ${v>=1e8?(v/1e8).toFixed(1)+" 億元":dkN(v/1e4)+" 萬元"}（結算價 ${dkF(b.px)} 點）`}`;};
+  const mxC=mx(true),mxP=mx(false);
   const t0=tiers[0],lv=[];
   const tag=(v,kind)=>v===S0?"":kind==="C"?(v>S0?"Call 價外":"Call 價內"):kind==="P"?(v<S0?"Put 價外":"Put 價內"):v>S0?"Call 價外":"Put 價外";
   const add=(v,label,cls,kind,note)=>{if(v!=null&&isFinite(v))lv.push({v,label,cls:cls||"",tag:tag(v,kind),pct:dkPct(v,S0),note:note||""});};
   if(E){add(S0+E/2,"預估上緣","est");add(S0-E/2,"預估下緣","est");}
-  add(mx(true),"Call 最大未平倉","coi","C");add(mx(false),"Put 最大未平倉","","P");
+  add(mxC&&mxC.K,"Call 最大未平倉","coi","C",oiNote(mxC));add(mxP&&mxP.K,"Put 最大未平倉","","P",oiNote(mxP));
   if(bt.flip)add(bt.flip,"合併 Flip（紅綠燈分界）","flip");
   if(flipM&&(!bt.flip||Math.abs(flipM-bt.flip)>1))add(flipM,dayRed?"月選 Flip":"月選 Flip（跌破轉紅燈）","flip");
   for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA（${l.rising?"↑ 上揚":"↓ 下彎"}）`,"ma ma"+l.n);
@@ -1185,7 +1188,7 @@ ${card("buy","買方","兩條規則各自獨立；回測不支持的規則不列
   const nRow=Math.max(1,rowsEnd.length),lineH=`<div class="dk-axis" style="height:${96+nRow*58+26}px"><div class="bar"></div>
 ${K.E?`<div class="bnd e" style="left:${X(S0-K.E/2)}%;width:${X(S0+K.E/2)-X(S0-K.E/2)}%"></div>`:""}${K.dayHi&&K.dayLo?`<div class="bnd d" style="left:${X(K.dayLo)}%;width:${X(K.dayHi)-X(K.dayLo)}%"></div>`:""}
 <div class="spot" style="left:${X(S0)}%"></div><div class="spotl${X(S0)>80?" r":""}" style="left:${X(S0)}%"><span>現價</span><b class="mono">${dkN(S0)}</b></div>
-${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note?"・"+l.note:""}</span><i>${l.pct}｜${l.tag}</i></div>`).join("")}
+${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note&&l.note.length<8?"・"+l.note:""}</span><i>${l.pct}｜${l.tag}</i></div>`).join("")}
 <div class="ends"><span>${dkN(lo)}（${dkPct(lo,S0)}）</span><span>${dkN(hi)}（${dkPct(hi,S0)}）</span></div></div>`;
   const outT=l=>`${l.label} ${dkN(l.v)}（${l.pct}，${l.tag}${l.note?"，"+l.note:""}）`;
   const tbl=[...all,{v:S0,label:"現價（台指期）",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");

@@ -858,6 +858,7 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .dk-lvt tr.ma td:first-child,.dk-lvt tr.ma td:nth-child(2),.m2-lad li.ma>b,.m2-lad li.ma>span{color:var(--mc);font-weight:600}
 .dk-lvt tr.ma td:nth-child(2)::before,.m2-lad li.ma>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mc);margin-right:7px}
 .dk-axis .lab.ma b,.dk-axis .lab.ma span{color:var(--mc)}.dk-axis .tick.ma{background:var(--mc);opacity:1}
+.dk-axis .lab span{white-space:normal;max-width:190px;text-align:center}
 .dk-m .dk-title{display:none}.dk-pos td,.dk-pos th{text-align:left;white-space:normal}.dk .dk-lvt{min-width:0}.dk-lvt td{white-space:normal;text-align:left}.dk-lvt td:first-child{white-space:nowrap}.dk-lvt td:last-child{white-space:nowrap;text-align:right}.dk table small{white-space:normal}
 @media (max-width:720px){.dk-pos table{min-width:0}.dk-pos td:nth-child(3),.dk-pos th:nth-child(3){display:none}}
 
@@ -1057,12 +1058,14 @@ function deskModel(c){
   const strip=H.slice(-10).map(h=>{const d=dkDate(h.date);return {d:dkMD(d),b:btBucketOf(h),mk:marks[h.date]?[...marks[h.date]].join(""):"",st:dkSettle(d,known)};});
 
   /* \u95dc\u9375\u50f9\u4f4d */
-  const nearRows=rows.filter(x=>x.exp>val&&x.code===plan.code),mx=isC=>{let b=null;for(const x of nearRows)if(x.isCall===isC&&x.oi>0&&(!b||x.oi>b.oi))b=x;return b?b.K:null;};
+  const nearRows=rows.filter(x=>x.exp>val&&x.code===plan.code),mx=isC=>{let b=null;for(const x of nearRows)if(x.isCall===isC&&x.oi>0&&(!b||x.oi>b.oi))b=x;return b;};
+  const oiNote=b=>{if(!b)return "";const v=isFinite(b.px)&&b.px>0?b.oi*b.px*50:null;return `${plan.code}\uff5c${dkN(b.oi)} \u53e3${v==null?"":`\uff5c\u5e02\u503c\u7d04 ${v>=1e8?(v/1e8).toFixed(1)+" \u5104\u5143":dkN(v/1e4)+" \u842c\u5143"}\uff08\u7d50\u7b97\u50f9 ${dkF(b.px)} \u9ede\uff09`}`;};
+  const mxC=mx(true),mxP=mx(false);
   const t0=tiers[0],lv=[];
   const tag=(v,kind)=>v===S0?"":kind==="C"?(v>S0?"Call \u50f9\u5916":"Call \u50f9\u5167"):kind==="P"?(v<S0?"Put \u50f9\u5916":"Put \u50f9\u5167"):v>S0?"Call \u50f9\u5916":"Put \u50f9\u5916";
   const add=(v,label,cls,kind,note)=>{if(v!=null&&isFinite(v))lv.push({v,label,cls:cls||"",tag:tag(v,kind),pct:dkPct(v,S0),note:note||""});};
   if(E){add(S0+E/2,"\u9810\u4f30\u4e0a\u7de3","est");add(S0-E/2,"\u9810\u4f30\u4e0b\u7de3","est");}
-  add(mx(true),"Call \u6700\u5927\u672a\u5e73\u5009","coi","C");add(mx(false),"Put \u6700\u5927\u672a\u5e73\u5009","","P");
+  add(mxC&&mxC.K,"Call \u6700\u5927\u672a\u5e73\u5009","coi","C",oiNote(mxC));add(mxP&&mxP.K,"Put \u6700\u5927\u672a\u5e73\u5009","","P",oiNote(mxP));
   if(bt.flip)add(bt.flip,"\u5408\u4f75 Flip\uff08\u7d05\u7da0\u71c8\u5206\u754c\uff09","flip");
   if(flipM&&(!bt.flip||Math.abs(flipM-bt.flip)>1))add(flipM,dayRed?"\u6708\u9078 Flip":"\u6708\u9078 Flip\uff08\u8dcc\u7834\u8f49\u7d05\u71c8\uff09","flip");
   for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA\uff08${l.rising?"\u2191 \u4e0a\u63da":"\u2193 \u4e0b\u5f4e"}\uff09`,"ma ma"+l.n);
@@ -1196,7 +1199,7 @@ ${card("buy","\u8cb7\u65b9","\u5169\u689d\u898f\u5247\u5404\u81ea\u7368\u7acb\uf
   const nRow=Math.max(1,rowsEnd.length),lineH=`<div class="dk-axis" style="height:${96+nRow*58+26}px"><div class="bar"></div>
 ${K.E?`<div class="bnd e" style="left:${X(S0-K.E/2)}%;width:${X(S0+K.E/2)-X(S0-K.E/2)}%"></div>`:""}${K.dayHi&&K.dayLo?`<div class="bnd d" style="left:${X(K.dayLo)}%;width:${X(K.dayHi)-X(K.dayLo)}%"></div>`:""}
 <div class="spot" style="left:${X(S0)}%"></div><div class="spotl${X(S0)>80?" r":""}" style="left:${X(S0)}%"><span>\u73fe\u50f9</span><b class="mono">${dkN(S0)}</b></div>
-${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note?"\u30fb"+l.note:""}</span><i>${l.pct}\uff5c${l.tag}</i></div>`).join("")}
+${placed.map(l=>`<div class="tick ${l.cls}" style="left:${l.x}%;height:${22+l.r*58}px"></div><div class="lab ${l.cls}" style="left:${Math.min(93,Math.max(7,l.x))}%;top:${100+l.r*58}px"><b class="mono">${dkN(l.v)}</b><span>${l.label}${l.note&&l.note.length<8?"\u30fb"+l.note:""}</span><i>${l.pct}\uff5c${l.tag}</i></div>`).join("")}
 <div class="ends"><span>${dkN(lo)}\uff08${dkPct(lo,S0)}\uff09</span><span>${dkN(hi)}\uff08${dkPct(hi,S0)}\uff09</span></div></div>`;
   const outT=l=>`${l.label} ${dkN(l.v)}\uff08${l.pct}\uff0c${l.tag}${l.note?"\uff0c"+l.note:""}\uff09`;
   const tbl=[...all,{v:S0,label:"\u73fe\u50f9\uff08\u53f0\u6307\u671f\uff09",cls:"now",tag:"",pct:"",note:""}].sort((x,y)=>y.v-x.v).map(l=>`<tr class="${l.cls}"><td class="mono">${dkN(l.v)}</td><td>${l.label}${l.note?`<small>${l.note}</small>`:""}</td><td>${l.pct?`<b>${l.pct}</b><small>${l.tag}</small>`:""}</td></tr>`).join("");
