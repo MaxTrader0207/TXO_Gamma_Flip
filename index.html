@@ -843,16 +843,18 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .rs-bd{padding:4px 22px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .rs-bd>.panel,.rs-bd>.card,.rs-bd .hero>.panel{box-shadow:none}
 .rs table.inst{width:100%;border-collapse:collapse;font-size:13px}.rs table.inst th,.rs table.inst td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--d-line2)}.rs table.inst th:first-child,.rs table.inst td:first-child{text-align:left;padding-left:0}.rs table.inst th{color:var(--d-mut);font-weight:500}
-.rs{--iv-up:#2a78d2;--iv-dn:#d9482f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rs{--iv-up:#5b9cf0;--iv-dn:#f0705a}}
-:root[data-theme="dark"] .rs{--iv-up:#5b9cf0;--iv-dn:#f0705a}
+.rs{--iv-up:#2a78d2;--iv-dn:#d9482f;--iv-upt:#1B5AA8;--iv-dnt:#B0321B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rs{--iv-up:#5b9cf0;--iv-dn:#f0705a;--iv-upt:#8DB8F5;--iv-dnt:#F59483}}
+:root[data-theme="dark"] .rs{--iv-up:#5b9cf0;--iv-dn:#f0705a;--iv-upt:#8DB8F5;--iv-dnt:#F59483}
 .iv-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
 .iv-fig{margin:0;min-width:0;padding:10px 12px;border:1px solid var(--d-line2);border-radius:10px;display:flex;flex-direction:column;gap:4px}
 .iv-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.iv-fig figcaption span,.iv-cap{font-size:11px;color:var(--d-mut)}
 .iv-fig svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;overflow:visible}
 .iv-fig path.iv-up{fill:var(--iv-up)}.iv-fig path.iv-dn{fill:var(--iv-dn)}.iv-ax{stroke:var(--d-line);stroke-width:1}
 .iv-t{font:600 11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-ink)}.iv-x{font:11px "Noto Sans TC",system-ui,sans-serif;fill:var(--d-mut)}.iv-n{font:500 11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-ink)}
-.iv-p{font:11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-mut)}
+.iv-p{font:600 11px "IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;fill:var(--d-mut)}.iv-p.up{fill:var(--iv-upt)}.iv-p.dn{fill:var(--iv-dnt)}
+.rs table.inst small.up{color:var(--iv-upt);font-weight:600}.rs table.inst small.dn{color:var(--iv-dnt);font-weight:600}
+.iv-lg b.iv-pu{color:var(--iv-upt)}.iv-lg b.iv-pd{color:var(--iv-dnt)}
 .iv-g:hover path{opacity:.75}
 .iv-lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--d-mut)}.iv-lg span{display:inline-flex;align-items:center;gap:6px}.iv-lg i{width:12px;height:12px;border-radius:3px}.iv-lg i.iv-up{background:var(--iv-up)}.iv-lg i.iv-dn{background:var(--iv-dn)}
 .rs details.iv-tb{border:0}.rs details.iv-tb>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--d-mut);padding:0}.rs details.iv-tb>summary::-webkit-details-marker{display:none}
@@ -1197,7 +1199,7 @@ function instHtml(I,hist){
   const today=`<table class="inst"><thead><tr><th>身分</th><th>Call 淨額</th><th>Put 淨額</th></tr></thead><tbody>${order.map(k=>{const d=I[k];return `<tr><td><b>${k}</b></td><td><b>${sg(d.C.net)}</b><small>多 ${dkN(d.C.long)}／空 ${dkN(d.C.short)}</small></td><td><b>${sg(d.P.net)}</b><small>多 ${dkN(d.P.long)}／空 ${dkN(d.P.short)}</small></td></tr>`;}).join("")}</tbody></table>`;
   const H=Array.isArray(hist)?hist:[],days=H.slice(1).map((h,i)=>({cur:h,prev:H[i]})).slice(-5).reverse();
   const chg=(a,b)=>{if(a==null||b==null)return `<span class="ch">—</span>`;const d=a-b,p=b?d/Math.abs(b)*100:null;
-    return `<span class="ch">${d>0?"▲":d<0?"▼":"－"} ${Math.round(Math.abs(d)).toLocaleString("zh-TW")}</span><small>${p==null?"前一日為 0":(d>0?"+":d<0?"−":"")+Math.abs(p).toFixed(1)+"%"}</small>`;};
+    return `<span class="ch">${d>0?"▲":d<0?"▼":"－"} ${Math.round(Math.abs(d)).toLocaleString("zh-TW")}</span><small class="${p>0?"up":p<0?"dn":""}">${p==null?"前一日為 0":(d>0?"+":d<0?"−":"")+Math.abs(p).toFixed(1)+"%"}</small>`;};
   const T=days.slice().reverse(),num=v=>Math.round(Math.abs(v)).toLocaleString("zh-TW");
   const chart=(k,leg,name)=>{const pts=T.map(({cur,prev})=>{const c=cur.inst[k],p=prev.inst[k];return {d:cur.date,net:c?c[leg]:null,ch:c&&p&&c[leg]!=null&&p[leg]!=null?c[leg]-p[leg]:null,prev:p?p[leg]:null};});
     const mx=Math.max(1,...pts.map(x=>Math.abs(x.ch||0))),W=300,Hh=46,y0=78,step=W/pts.length,bw=Math.min(30,step*0.5);
@@ -1207,12 +1209,12 @@ function instHtml(I,hist){
       const path=up?`M${cx-bw/2},${y0}v${-(h-r)}q0,${-r} ${r},${-r}h${bw-2*r}q${r},0 ${r},${r}v${h-r}z`:`M${cx-bw/2},${y0}v${h-r}q0,${r} ${r},${r}h${bw-2*r}q${r},0 ${r},${-r}v${-(h-r)}z`;
       const pc=x.prev?x.ch/Math.abs(x.prev)*100:null,pcT=pc==null?"—":(pc>0?"+":pc<0?"−":"")+Math.abs(pc).toFixed(1)+"%";
       return `<g class="iv-g"><title>${dkMD(dt)} ${k} ${name}：淨額 ${sg(x.net)} 口，較前一日 ${x.ch>0?"增加":x.ch<0?"減少":"持平"} ${num(x.ch)} 口${pc==null?"":`（${pc>0?"+":"−"}${Math.abs(pc).toFixed(1)}%）`}</title><rect x="${step*i}" y="0" width="${step}" height="194" fill="transparent"/>
-${h?`<path d="${path}" class="${up?"iv-up":"iv-dn"}"/>`:""}<text x="${cx}" y="${up?y-17:y+h+13}" class="iv-t" text-anchor="middle">${x.ch>0?"▲":x.ch<0?"▼":""}${num(x.ch)}</text><text x="${cx}" y="${up?y-5:y+h+25}" class="iv-p" text-anchor="middle">${pcT}</text>
+${h?`<path d="${path}" class="${up?"iv-up":"iv-dn"}"/>`:""}<text x="${cx}" y="${up?y-17:y+h+13}" class="iv-t" text-anchor="middle">${x.ch>0?"▲":x.ch<0?"▼":""}${num(x.ch)}</text><text x="${cx}" y="${up?y-5:y+h+25}" class="iv-p${pc>0?" up":pc<0?" dn":""}" text-anchor="middle">${pcT}</text>
 <text x="${cx}" y="168" class="iv-x" text-anchor="middle">${lab}（${wk(dt)}）</text><text x="${cx}" y="186" class="iv-n" text-anchor="middle">${sg(x.net)}</text></g>`;}).join("");
     return `<figure class="iv-fig"><figcaption><b>${name} 淨額的每日變化</b><span>單位：口</span></figcaption><svg viewBox="0 0 ${W} 194" role="img" aria-label="${k} ${name} 淨額近 ${pts.length} 個交易日的每日變化"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" class="iv-ax"/>${bars}</svg><span class="iv-cap">長條旁：變化口數與百分比（相對前一日淨額）；日期下方：當日淨額</span></figure>`;};
   const tbl=k=>`<table class="inst wk"><thead><tr><th>日期</th><th>Call 淨額</th><th>日變化</th><th>Put 淨額</th><th>日變化</th></tr></thead><tbody>${days.map(({cur,prev})=>{const c=cur.inst[k],p=prev.inst[k];if(!c)return "";
       return `<tr><td>${dkMD(dkDate(cur.date))}</td><td><b>${sg(c.C)}</b></td><td>${chg(c.C,p&&p.C)}</td><td><b>${sg(c.P)}</b></td><td>${chg(c.P,p&&p.P)}</td></tr>`;}).join("")}</tbody></table>`;
-  const wkTxt=days.length?`<h4>近 ${days.length} 個交易日每日變化</h4><div class="iv-lg"><span><i class="iv-up"></i>▲ 淨額增加（往淨多方向）</span><span><i class="iv-dn"></i>▼ 淨額減少（往淨空方向）</span></div>
+  const wkTxt=days.length?`<h4>近 ${days.length} 個交易日每日變化</h4><div class="iv-lg"><span><i class="iv-up"></i>▲ 淨額增加（往淨多方向）</span><span><i class="iv-dn"></i>▼ 淨額減少（往淨空方向）</span><span>百分比：<b class="iv-pu">＋藍色</b>為增加、<b class="iv-pd">−橘紅</b>為減少</span></div>
 ${order.map(k=>`<div class="inst-blk"><b>${k}</b><div class="iv-row">${chart(k,"C","Call")}${chart(k,"P","Put")}</div><details class="iv-tb"><summary><span class="pm" aria-hidden="true"></span>看數字表</summary>${tbl(k)}</details></div>`).join("")}`
     :`<p class="inst-note">每日變化需要至少兩個交易日的紀錄，累積後自動顯示。</p>`;
   return `<h4>今日部位（未平倉，單位：口）</h4>${today}${wkTxt}<p class="inst-note">淨額＝多方未平倉 − 空方未平倉，正值為淨多、負值為淨空。日變化＝當日淨額 − 前一交易日淨額；長條由中線往上是增加、往下是減少，每張圖的高度各自以該圖最大變化為準，不能跨圖比較長短。百分比以前一日淨額的絕對值為基準，前一日淨額很小或多空翻轉時百分比會很大，這時看口數較準。資料來源：期交所三大法人選擇權買賣權分計。</p>`;
