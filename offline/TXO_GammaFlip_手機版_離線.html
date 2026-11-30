@@ -703,7 +703,7 @@ function btTrackText(items){const t=btTrack(items),f=x=>x==null?"\u2014":x.toFix
 /* \u6b77\u53f2\u8d70\u52e2\u5716\u4e0b\u65b9\u7684\u91cd\u9ede\u689d\u5217 */
 function histNoteHtml(items,tot,pos,last,flip){
   const t=btTrack(items),f=x=>x==null?"\u2014":x.toFixed(2)+"%",p=x=>x==null?"\u2014":Math.round(x*100)+"%",n=t.red.n+t.green.n;
-  return `<ul class="hn"><li><b>\u5716\u4f8b</b><span>\u85cd\u7dda\uff1d\u53f0\u6307\u671f\u7d50\u7b97\u50f9\uff1b\u7d2b\u8272\u865b\u7dda\uff1d\u5408\u4f75 Flip\uff1b\u7da0\u9ede\uff1d\u6b63 Gamma \u65e5\u3001\u7d05\u9ede\uff1d\u8ca0 Gamma \u65e5</span></li>
+  return `<ul class="hn"><li><b>\u5716\u4f8b</b><ul class="hn-lg"><li><i class="ln a"></i>\u85cd\u7dda\uff1a\u53f0\u6307\u671f\u7d50\u7b97\u50f9</li><li><i class="ln f"></i>\u7d2b\u8272\u865b\u7dda\uff1a\u5408\u4f75 Flip</li><li><i class="dt p"></i>\u7da0\u9ede\uff1a\u6b63 Gamma \u65e5</li><li><i class="dt n"></i>\u7d05\u9ede\uff1a\u8ca0 Gamma \u65e5</li></ul></li>
 <li><b>\u8fd1 ${tot} \u65e5</b><span>\u6b63 Gamma ${pos} \u5929\u3001\u8ca0 Gamma ${tot-pos} \u5929\uff08\u6c92\u6709 Flip \u7684\u65e5\u5b50\u770b\u7e3d GEX \u6b63\u8ca0\uff09</span></li>
 ${last?`<li><b>\u6700\u65b0 ${last.date.slice(5).replace("-","/")}</b><span>\u7d50\u7b97\u50f9 ${dkN(last.F)}\uff1b\u5408\u4f75 Flip ${flip==null?"\u00b18% \u5167\u7121":dkN(flip)}</span></li>`:""}
 ${n?`<li><b>\u71c8\u865f\u5be6\u7e3e</b><span>\u8fd1 ${n} \u65e5\uff0c\u770b\u71c8\u865f\u9694\u65e5\u7684\u5be6\u969b\u6ce2\u52d5</span><table class="hn-t"><thead><tr><th>\u71c8\u865f</th><th>\u5929\u6578</th><th>\u9694\u65e5\u5e73\u5747\u771f\u5be6\u6ce2\u5e45</th><th>\u9694\u65e5\u5927\u6ce2\u52d5\u6bd4\u4f8b</th></tr></thead><tbody><tr><td>\u7d05\u71c8</td><td>${t.red.n}</td><td>${f(t.red.tr)}</td><td>${p(t.red.big)}</td></tr><tr><td>\u7da0\u71c8</td><td>${t.green.n}</td><td>${f(t.green.tr)}</td><td>${p(t.green.big)}</td></tr></tbody></table><span>\u5927\u6ce2\u52d5\uff1d\u9694\u65e5\u6536\u76e4\u6f32\u8dcc 1.5% \u4ee5\u4e0a</span></li>`:""}</ul>`;
@@ -879,9 +879,11 @@ const DESK_CSS=`.dk,.rs{--d-card:#FFFFFF;--d-ink:#0F1B2D;--d-mut:#51607A;--d-lin
 .rs .inst-blk{gap:8px!important;padding-top:6px}
 .hn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:13px;line-height:1.5}
 .hn li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 10px;padding:7px 0}.hn li+li{border-top:1px solid var(--d-line2,#E4E9F0)}
-.hn li>b{font-weight:700}.hn li>span,.hn li>table{grid-column:2;min-width:0}.hn li>span{color:var(--d-mut,#51607A)}
+.hn li>b{font-weight:700}.hn li>span,.hn li>table,.hn li>ul{grid-column:2;min-width:0}
+.hn .hn-lg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;color:var(--d-mut,#51607A)}.hn .hn-lg li{display:flex;align-items:center;gap:8px;padding:0;border:0}
+.hn-lg i{flex:0 0 22px;height:0}.hn-lg i.ln{border-top:3px solid var(--accent)}.hn-lg i.ln.f{border-top:3px dashed var(--flip)}.hn-lg i.dt{flex:0 0 10px;height:10px;border-radius:50%;margin:0 6px;background:var(--pos)}.hn-lg i.dt.n{background:var(--neg)}.hn li>span{color:var(--d-mut,#51607A)}
 .hn .hn-t{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin:2px 0}.hn .hn-t th,.hn .hn-t td{padding:4px 6px;text-align:right;white-space:normal;font-family:inherit;border-bottom:1px solid var(--d-line2,#E4E9F0)}.hn .hn-t th{font-weight:500;color:var(--d-mut,#51607A)}.hn .hn-t th:first-child,.hn .hn-t td:first-child{text-align:left;padding-left:0;font-weight:700}
-@media (max-width:480px){.hn li{grid-template-columns:1fr}.hn li>span,.hn li>table{grid-column:1}}
+@media (max-width:480px){.hn li{grid-template-columns:1fr}.hn li>span,.hn li>table,.hn li>ul{grid-column:1}}
 .rs h4{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--d-mut);letter-spacing:.04em}.rs .inst-blk{display:flex;flex-direction:column;gap:2px;min-width:0}.rs .inst-blk>b{font-size:14px}.rs .inst-note{margin:0;font-size:12px;color:var(--d-mut)}
 .rs table.inst{min-width:0;table-layout:auto}.rs table.inst td,.rs table.inst th{white-space:normal;font-family:inherit;padding:7px 6px}.rs table.inst small{display:block;font-size:11px;color:var(--d-mut);font-weight:400}.rs table.inst .ch{white-space:nowrap}.rs table.inst th{white-space:nowrap}.rs table.inst b{font-family:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;font-weight:600;white-space:nowrap}.rs table.inst td:first-child b{font-family:inherit}
 @media (max-width:720px){
