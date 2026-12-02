@@ -244,6 +244,24 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans 
 .m2-key li{--kc:var(--k-mg);border-left:6px solid var(--kc);background:color-mix(in srgb,var(--kc) 9%,transparent)}
 .m2-key li.cr{--kc:var(--k-cr)}.m2-key li.up{--kc:var(--k-up)}.m2-key li.dn{--kc:var(--k-dn)}
 .m2-key li>b{color:var(--kc)}.m2-key li>span{position:relative;padding-left:16px}.m2-key li>span::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;background:var(--kc)}
+.m2-ladw{display:flex;flex-direction:column;gap:8px;--warn:#B42318;--warnbg:#FDECEA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-ladw{--warn:#FF8A80;--warnbg:#3A1F1F}}
+:root[data-theme="dark"] .m2-ladw{--warn:#FF8A80;--warnbg:#3A1F1F}
+.m2-ladw .m2-h h3{font-size:15px}
+.m2-seg{display:flex;gap:6px}.m2-seg button{flex:1;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:10px;padding:7px 0;font:inherit;font-size:13px}
+.m2-ladw[data-base="be"] [data-lad="be"],.m2-ladw[data-base="spot"] [data-lad="spot"]{background:#0F1B2D;color:#FFFFFF!important;border-color:transparent;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-ladw[data-base="be"] [data-lad="be"],:root:not([data-theme="light"]) .m2-ladw[data-base="spot"] [data-lad="spot"]{background:#E6EBF2;color:#0F1B2D!important}}
+:root[data-theme="dark"] .m2-ladw[data-base="be"] [data-lad="be"],:root[data-theme="dark"] .m2-ladw[data-base="spot"] [data-lad="spot"]{background:#E6EBF2;color:#0F1B2D!important}
+.m2-ladw[data-base="be"] .b-spot,.m2-ladw[data-base="spot"] .b-be{display:none}
+.m2-lad{--kc:#D32F2F;border:1px solid var(--line);border-radius:12px;overflow:hidden}.m2-lad.dn{--kc:#0E8A4F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-lad{--kc:#FF6B6B}:root:not([data-theme="light"]) .m2-lad.dn{--kc:#3DDC97}}
+:root[data-theme="dark"] .m2-lad{--kc:#FF6B6B}:root[data-theme="dark"] .m2-lad.dn{--kc:#3DDC97}
+.m2-lad .lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 12px;background:color-mix(in srgb,var(--kc) 14%,transparent);border-left:6px solid var(--kc);font-weight:700;font-size:13.5px}.m2-lad .lh small{font-weight:400;font-size:11.5px;color:var(--mut)}
+.m2-lad table{width:100%;min-width:0;border-collapse:collapse;font-size:13px}.m2-lad th,.m2-lad td{padding:7px 8px;text-align:right;white-space:nowrap;border:0;border-top:1px solid var(--line);background:none}
+.m2-lad th{font-size:11.5px;font-weight:500;color:var(--mut)}.m2-lad th:first-child,.m2-lad td:first-child{text-align:left;padding-left:12px}.m2-lad th:last-child,.m2-lad td:last-child{padding-right:12px}
+.m2-lad td.l{font-weight:700;color:var(--warn)}.m2-lad td small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.m2-lad td.p{position:relative}.m2-lad td.p i{position:absolute;left:12px;right:8px;bottom:3px;height:3px;border-radius:2px;background:var(--line)}.m2-lad td.p i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:2px;background:var(--kc)}
+.m2-lad tr.over td{background:var(--warnbg)}.m2-ladn{font-size:12px;color:var(--mut);margin:0}
 .m2-legs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m2-legs.one{grid-template-columns:1fr}
 .m2-legs>div{padding:8px 10px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column}.m2-legs span{font-size:12px;color:var(--mut)}.m2-legs b{font-size:22px;font-weight:600;line-height:1.2}
 .m2-warn{font-size:13px;color:var(--badfg)}
@@ -434,6 +452,7 @@ const M2_ICON={today:'<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/>',sell:'<
 let m2Tab="today";
 function m2Go(t){if(!M2_TABS.some(x=>x[0]===t))t="today";m2Tab=t;try{history_.replaceState(null,"","#"+t);}catch(e){}m2Render();scrollTo(0,0);}
 const history_=window.history;
+let m2LadBase="be";
 function m2Render(){
   const M=deskM,root=$("m2");if(!root)return;
   document.body.classList.toggle("m2on",!!M);
@@ -475,9 +494,20 @@ ${ng?`<section class="m2-card night on"><b>盤前更新｜夜盤已更新${ng.t?
   /* ---------- 賣方 ---------- */
   const c2d=s.Kmax==null?"最近到期合約沒有可用報價":s.tiers.map(t=>`${t.name} ${dPct(t)}${s.fit?(t.fit?"，有掛牌":"，無掛牌"):""}`).join("；")+`。掛牌最遠${s.fit?"到":"只到"} ${dkPct(s.Kmax,F)}／${dkPct(s.Kmin,F)}`;
   const c2g=s.fit||s.room==null||!t0.D?"":`${thrT(t0)}${M.n>1?`；或等到結算前 1 日，所需距離縮為 ±${(t0.D1/F*100).toFixed(1)}%${t0.D1>s.room?"（仍超出掛牌範圍）":""}`:""}。`;
+  /* 突破後虧損級距：結算價超出損益兩平後每組虧多少（已扣權利金，未計手續費） */
+  const ladder=(t)=>{const cr=t.credit,ps=t.perSet,up=t.Kc+cr,dn=t.Kp-cr;
+    const tb=(side,base)=>{const be=side==="up"?up:dn,sg=side==="up"?1:-1,d0=Math.ceil(sg*(be/F-1)*100);
+      const steps=base==="be"?[0.5,1,2,3,5]:[0,1,2,4,7].map(x=>Math.max(1,d0)+x);
+      const rows=steps.map(p=>{const S=(base==="be"?be:F)*(1+sg*p/100),pts=Math.max(0,sg*(S-be)),ntd=pts*50,r=ps>0?ntd/ps:0;
+        return `<tr class="${r>=1?"over":""}"><td class="p mono">${sg>0?"+":"−"}${p}%<i style="--w:${Math.min(100,r*100).toFixed(0)}%"></i></td><td class="mono">${dkN(S)}</td><td class="mono l">−${dkN(pts)}</td><td class="mono l">−${dkN(ntd)}<small>保證金 ${(r*100).toFixed(0)}%</small>${cr>0?`<small>權利金 ${dkN(pts/cr)} 倍</small>`:""}</td></tr>`;}).join("");
+      return `<div class="m2-lad ${side} b-${base}"><div class="lh"><span>${side==="up"?"突破上緣":"跌破下緣"} ${dkN(be)}</span><small>${base==="be"?"幅度＝超過損益兩平":"幅度＝距現價 "+dkN(F)}</small></div><table><thead><tr><th>幅度</th><th>結算價</th><th>虧損點數</th><th>虧損（元／組）</th></tr></thead><tbody>${rows}</tbody></table></div>`;};
+    return `<div class="m2-ladw" data-base="${m2LadBase}"><div class="m2-h"><h3>突破後虧損級距</h3><span>每組，持有到結算</span></div>
+<div class="m2-seg" role="group" aria-label="級距基準"><button type="button" data-lad="be">以損益兩平為基準</button><button type="button" data-lad="spot">以現價為基準</button></div>
+${tb("up","be")}${tb("dn","be")}${tb("up","spot")}${tb("dn","spot")}
+<p class="m2-ladn">虧損＝超出損益兩平的點數 × 50 元，已扣掉收到的權利金，未計手續費與稅。紅底列＝虧損超過一組保證金。</p></div>`;};
   const ticket=(t,ex)=>{const cr=t.credit,ref=ex?t.F:F,ps=t.perSet,net=t.net;
     const key=(k,v,u,sub,c)=>`<li class="${c||""}"><span>${k}${sub?`<small>${sub}</small>`:""}</span><b class="mono">${v}<i>${u}</i></b></li>`;
-    return `<ul class="m2-key">${key(ex?"收到的權利金":"可收最大權利金",dkF(cr),"點",`${dkN(cr*50)} 元／組${ex?"":"，照買價成交"}`,"cr")}${key("每組保證金",dkN(ps),"元",`權利金÷保證金 ${(cr*50/ps*100).toFixed(2)}%`)}${key("損益兩平 上緣",dkN(t.Kc+cr),"點",`距現價 ${dkPct(t.Kc+cr,ref)}｜以上虧損`,"up")}${key("損益兩平 下緣",dkN(t.Kp-cr),"點",`距現價 ${dkPct(t.Kp-cr,ref)}｜以下虧損`,"dn")}</ul>
+    return `<ul class="m2-key">${key(ex?"收到的權利金":"可收最大權利金",dkF(cr),"點",`${dkN(cr*50)} 元／組${ex?"":"，照買價成交"}`,"cr")}${key("每組保證金",dkN(ps),"元",`權利金÷保證金 ${(cr*50/ps*100).toFixed(2)}%`)}${key("損益兩平 上緣",dkN(t.Kc+cr),"點",`距現價 ${dkPct(t.Kc+cr,ref)}｜以上虧損`,"up")}${key("損益兩平 下緣",dkN(t.Kp-cr),"點",`距現價 ${dkPct(t.Kp-cr,ref)}｜以下虧損`,"dn")}</ul>${ex?"":ladder(t)}
 <div class="m2-legs"><div><span>賣 Call</span><b class="mono">${dkN(t.Kc)}</b><small>${ex?"成交":t.lc} ${dkF(t.pc)} 點｜${dkPct(t.Kc,ref)}</small></div><div><span>賣 Put</span><b class="mono">${dkN(t.Kp)}</b><small>${ex?"成交":t.lp} ${dkF(t.pp)} 點｜${dkPct(t.Kp,ref)}</small></div></div>
 <div class="m2-grid2 in">${ex?kv("結果",t.status==="closed"?dkS(t.pnl)+" 點":"持有中",t.status==="closed"?`結算 ${dkN(t.S)}`:""):kv("建議口數",t.lots!=null?t.lots+" 口":"—",t.lots!=null?"依部位設定":"先設定資金")}${kv("扣費後報酬",net<=0?"為負":(net*50/ps*100).toFixed(2)+"%",`手續費共 ${dkF(2*M.cost)} 點`)}</div>
 ${net<=0?`<p class="m2-warn">收 ${dkF(cr)} 點，兩邊手續費共 ${dkF(2*M.cost)} 點：權利金低於成本${ex&&t.status==="closed"?`，結算後 ${dkS(t.pnl)} 點`:"，不值得做"}。</p>`:""}`;};
@@ -535,6 +565,7 @@ ${rule("二","首次跌破上揚均線","買價外 1% Call",r2.met,3,r2.rs,cond(
 <main class="m2-main" data-tab="${m2Tab}">${hl&&m2Tab==="today"?`<div class="health m2-health" role="alert">${hl}</div>`:""}${panes[m2Tab]}</main>
 <nav class="m2-nav" aria-label="分頁">${M2_TABS.map(([k,t])=>`<button type="button" data-go="${k}" class="${k===m2Tab?"on":""}" ${k===m2Tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${M2_ICON[k]}</svg><span>${t}</span>${k==="sell"?`<i class="dot ${s.st}"></i>`:k==="buy"?`<i class="dot ${b.st}"></i>`:""}</button>`).join("")}</nav>`;
   for(const e of root.querySelectorAll("[data-go]"))e.onclick=()=>m2Go(e.dataset.go);
+  for(const e of root.querySelectorAll("[data-lad]"))e.onclick=()=>{m2LadBase=e.dataset.lad;for(const w of root.querySelectorAll(".m2-ladw"))w.dataset.base=m2LadBase;};
   const q=k=>root.querySelector(`[data-m2="${k}"]`);
   if(m2Tab==="more"&&keep){$("m2Research").appendChild(keep);keep.hidden=false;
     q("sizeform").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),v={cap:+d.get("cap")||0,dd:+d.get("dd")||10,mu:+d.get("mu")||50,loss:+d.get("loss")||1};if(v.cap>0)sizeSave(v);else{try{localStorage.removeItem(SIZE_KEY);}catch(x){}}renderDesk();};}

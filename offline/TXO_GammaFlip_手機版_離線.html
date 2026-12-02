@@ -258,6 +258,24 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans 
 .m2-key li{--kc:var(--k-mg);border-left:6px solid var(--kc);background:color-mix(in srgb,var(--kc) 9%,transparent)}
 .m2-key li.cr{--kc:var(--k-cr)}.m2-key li.up{--kc:var(--k-up)}.m2-key li.dn{--kc:var(--k-dn)}
 .m2-key li>b{color:var(--kc)}.m2-key li>span{position:relative;padding-left:16px}.m2-key li>span::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;background:var(--kc)}
+.m2-ladw{display:flex;flex-direction:column;gap:8px;--warn:#B42318;--warnbg:#FDECEA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-ladw{--warn:#FF8A80;--warnbg:#3A1F1F}}
+:root[data-theme="dark"] .m2-ladw{--warn:#FF8A80;--warnbg:#3A1F1F}
+.m2-ladw .m2-h h3{font-size:15px}
+.m2-seg{display:flex;gap:6px}.m2-seg button{flex:1;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:10px;padding:7px 0;font:inherit;font-size:13px}
+.m2-ladw[data-base="be"] [data-lad="be"],.m2-ladw[data-base="spot"] [data-lad="spot"]{background:#0F1B2D;color:#FFFFFF!important;border-color:transparent;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-ladw[data-base="be"] [data-lad="be"],:root:not([data-theme="light"]) .m2-ladw[data-base="spot"] [data-lad="spot"]{background:#E6EBF2;color:#0F1B2D!important}}
+:root[data-theme="dark"] .m2-ladw[data-base="be"] [data-lad="be"],:root[data-theme="dark"] .m2-ladw[data-base="spot"] [data-lad="spot"]{background:#E6EBF2;color:#0F1B2D!important}
+.m2-ladw[data-base="be"] .b-spot,.m2-ladw[data-base="spot"] .b-be{display:none}
+.m2-lad{--kc:#D32F2F;border:1px solid var(--line);border-radius:12px;overflow:hidden}.m2-lad.dn{--kc:#0E8A4F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-lad{--kc:#FF6B6B}:root:not([data-theme="light"]) .m2-lad.dn{--kc:#3DDC97}}
+:root[data-theme="dark"] .m2-lad{--kc:#FF6B6B}:root[data-theme="dark"] .m2-lad.dn{--kc:#3DDC97}
+.m2-lad .lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 12px;background:color-mix(in srgb,var(--kc) 14%,transparent);border-left:6px solid var(--kc);font-weight:700;font-size:13.5px}.m2-lad .lh small{font-weight:400;font-size:11.5px;color:var(--mut)}
+.m2-lad table{width:100%;min-width:0;border-collapse:collapse;font-size:13px}.m2-lad th,.m2-lad td{padding:7px 8px;text-align:right;white-space:nowrap;border:0;border-top:1px solid var(--line);background:none}
+.m2-lad th{font-size:11.5px;font-weight:500;color:var(--mut)}.m2-lad th:first-child,.m2-lad td:first-child{text-align:left;padding-left:12px}.m2-lad th:last-child,.m2-lad td:last-child{padding-right:12px}
+.m2-lad td.l{font-weight:700;color:var(--warn)}.m2-lad td small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.m2-lad td.p{position:relative}.m2-lad td.p i{position:absolute;left:12px;right:8px;bottom:3px;height:3px;border-radius:2px;background:var(--line)}.m2-lad td.p i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:2px;background:var(--kc)}
+.m2-lad tr.over td{background:var(--warnbg)}.m2-ladn{font-size:12px;color:var(--mut);margin:0}
 .m2-legs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m2-legs.one{grid-template-columns:1fr}
 .m2-legs>div{padding:8px 10px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column}.m2-legs span{font-size:12px;color:var(--mut)}.m2-legs b{font-size:22px;font-weight:600;line-height:1.2}
 .m2-warn{font-size:13px;color:var(--badfg)}
@@ -1449,6 +1467,7 @@ const M2_ICON={today:'<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/>',sell:'<
 let m2Tab="today";
 function m2Go(t){if(!M2_TABS.some(x=>x[0]===t))t="today";m2Tab=t;try{history_.replaceState(null,"","#"+t);}catch(e){}m2Render();scrollTo(0,0);}
 const history_=window.history;
+let m2LadBase="be";
 function m2Render(){
   const M=deskM,root=$("m2");if(!root)return;
   document.body.classList.toggle("m2on",!!M);
@@ -1490,9 +1509,20 @@ ${ng?`<section class="m2-card night on"><b>\u76e4\u524d\u66f4\u65b0\uff5c\u591c\
   /* ---------- \u8ce3\u65b9 ---------- */
   const c2d=s.Kmax==null?"\u6700\u8fd1\u5230\u671f\u5408\u7d04\u6c92\u6709\u53ef\u7528\u5831\u50f9":s.tiers.map(t=>`${t.name} ${dPct(t)}${s.fit?(t.fit?"\uff0c\u6709\u639b\u724c":"\uff0c\u7121\u639b\u724c"):""}`).join("\uff1b")+`\u3002\u639b\u724c\u6700\u9060${s.fit?"\u5230":"\u53ea\u5230"} ${dkPct(s.Kmax,F)}\uff0f${dkPct(s.Kmin,F)}`;
   const c2g=s.fit||s.room==null||!t0.D?"":`${thrT(t0)}${M.n>1?`\uff1b\u6216\u7b49\u5230\u7d50\u7b97\u524d 1 \u65e5\uff0c\u6240\u9700\u8ddd\u96e2\u7e2e\u70ba \u00b1${(t0.D1/F*100).toFixed(1)}%${t0.D1>s.room?"\uff08\u4ecd\u8d85\u51fa\u639b\u724c\u7bc4\u570d\uff09":""}`:""}\u3002`;
+  /* \u7a81\u7834\u5f8c\u8667\u640d\u7d1a\u8ddd\uff1a\u7d50\u7b97\u50f9\u8d85\u51fa\u640d\u76ca\u5169\u5e73\u5f8c\u6bcf\u7d44\u8667\u591a\u5c11\uff08\u5df2\u6263\u6b0a\u5229\u91d1\uff0c\u672a\u8a08\u624b\u7e8c\u8cbb\uff09 */
+  const ladder=(t)=>{const cr=t.credit,ps=t.perSet,up=t.Kc+cr,dn=t.Kp-cr;
+    const tb=(side,base)=>{const be=side==="up"?up:dn,sg=side==="up"?1:-1,d0=Math.ceil(sg*(be/F-1)*100);
+      const steps=base==="be"?[0.5,1,2,3,5]:[0,1,2,4,7].map(x=>Math.max(1,d0)+x);
+      const rows=steps.map(p=>{const S=(base==="be"?be:F)*(1+sg*p/100),pts=Math.max(0,sg*(S-be)),ntd=pts*50,r=ps>0?ntd/ps:0;
+        return `<tr class="${r>=1?"over":""}"><td class="p mono">${sg>0?"+":"\u2212"}${p}%<i style="--w:${Math.min(100,r*100).toFixed(0)}%"></i></td><td class="mono">${dkN(S)}</td><td class="mono l">\u2212${dkN(pts)}</td><td class="mono l">\u2212${dkN(ntd)}<small>\u4fdd\u8b49\u91d1 ${(r*100).toFixed(0)}%</small>${cr>0?`<small>\u6b0a\u5229\u91d1 ${dkN(pts/cr)} \u500d</small>`:""}</td></tr>`;}).join("");
+      return `<div class="m2-lad ${side} b-${base}"><div class="lh"><span>${side==="up"?"\u7a81\u7834\u4e0a\u7de3":"\u8dcc\u7834\u4e0b\u7de3"} ${dkN(be)}</span><small>${base==="be"?"\u5e45\u5ea6\uff1d\u8d85\u904e\u640d\u76ca\u5169\u5e73":"\u5e45\u5ea6\uff1d\u8ddd\u73fe\u50f9 "+dkN(F)}</small></div><table><thead><tr><th>\u5e45\u5ea6</th><th>\u7d50\u7b97\u50f9</th><th>\u8667\u640d\u9ede\u6578</th><th>\u8667\u640d\uff08\u5143\uff0f\u7d44\uff09</th></tr></thead><tbody>${rows}</tbody></table></div>`;};
+    return `<div class="m2-ladw" data-base="${m2LadBase}"><div class="m2-h"><h3>\u7a81\u7834\u5f8c\u8667\u640d\u7d1a\u8ddd</h3><span>\u6bcf\u7d44\uff0c\u6301\u6709\u5230\u7d50\u7b97</span></div>
+<div class="m2-seg" role="group" aria-label="\u7d1a\u8ddd\u57fa\u6e96"><button type="button" data-lad="be">\u4ee5\u640d\u76ca\u5169\u5e73\u70ba\u57fa\u6e96</button><button type="button" data-lad="spot">\u4ee5\u73fe\u50f9\u70ba\u57fa\u6e96</button></div>
+${tb("up","be")}${tb("dn","be")}${tb("up","spot")}${tb("dn","spot")}
+<p class="m2-ladn">\u8667\u640d\uff1d\u8d85\u51fa\u640d\u76ca\u5169\u5e73\u7684\u9ede\u6578 \u00d7 50 \u5143\uff0c\u5df2\u6263\u6389\u6536\u5230\u7684\u6b0a\u5229\u91d1\uff0c\u672a\u8a08\u624b\u7e8c\u8cbb\u8207\u7a05\u3002\u7d05\u5e95\u5217\uff1d\u8667\u640d\u8d85\u904e\u4e00\u7d44\u4fdd\u8b49\u91d1\u3002</p></div>`;};
   const ticket=(t,ex)=>{const cr=t.credit,ref=ex?t.F:F,ps=t.perSet,net=t.net;
     const key=(k,v,u,sub,c)=>`<li class="${c||""}"><span>${k}${sub?`<small>${sub}</small>`:""}</span><b class="mono">${v}<i>${u}</i></b></li>`;
-    return `<ul class="m2-key">${key(ex?"\u6536\u5230\u7684\u6b0a\u5229\u91d1":"\u53ef\u6536\u6700\u5927\u6b0a\u5229\u91d1",dkF(cr),"\u9ede",`${dkN(cr*50)} \u5143\uff0f\u7d44${ex?"":"\uff0c\u7167\u8cb7\u50f9\u6210\u4ea4"}`,"cr")}${key("\u6bcf\u7d44\u4fdd\u8b49\u91d1",dkN(ps),"\u5143",`\u6b0a\u5229\u91d1\u00f7\u4fdd\u8b49\u91d1 ${(cr*50/ps*100).toFixed(2)}%`)}${key("\u640d\u76ca\u5169\u5e73 \u4e0a\u7de3",dkN(t.Kc+cr),"\u9ede",`\u8ddd\u73fe\u50f9 ${dkPct(t.Kc+cr,ref)}\uff5c\u4ee5\u4e0a\u8667\u640d`,"up")}${key("\u640d\u76ca\u5169\u5e73 \u4e0b\u7de3",dkN(t.Kp-cr),"\u9ede",`\u8ddd\u73fe\u50f9 ${dkPct(t.Kp-cr,ref)}\uff5c\u4ee5\u4e0b\u8667\u640d`,"dn")}</ul>
+    return `<ul class="m2-key">${key(ex?"\u6536\u5230\u7684\u6b0a\u5229\u91d1":"\u53ef\u6536\u6700\u5927\u6b0a\u5229\u91d1",dkF(cr),"\u9ede",`${dkN(cr*50)} \u5143\uff0f\u7d44${ex?"":"\uff0c\u7167\u8cb7\u50f9\u6210\u4ea4"}`,"cr")}${key("\u6bcf\u7d44\u4fdd\u8b49\u91d1",dkN(ps),"\u5143",`\u6b0a\u5229\u91d1\u00f7\u4fdd\u8b49\u91d1 ${(cr*50/ps*100).toFixed(2)}%`)}${key("\u640d\u76ca\u5169\u5e73 \u4e0a\u7de3",dkN(t.Kc+cr),"\u9ede",`\u8ddd\u73fe\u50f9 ${dkPct(t.Kc+cr,ref)}\uff5c\u4ee5\u4e0a\u8667\u640d`,"up")}${key("\u640d\u76ca\u5169\u5e73 \u4e0b\u7de3",dkN(t.Kp-cr),"\u9ede",`\u8ddd\u73fe\u50f9 ${dkPct(t.Kp-cr,ref)}\uff5c\u4ee5\u4e0b\u8667\u640d`,"dn")}</ul>${ex?"":ladder(t)}
 <div class="m2-legs"><div><span>\u8ce3 Call</span><b class="mono">${dkN(t.Kc)}</b><small>${ex?"\u6210\u4ea4":t.lc} ${dkF(t.pc)} \u9ede\uff5c${dkPct(t.Kc,ref)}</small></div><div><span>\u8ce3 Put</span><b class="mono">${dkN(t.Kp)}</b><small>${ex?"\u6210\u4ea4":t.lp} ${dkF(t.pp)} \u9ede\uff5c${dkPct(t.Kp,ref)}</small></div></div>
 <div class="m2-grid2 in">${ex?kv("\u7d50\u679c",t.status==="closed"?dkS(t.pnl)+" \u9ede":"\u6301\u6709\u4e2d",t.status==="closed"?`\u7d50\u7b97 ${dkN(t.S)}`:""):kv("\u5efa\u8b70\u53e3\u6578",t.lots!=null?t.lots+" \u53e3":"\u2014",t.lots!=null?"\u4f9d\u90e8\u4f4d\u8a2d\u5b9a":"\u5148\u8a2d\u5b9a\u8cc7\u91d1")}${kv("\u6263\u8cbb\u5f8c\u5831\u916c",net<=0?"\u70ba\u8ca0":(net*50/ps*100).toFixed(2)+"%",`\u624b\u7e8c\u8cbb\u5171 ${dkF(2*M.cost)} \u9ede`)}</div>
 ${net<=0?`<p class="m2-warn">\u6536 ${dkF(cr)} \u9ede\uff0c\u5169\u908a\u624b\u7e8c\u8cbb\u5171 ${dkF(2*M.cost)} \u9ede\uff1a\u6b0a\u5229\u91d1\u4f4e\u65bc\u6210\u672c${ex&&t.status==="closed"?`\uff0c\u7d50\u7b97\u5f8c ${dkS(t.pnl)} \u9ede`:"\uff0c\u4e0d\u503c\u5f97\u505a"}\u3002</p>`:""}`;};
@@ -1550,6 +1580,7 @@ ${rule("\u4e8c","\u9996\u6b21\u8dcc\u7834\u4e0a\u63da\u5747\u7dda","\u8cb7\u50f9
 <main class="m2-main" data-tab="${m2Tab}">${hl&&m2Tab==="today"?`<div class="health m2-health" role="alert">${hl}</div>`:""}${panes[m2Tab]}</main>
 <nav class="m2-nav" aria-label="\u5206\u9801">${M2_TABS.map(([k,t])=>`<button type="button" data-go="${k}" class="${k===m2Tab?"on":""}" ${k===m2Tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${M2_ICON[k]}</svg><span>${t}</span>${k==="sell"?`<i class="dot ${s.st}"></i>`:k==="buy"?`<i class="dot ${b.st}"></i>`:""}</button>`).join("")}</nav>`;
   for(const e of root.querySelectorAll("[data-go]"))e.onclick=()=>m2Go(e.dataset.go);
+  for(const e of root.querySelectorAll("[data-lad]"))e.onclick=()=>{m2LadBase=e.dataset.lad;for(const w of root.querySelectorAll(".m2-ladw"))w.dataset.base=m2LadBase;};
   const q=k=>root.querySelector(`[data-m2="${k}"]`);
   if(m2Tab==="more"&&keep){$("m2Research").appendChild(keep);keep.hidden=false;
     q("sizeform").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),v={cap:+d.get("cap")||0,dd:+d.get("dd")||10,mu:+d.get("mu")||50,loss:+d.get("loss")||1};if(v.cap>0)sizeSave(v);else{try{localStorage.removeItem(SIZE_KEY);}catch(x){}}renderDesk();};}
