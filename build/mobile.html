@@ -238,7 +238,12 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans 
 .m2-key li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-left:4px solid var(--mut)}.m2-key li+li{border-top:1px solid var(--line)}
 .m2-key li>span{display:flex;flex-direction:column;min-width:0;font-size:13px;font-weight:600}.m2-key small{font-size:11.5px;font-weight:400;color:var(--mut)}
 .m2-key b{font-size:24px;font-weight:700;line-height:1.1;white-space:nowrap}.m2-key b i{font-style:normal;font-size:12px;font-weight:400;color:var(--mut);margin-left:4px}
-.m2-key li.cr{border-left-color:#B45309}.m2-key li.up{border-left-color:#C43C2F}.m2-key li.dn{border-left-color:#1F7A4D}
+.m2-key{--k-cr:#B8860B;--k-mg:#1D5FD6;--k-up:#D32F2F;--k-dn:#0E8A4F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-key{--k-cr:#FFC83D;--k-mg:#6CA8FF;--k-up:#FF6B6B;--k-dn:#3DDC97}}
+:root[data-theme="dark"] .m2-key{--k-cr:#FFC83D;--k-mg:#6CA8FF;--k-up:#FF6B6B;--k-dn:#3DDC97}
+.m2-key li{--kc:var(--k-mg);border-left:6px solid var(--kc);background:color-mix(in srgb,var(--kc) 9%,transparent)}
+.m2-key li.cr{--kc:var(--k-cr)}.m2-key li.up{--kc:var(--k-up)}.m2-key li.dn{--kc:var(--k-dn)}
+.m2-key li>b{color:var(--kc)}.m2-key li>span{position:relative;padding-left:16px}.m2-key li>span::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;background:var(--kc)}
 .m2-legs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m2-legs.one{grid-template-columns:1fr}
 .m2-legs>div{padding:8px 10px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column}.m2-legs span{font-size:12px;color:var(--mut)}.m2-legs b{font-size:22px;font-weight:600;line-height:1.2}
 .m2-warn{font-size:13px;color:var(--badfg)}
@@ -1473,7 +1478,7 @@ ${ng?`<section class="m2-card night on"><b>盤前更新｜夜盤已更新${ng.t?
   const c2g=s.fit||s.room==null||!t0.D?"":`${thrT(t0)}${M.n>1?`；或等到結算前 1 日，所需距離縮為 ±${(t0.D1/F*100).toFixed(1)}%${t0.D1>s.room?"（仍超出掛牌範圍）":""}`:""}。`;
   const ticket=(t,ex)=>{const cr=t.credit,ref=ex?t.F:F,ps=t.perSet,net=t.net;
     const key=(k,v,u,sub,c)=>`<li class="${c||""}"><span>${k}${sub?`<small>${sub}</small>`:""}</span><b class="mono">${v}<i>${u}</i></b></li>`;
-    return `<ul class="m2-key">${key(ex?"收到的權利金":"可收最大權利金",dkF(cr),"點",`${dkN(cr*50)} 元／組${ex?"":"，照買價成交"}`,"cr")}${key("每組保證金",dkN(ps),"元",`權利金÷保證金 ${(cr*50/ps*100).toFixed(2)}%`)}${key("損益兩平 上緣",dkN(t.Kc+cr),"點",`距現價 ${dkPct(t.Kc+cr,ref)}｜高於此虧損`,"up")}${key("損益兩平 下緣",dkN(t.Kp-cr),"點",`距現價 ${dkPct(t.Kp-cr,ref)}｜低於此虧損`,"dn")}</ul>
+    return `<ul class="m2-key">${key(ex?"收到的權利金":"可收最大權利金",dkF(cr),"點",`${dkN(cr*50)} 元／組${ex?"":"，照買價成交"}`,"cr")}${key("每組保證金",dkN(ps),"元",`權利金÷保證金 ${(cr*50/ps*100).toFixed(2)}%`)}${key("損益兩平 上緣",dkN(t.Kc+cr),"點",`距現價 ${dkPct(t.Kc+cr,ref)}｜以上虧損`,"up")}${key("損益兩平 下緣",dkN(t.Kp-cr),"點",`距現價 ${dkPct(t.Kp-cr,ref)}｜以下虧損`,"dn")}</ul>
 <div class="m2-legs"><div><span>賣 Call</span><b class="mono">${dkN(t.Kc)}</b><small>${ex?"成交":t.lc} ${dkF(t.pc)} 點｜${dkPct(t.Kc,ref)}</small></div><div><span>賣 Put</span><b class="mono">${dkN(t.Kp)}</b><small>${ex?"成交":t.lp} ${dkF(t.pp)} 點｜${dkPct(t.Kp,ref)}</small></div></div>
 <div class="m2-grid2 in">${ex?kv("結果",t.status==="closed"?dkS(t.pnl)+" 點":"持有中",t.status==="closed"?`結算 ${dkN(t.S)}`:""):kv("建議口數",t.lots!=null?t.lots+" 口":"—",t.lots!=null?"依部位設定":"先設定資金")}${kv("扣費後報酬",net<=0?"為負":(net*50/ps*100).toFixed(2)+"%",`手續費共 ${dkF(2*M.cost)} 點`)}</div>
 ${net<=0?`<p class="m2-warn">收 ${dkF(cr)} 點，兩邊手續費共 ${dkF(2*M.cost)} 點：權利金低於成本${ex&&t.status==="closed"?`，結算後 ${dkS(t.pnl)} 點`:"，不值得做"}。</p>`:""}`;};
