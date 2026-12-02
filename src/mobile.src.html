@@ -248,7 +248,8 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans 
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-ladw{--warn:#FF8A80;--warnbg:#3A1F1F}}
 :root[data-theme="dark"] .m2-ladw{--warn:#FF8A80;--warnbg:#3A1F1F}
 .m2-ladw .m2-h h3{font-size:15px}
-.m2-seg{display:flex;gap:6px}.m2-seg button{flex:1;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:10px;padding:7px 0;font:inherit;font-size:13px}
+.m2-segw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}.m2-segw>span{font-size:12.5px;color:var(--mut)}
+.m2-seg{display:inline-flex;padding:3px;gap:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}.m2-seg button{background:none}#m2 .m2-seg button{border:0;border-radius:999px;min-height:34px;padding:0 16px;font-size:13.5px;white-space:nowrap;cursor:pointer}
 .m2-ladw[data-base="be"] [data-lad="be"],.m2-ladw[data-base="spot"] [data-lad="spot"]{background:#0F1B2D;color:#FFFFFF!important;border-color:transparent;font-weight:600}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m2-ladw[data-base="be"] [data-lad="be"],:root:not([data-theme="light"]) .m2-ladw[data-base="spot"] [data-lad="spot"]{background:#E6EBF2;color:#0F1B2D!important}}
 :root[data-theme="dark"] .m2-ladw[data-base="be"] [data-lad="be"],:root[data-theme="dark"] .m2-ladw[data-base="spot"] [data-lad="spot"]{background:#E6EBF2;color:#0F1B2D!important}
@@ -504,7 +505,7 @@ ${ng?`<section class="m2-card night on"><b>盤前更新｜夜盤已更新${ng.t?
         return `<li class="${r>=1?"over":""}"><div class="a"><b class="mono">${sg>0?"+":"−"}${p}%</b><span>結算 <em class="mono">${dkN(S)}</em></span><strong class="mono">−${dkN(ntd)}<i>元</i></strong></div><div class="lb"><i style="--w:${Math.min(100,r*100).toFixed(0)}%"></i></div><div class="s"><span>虧 <em class="mono">${dkN(pts)}</em> 點</span><span>保證金 <em class="mono">${(r*100).toFixed(0)}%</em></span>${cr>0?`<span>權利金 <em class="mono">${dkN(pts/cr)}</em> 倍</span>`:""}</div></li>`;}).join("");
       return `<div class="m2-lad ${side} b-${base}"><div class="lh"><span>${side==="up"?"突破上緣":"跌破下緣"} ${dkN(be)}</span><small>${base==="be"?"幅度＝超過損益兩平":"幅度＝距現價 "+dkN(F)}</small></div><div class="lc"><span>幅度｜結算價</span><span>每組虧損</span></div><ul>${rows}</ul></div>`;};
     return `<div class="m2-ladw" data-base="${m2LadBase}"><div class="m2-h"><h3>突破後虧損級距</h3><span>每組，持有到結算</span></div>
-<div class="m2-seg" role="group" aria-label="級距基準"><button type="button" data-lad="be">以損益兩平為基準</button><button type="button" data-lad="spot">以現價為基準</button></div>
+<div class="m2-segw"><span>幅度從哪裡起算</span><div class="m2-seg" role="group" aria-label="幅度從哪裡起算"><button type="button" data-lad="be">損益兩平</button><button type="button" data-lad="spot">現價</button></div></div>
 ${tb("up","be")}${tb("dn","be")}${tb("up","spot")}${tb("dn","spot")}
 <p class="m2-ladn">虧損＝超出損益兩平的點數 × 50 元，已扣掉收到的權利金，未計手續費與稅。紅底列＝虧損超過一組保證金。</p></div>`;};
   const ticket=(t,ex)=>{const cr=t.credit,ref=ex?t.F:F,ps=t.perSet,net=t.net;
