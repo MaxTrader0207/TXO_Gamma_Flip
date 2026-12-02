@@ -442,7 +442,8 @@ let deskM=null;
 function renderDesk(){
   const el=$("desk");
   deskM=deskModel({bt:state.bt,F:state.spot,atr:state.atr,rows:state.rows,val:state.val,night:NIGHT,hist:history,paper:state.paper,margin:MARGIN,tradeDate:state.tradeDate,
-    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,instHist:state.instHist,oiTotals:state.oiTotals,gen:state.gen});
+    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,instHist:state.instHist,oiTotals:state.oiTotals,gen:state.gen,live:liveQuote(state.tradeDate)});
+  if(deskM)liveStart(()=>{const y=scrollY;renderDesk();scrollTo(0,y);});
   el.hidden=true;
   if(!deskM){m2Render();$("barSt").innerHTML="";for(const k of ["Gex","Exp","Inst","Rules","Paper","Hist","Src"])$("rs"+k+"S").textContent="";return;}
   $("barSt").innerHTML=`<span>賣</span><span class="dk-st sm ${deskM.sell.st}">${DK_ST[deskM.sell.st]}</span><span>買</span><span class="dk-st sm ${deskM.buy.st}">${DK_ST[deskM.buy.st]}</span><span class="lt ${deskM.light}" role="img" aria-label="${deskM.light==="red"?"紅燈":"綠燈"}"></span>`;

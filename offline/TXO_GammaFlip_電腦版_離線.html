@@ -990,6 +990,23 @@ function dkRuleStat(B,pp,key){
   return {L,st,bad:st==="\u56de\u6e2c\u4e0d\u652f\u6301"||st.indexOf("\u66ab\u505c\u53c3\u8003")>=0,txt:L&&L.traded?`${L.traded} \u7b46${L.win!=null&&L.closed>=10?`\u3001\u52dd\u7387 ${(L.win*100).toFixed(1)}%`:""}\u3001\u7d2f\u8a08 ${dkS(L.total)} \u9ede`:"\u5c1a\u7121\u5be6\u7e3e"};
 }
 
+/* \u76e4\u4e2d\u5373\u6642\u5831\u50f9\uff08\u52a0\u6b0a\u6307\u6578\uff09\uff1a\u7d93 Cloudflare Worker \u4e2d\u7e7c\u5411 Yahoo Finance \u53d6\u5f97\uff1b\u53ea\u5728\u53f0\u80a1\u76e4\u4e2d\u3001\u975e Claude \u9801\u9762\u6642\u555f\u7528 */
+const QUOTE_URL="https://txo-quote.maxwei6699.workers.dev/?s=%5ETWII";
+let LIVE=null,liveTimer=null;
+function tpeParts(ms){const d=new Date(ms+8*3600e3);return {ymd:d.toISOString().slice(0,10),dow:d.getUTCDay(),min:d.getUTCHours()*60+d.getUTCMinutes()};}
+function liveOpen(now){const t=tpeParts(now);return t.dow>=1&&t.dow<=5&&t.min>=540&&t.min<=815;}   /* 09:00\u201313:35 */
+function liveQuote(tradeDate,now){now=now||Date.now();
+  if(!LIVE||!(LIVE.price>0)||!liveOpen(now))return null;
+  const q=tpeParts(LIVE.time),n=tpeParts(now);
+  if(q.ymd!==n.ymd||now-LIVE.time>20*60e3||(tradeDate&&q.ymd<=tradeDate))return null;   /* \u8981\u662f\u4eca\u5929\u300120 \u5206\u9418\u5167\u3001\u800c\u4e14\u6bd4\u8cc7\u6599\u65e5\u65b0 */
+  return LIVE;}
+function liveStart(rerender){
+  if(liveTimer||typeof fetch!=="function")return;
+  try{if(typeof window!=="undefined"&&(window.claude||/claude/.test(location.hostname)))return;}catch(e){return;}
+  const tick=async()=>{if(!liveOpen(Date.now())){if(LIVE){LIVE=null;rerender();}return;}
+    try{const r=await fetch(QUOTE_URL,{cache:"no-store"});if(!r.ok)return;const j=await r.json();
+      if(j&&j.ok&&j.price>0&&j.time>0){const ch=!LIVE||LIVE.price!==j.price;LIVE={price:+j.price,prevClose:j.prevClose!=null?+j.prevClose:null,time:+j.time,src:j.src||"Yahoo Finance"};if(ch)rerender();}}catch(e){}};
+  liveTimer=setInterval(tick,60e3);tick();}
 function deskModel(c){
   const {bt,F,atr,rows,val,night,paper,margin,tradeDate}=c;
   if(!bt||!bt.stats||!bt.stats._model||!rows||!rows.length||!tradeDate)return null;
@@ -1070,7 +1087,8 @@ function deskModel(c){
   const mxC=mx(true),mxP=mx(false);
   const t0=tiers[0],lv=[];
   /* \u95dc\u9375\u50f9\u4f4d\u7684\u4e2d\u5fc3\u4e00\u5f8b\u7528\u5927\u76e4\uff08\u52a0\u6b0a\u6307\u6578\uff09\uff1a\u65e5\u76e4\uff1d\u6307\u6578\u6536\u76e4\uff1b\u591c\u76e4\u91cd\u7b97\uff1d\u6307\u6578\u6536\u76e4\uff0b\u53f0\u6307\u671f\u591c\u76e4\u6f32\u8dcc\uff08\u63a8\u4f30\uff09\uff1b\u7f3a\u6307\u6578\u624d\u9000\u56de\u53f0\u6307\u671f */
-  const idxC=last&&last.spot>0?last.spot:null,useIdx=idxC!=null,nChg=plan.useN?(night.chg!=null?night.chg:S0-F):0,R=useIdx?idxC+nChg:S0;
+  const idxC=last&&last.spot>0?last.spot:null,lq=c.live&&c.live.price>0?c.live:null,useIdx=idxC!=null||!!lq,nChg=plan.useN?(night.chg!=null?night.chg:S0-F):0,R=lq?lq.price:useIdx?idxC+nChg:S0;
+  const lqT=lq?(d=>String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0"))(new Date(lq.time+8*3600e3)):"",lqB=lq?(lq.prevClose||idxC):null;
   const tag=(v,kind)=>v===R?"":kind==="C"?(v>R?"Call \u50f9\u5916":"Call \u50f9\u5167"):kind==="P"?(v<R?"Put \u50f9\u5916":"Put \u50f9\u5167"):v>R?"Call \u50f9\u5916":"Put \u50f9\u5916";
   const add=(v,label,cls,kind,note)=>{if(v!=null&&isFinite(v))lv.push({v,label,cls:cls||"",tag:tag(v,kind),pct:dkPct(v,R),note:note||""});};
   if(E){add(R+E/2,"\u9810\u4f30\u4e0a\u7de3","est");add(R-E/2,"\u9810\u4f30\u4e0b\u7de3","est");}
@@ -1080,9 +1098,9 @@ function deskModel(c){
   for(const l of MA.lines)add(l.v,`${r2.src} ${l.n}MA\uff08${l.rising?"\u2191 \u4e0a\u63da":"\u2193 \u4e0b\u5f4e"}\uff09`,"ma ma"+l.n);
   if(t0&&t0.D!=null){add(t0.ok?t0.Kc:F+t0.D,`\u8ce3\u65b9 Call \u6700\u8fd1\u53ef\u8ce3\uff08${t0.name}\uff09`,"sell","C",t0.ok?"":t0.fit?"":"\u7121\u639b\u724c");add(t0.ok?t0.Kp:F-t0.D,`\u8ce3\u65b9 Put \u6700\u8fd1\u53ef\u8ce3\uff08${t0.name}\uff09`,"sell","P",t0.ok?"":t0.fit?"":"\u7121\u639b\u724c");}
   const oh=c.ohlc||[];
-  const levels={S0:R,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E,refName:useIdx?(plan.useN?"\u52a0\u6b0a\u6307\u6578\u30fb\u591c\u76e4\u63a8\u4f30":"\u52a0\u6b0a\u6307\u6578"):"\u53f0\u6307\u671f",fut:useIdx?S0:null,
-    note:!useIdx?"":plan.useN?`\u6307\u6578\u6536\u76e4 ${dkN(idxC)} ${nChg>=0?"\uff0b":"\uff0d"} \u53f0\u6307\u671f\u591c\u76e4\u6f32\u8dcc ${dkN(Math.abs(nChg))} \u9ede\uff1b\u53f0\u6307\u671f\u591c\u76e4 ${dkN(S0)}`:`\u53f0\u6307\u671f ${dkN(S0)}\uff0c\u50f9\u5dee ${dkSN(S0-R)} \u9ede`,
-    foot:!useIdx?"\u7f3a\u5c11\u52a0\u6b0a\u6307\u6578\u8cc7\u6599\uff0c\u4e2d\u5fc3\u66ab\u7528\u53f0\u6307\u671f\u3002":plan.useN?"\u5927\u76e4\u591c\u9593\u4e0d\u4ea4\u6613\uff0c\u73fe\u50f9\u4ee5\u6307\u6578\u6536\u76e4\u52a0\u4e0a\u53f0\u6307\u671f\u591c\u76e4\u6f32\u8dcc\u63a8\u4f30\uff1b\u8ce3\u65b9\u6700\u8fd1\u53ef\u8ce3\u7684\u5c65\u7d04\u50f9\u4ecd\u4f9d\u53f0\u6307\u671f\u8a08\u7b97\u3002":"\u4e2d\u5fc3\u70ba\u52a0\u6b0a\u6307\u6578\u6536\u76e4\uff1b\u8ce3\u65b9\u6700\u8fd1\u53ef\u8ce3\u7684\u5c65\u7d04\u50f9\u4ecd\u4f9d\u53f0\u6307\u671f\u8a08\u7b97\u3002"};
+  const levels={S0:R,lv,lo:Kmin,hi:Kmax,dayHi:oh[1]||null,dayLo:oh[2]||null,E,refName:lq?`\u52a0\u6b0a\u6307\u6578\u30fb\u76e4\u4e2d ${lqT}`:useIdx?(plan.useN?"\u52a0\u6b0a\u6307\u6578\u30fb\u591c\u76e4\u63a8\u4f30":"\u52a0\u6b0a\u6307\u6578"):"\u53f0\u6307\u671f",fut:useIdx?S0:null,live:!!lq,
+    note:lq?`\u76e4\u4e2d\u5373\u6642\uff08${lq.src}\uff0c${lqT}\uff09${lqB?`\uff1b\u6628\u6536 ${dkN(lqB)}\uff0c${dkSN(lq.price-lqB)} \u9ede\uff08${dkPct(lq.price,lqB)}\uff09`:""}`:!useIdx?"":plan.useN?`\u6307\u6578\u6536\u76e4 ${dkN(idxC)} ${nChg>=0?"\uff0b":"\uff0d"} \u53f0\u6307\u671f\u591c\u76e4\u6f32\u8dcc ${dkN(Math.abs(nChg))} \u9ede\uff1b\u53f0\u6307\u671f\u591c\u76e4 ${dkN(S0)}`:`\u53f0\u6307\u671f ${dkN(S0)}\uff0c\u50f9\u5dee ${dkSN(S0-R)} \u9ede`,
+    foot:lq?"\u73fe\u50f9\u70ba\u76e4\u4e2d\u5373\u6642\u52a0\u6b0a\u6307\u6578\uff0c\u7d04\u6bcf\u5206\u9418\u66f4\u65b0\uff1b\u71c8\u865f\u3001Flip\u3001\u9810\u4f30\u5340\u9593\u8207\u4ea4\u6613\u55ae\u4ecd\u4f9d\u524d\u4e00\u65e5\u6536\u76e4\u8cc7\u6599\uff0c\u76e4\u4e2d\u4e0d\u8b8a\u52d5\u3002":!useIdx?"\u7f3a\u5c11\u52a0\u6b0a\u6307\u6578\u8cc7\u6599\uff0c\u4e2d\u5fc3\u66ab\u7528\u53f0\u6307\u671f\u3002":plan.useN?"\u5927\u76e4\u591c\u9593\u4e0d\u4ea4\u6613\uff0c\u73fe\u50f9\u4ee5\u6307\u6578\u6536\u76e4\u52a0\u4e0a\u53f0\u6307\u671f\u591c\u76e4\u6f32\u8dcc\u63a8\u4f30\uff1b\u8ce3\u65b9\u6700\u8fd1\u53ef\u8ce3\u7684\u5c65\u7d04\u50f9\u4ecd\u4f9d\u53f0\u6307\u671f\u8a08\u7b97\u3002":"\u4e2d\u5fc3\u70ba\u52a0\u6b0a\u6307\u6578\u6536\u76e4\uff1b\u8ce3\u65b9\u6700\u8fd1\u53ef\u8ce3\u7684\u5c65\u7d04\u50f9\u4ecd\u4f9d\u53f0\u6307\u671f\u8a08\u7b97\u3002"};
 
   /* \u6301\u5009\u76e3\u63a7\uff08\u6a21\u64ec\u5e33\u672c\u672a\u5e73\u5009\uff09 */
   const pos=((paper&&paper.recent)||[]).filter(e=>e.status==="open").map(e=>{const ex=dkDate(e.exp),dc=e.Kc?e.Kc-S0:null,dp=e.Kp?S0-e.Kp:null,md=Math.min(dc==null?Infinity:dc,dp==null?Infinity:dp);
@@ -1293,7 +1311,8 @@ let deskM=null;
 function renderDesk(){
   const el=$("desk");
   deskM=state.source==="auto"?deskModel({bt:state.bt,F:state.spot,atr:state.atr,rows:state.rows,val:state.val,night:NIGHT,hist:history,paper:state.paper,margin:MARGIN,tradeDate:state.tradeDate,
-    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,instHist:state.instHist,oiTotals:state.oiTotals,gen:state.gen}):null;
+    health:HEALTH,ohlc:state.ohlc,fut:state.fut,closes:state.closes,cfg:sizeCfg(),inst:state.inst,instHist:state.instHist,oiTotals:state.oiTotals,gen:state.gen,live:liveQuote(state.tradeDate)}):null;
+  if(deskM)liveStart(()=>{const y=scrollY;renderDesk();scrollTo(0,y);});
   if(!deskM){el.innerHTML=`<div class="dk-empty"><b>\u53f0\u6307\u671f Gamma Flip\uff5c\u6bcf\u65e5\u4ea4\u6613\u53f0</b><br>${state.source==="auto"?"\u9019\u4efd\u6bcf\u65e5\u8cc7\u6599\u7f3a\u5c11\u56de\u6e2c\u71c8\u865f\uff0c\u4ea4\u6613\u53f0\u66ab\u6642\u7121\u6cd5\u986f\u793a\u3002":"\u76ee\u524d\u662f"+(state.source==="demo"?"\u7bc4\u4f8b\u8cc7\u6599":"\u624b\u52d5\u4e0a\u50b3\u7684\u8cc7\u6599")+"\uff0c\u4ea4\u6613\u53f0\u53ea\u5728\u6bcf\u65e5\u81ea\u52d5\u8cc7\u6599\u4e0b\u986f\u793a\uff1bGamma \u7d50\u69cb\u8acb\u770b\u4e0b\u65b9\u300c\u7814\u7a76\u8207\u660e\u7d30\u300d\u3002"}</div>`;
     for(const k of ["Gex","Exp","Inst","Rules","Paper","Hist","Src"])$("rs"+k+"S").textContent="";return;}
   el.innerHTML=deskHtml(deskM,{narrow:matchMedia("(max-width:720px)").matches});deskWire(el,deskM,renderDesk);

@@ -22,3 +22,12 @@
 開啟 GitHub Pages（Settings → Pages → main／根目錄）後：電腦版 `/`、手機版 `/mobile.html`。
 
 手動補資料：Actions → 更新 TXO Gamma Flip 資料 → Run workflow，填入往回抓的天數。
+
+## 盤中即時報價（加權指數）
+
+網頁（github.io）在台股盤中（週一至週五 09:00–13:35）會每分鐘向 `worker/quote.js` 部署成的 Cloudflare Worker
+（`https://txo-quote.maxwei6699.workers.dev/`）取得加權指數即時價，關鍵價位的現價改用它；抓不到時自動退回收盤／夜盤推估。
+Worker 先向 Yahoo Finance 取價，失敗時改用證交所即時資訊。Claude 上的頁面不能連外部網站，所以沒有這個功能。
+
+部署：在 repo 的 Settings → Secrets and variables → Actions 新增 `CLOUDFLARE_API_TOKEN`（權限：Workers Scripts 編輯）與
+`CLOUDFLARE_ACCOUNT_ID`，之後 `worker/` 有修改就會由「部署即時報價中繼」自動部署；也可以直接把 `worker/quote.js` 貼到 Cloudflare 後台、命名為 `txo-quote`。
