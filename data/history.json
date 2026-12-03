@@ -1,26 +1,6 @@
 {
 "items": [
 {
-"date": "2025-11-20",
-"F": 27484.0,
-"naive_gex": 63.96,
-"naive_flip": 27300.6,
-"open": 27308.0,
-"high": 27492.0,
-"low": 27201.0,
-"close": 27482.0,
-"src": "backtest",
-"dealer_gex": 23.866,
-"dealer_flip": null,
-"dealer_wc": 0.0971,
-"dealer_wp": 0.0746,
-"tr": 877.0,
-"atr5": 496.2,
-"spot": 27426.36,
-"iv30": 0.2183,
-"skew": 0.1235
-},
-{
 "date": "2025-11-21",
 "F": 26476.0,
 "naive_gex": -1.328,
@@ -95,7 +75,7 @@
 "dealer_wc": 0.0167,
 "dealer_wp": 0.072,
 "tr": 451.0,
-"atr5": 629.4,
+"atr5": 512.2,
 "spot": 27409.54,
 "iv30": 0.218,
 "skew": 0.0945
@@ -6253,7 +6233,46 @@
 "spot": 41252.01,
 "tr": 1537.0,
 "atr5": 1417.0
+},
+{
+"date": "2026-12-03",
+"F": 42022.0,
+"naive_gex": 60.432,
+"naive_flip": 40287.7,
+"naive_flipW": null,
+"naive_gexW": 10.993,
+"naive_flipF": 40897.4,
+"naive_gexF": 43.251,
+"naive_flipM": 39740.9,
+"naive_gexM": 6.188,
+"short_gex": -161.765,
+"short_flip": null,
+"short_flipW": null,
+"short_gexW": -14.927,
+"short_flipF": null,
+"short_gexF": -119.447,
+"short_flipM": null,
+"short_gexM": -27.391,
+"dealer_gex": 4.847,
+"dealer_flip": 40518.3,
+"dealer_flipW": null,
+"dealer_gexW": 0.922,
+"dealer_flipF": 41043.1,
+"dealer_gexF": 3.459,
+"dealer_flipM": 40069.4,
+"dealer_gexM": 0.466,
+"dealer_wc": 0.0849,
+"dealer_wp": -0.0905,
+"open": 41242.0,
+"high": 42295.0,
+"low": 41130.0,
+"close": 41999.0,
+"iv30": 0.381,
+"skew": 0.1675,
+"spot": 42043.09,
+"tr": 1165.0,
+"atr5": 1324.8
 }
 ],
-"updatedAt": "2026-12-02T18:22:26+08:00"
+"updatedAt": "2026-12-03T18:22:39+08:00"
 }
