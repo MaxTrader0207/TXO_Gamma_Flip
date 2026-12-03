@@ -23,7 +23,9 @@
 
 手動補資料：Actions → 更新 TXO Gamma Flip 資料 → Run workflow，填入往回抓的天數。
 
-## 盤中即時報價（加權指數）
+## 盤中即時報價（加權指數）——目前未啟用
+
+> 頁面裡的 `QUOTE_URL` 目前留空，不會向 Worker 取價；現價維持「指數收盤／夜盤推估」。以下是之後要啟用時的做法。
 
 網頁（github.io）在台股盤中（週一至週五 09:00–13:35）會每分鐘向 `worker/quote.js` 部署成的 Cloudflare Worker
 （`https://txo-quote.maxwei6699.workers.dev/`）取得加權指數即時價，關鍵價位的現價改用它；抓不到時自動退回收盤／夜盤推估。

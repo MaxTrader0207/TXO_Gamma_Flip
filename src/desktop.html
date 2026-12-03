@@ -977,7 +977,7 @@ function dkRuleStat(B,pp,key){
 }
 
 /* 盤中即時報價（加權指數）：經 Cloudflare Worker 中繼向 Yahoo Finance 取得；只在台股盤中、非 Claude 頁面時啟用 */
-const QUOTE_URL="https://txo-quote.maxwei6699.workers.dev/?s=%5ETWII";
+const QUOTE_URL="";   /* 盤中即時報價暫不啟用（留空＝關閉）；要啟用時填 "https://txo-quote.maxwei6699.workers.dev/?s=%5ETWII" 並部署 worker/quote.js */
 let LIVE=null,liveTimer=null;
 function tpeParts(ms){const d=new Date(ms+8*3600e3);return {ymd:d.toISOString().slice(0,10),dow:d.getUTCDay(),min:d.getUTCHours()*60+d.getUTCMinutes()};}
 function liveOpen(now){const t=tpeParts(now);return t.dow>=1&&t.dow<=5&&t.min>=540&&t.min<=815;}   /* 09:00–13:35 */
@@ -987,7 +987,7 @@ function liveQuote(tradeDate,now){now=now||Date.now();
   if(q.ymd!==n.ymd||now-LIVE.time>20*60e3||(tradeDate&&q.ymd<=tradeDate))return null;   /* 要是今天、20 分鐘內、而且比資料日新 */
   return LIVE;}
 function liveStart(rerender){
-  if(liveTimer||typeof fetch!=="function")return;
+  if(!QUOTE_URL||liveTimer||typeof fetch!=="function")return;
   try{if(typeof window!=="undefined"&&(window.claude||/claude/.test(location.hostname)))return;}catch(e){return;}
   const tick=async()=>{if(!liveOpen(Date.now())){if(LIVE){LIVE=null;rerender();}return;}
     try{const r=await fetch(QUOTE_URL,{cache:"no-store"});if(!r.ok)return;const j=await r.json();
