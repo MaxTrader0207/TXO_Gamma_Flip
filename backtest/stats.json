@@ -1,17 +1,17 @@
 {
- "rows": 1241,
+ "rows": 1257,
  "from": "2021-10-01",
- "to": "2026-11-12",
+ "to": "2026-12-04",
  "stats": [
   {
    "group": "全部",
    "bucket": "全部",
-   "n": 1240,
-   "tr1": 1.597,
-   "absret1": 1.005,
-   "rv_iv": 0.96,
-   "lag1": 0.018,
-   "big_move": 0.202
+   "n": 1256,
+   "tr1": 1.645,
+   "absret1": 1.036,
+   "rv_iv": 0.967,
+   "lag1": -0.025,
+   "big_move": 0.209
   },
   {
    "group": "naive 與 Flip 距離",
@@ -26,262 +26,262 @@
   {
    "group": "naive 與 Flip 距離",
    "bucket": "b. 低於 Flip 0.5σ 內",
-   "n": 279,
-   "tr1": 1.781,
-   "absret1": 1.147,
-   "rv_iv": 1.01,
-   "lag1": -0.026,
-   "big_move": 0.247
+   "n": 281,
+   "tr1": 1.8,
+   "absret1": 1.151,
+   "rv_iv": 1.013,
+   "lag1": 0.01,
+   "big_move": 0.253
   },
   {
    "group": "naive 與 Flip 距離",
    "bucket": "c. 高於 Flip 0.5σ 內",
-   "n": 531,
-   "tr1": 1.48,
-   "absret1": 0.941,
-   "rv_iv": 0.937,
+   "n": 532,
+   "tr1": 1.485,
+   "absret1": 0.94,
+   "rv_iv": 0.939,
    "lag1": 0.031,
-   "big_move": 0.183
+   "big_move": 0.182
   },
   {
    "group": "naive 與 Flip 距離",
    "bucket": "d. 高於 Flip 0.5σ 以上",
-   "n": 382,
-   "tr1": 1.48,
-   "absret1": 0.882,
-   "rv_iv": 0.933,
-   "lag1": 0.202,
-   "big_move": 0.165
+   "n": 387,
+   "tr1": 1.525,
+   "absret1": 0.918,
+   "rv_iv": 0.944,
+   "lag1": 0.216,
+   "big_move": 0.171
   },
   {
    "group": "naive 與 Flip 距離",
    "bucket": "無 Flip",
-   "n": 4,
-   "tr1": 7.402,
-   "absret1": 6.12,
-   "rv_iv": 1.442,
-   "lag1": -19.35,
-   "big_move": 1.0
+   "n": 12,
+   "tr1": 6.4,
+   "absret1": 4.745,
+   "rv_iv": 1.408,
+   "lag1": -12.413,
+   "big_move": 0.917
   },
   {
    "group": "dealer 與 Flip 距離",
    "bucket": "a. 低於 Flip 0.5σ 以上",
-   "n": 61,
-   "tr1": 2.142,
-   "absret1": 1.344,
-   "rv_iv": 1.177,
-   "lag1": 1.154,
-   "big_move": 0.279
+   "n": 59,
+   "tr1": 2.188,
+   "absret1": 1.367,
+   "rv_iv": 1.189,
+   "lag1": 1.183,
+   "big_move": 0.288
   },
   {
    "group": "dealer 與 Flip 距離",
    "bucket": "b. 低於 Flip 0.5σ 內",
    "n": 28,
-   "tr1": 1.943,
-   "absret1": 1.445,
-   "rv_iv": 1.007,
-   "lag1": 0.903,
-   "big_move": 0.357
+   "tr1": 2.057,
+   "absret1": 1.498,
+   "rv_iv": 1.048,
+   "lag1": 0.788,
+   "big_move": 0.393
   },
   {
    "group": "dealer 與 Flip 距離",
    "bucket": "c. 高於 Flip 0.5σ 內",
-   "n": 20,
-   "tr1": 1.376,
-   "absret1": 0.603,
-   "rv_iv": 0.745,
-   "lag1": 0.189,
-   "big_move": 0.05
+   "n": 15,
+   "tr1": 1.538,
+   "absret1": 0.625,
+   "rv_iv": 0.774,
+   "lag1": 0.28,
+   "big_move": 0.067
   },
   {
    "group": "dealer 與 Flip 距離",
    "bucket": "d. 高於 Flip 0.5σ 以上",
-   "n": 116,
-   "tr1": 1.637,
-   "absret1": 1.135,
-   "rv_iv": 1.076,
-   "lag1": 0.171,
-   "big_move": 0.267
+   "n": 118,
+   "tr1": 1.681,
+   "absret1": 1.15,
+   "rv_iv": 1.086,
+   "lag1": 0.109,
+   "big_move": 0.271
   },
   {
    "group": "dealer 與 Flip 距離",
    "bucket": "無 Flip",
-   "n": 1015,
-   "tr1": 1.555,
-   "absret1": 0.966,
-   "rv_iv": 0.937,
-   "lag1": -0.095,
-   "big_move": 0.188
+   "n": 1036,
+   "tr1": 1.6,
+   "absret1": 0.997,
+   "rv_iv": 0.942,
+   "lag1": -0.136,
+   "big_move": 0.194
   },
   {
    "group": "naive GEX 60日百分位",
    "bucket": "Q1",
-   "n": 225,
-   "tr1": 1.894,
+   "n": 228,
+   "tr1": 1.927,
    "absret1": 1.191,
-   "rv_iv": 1.013,
-   "lag1": -0.299,
-   "big_move": 0.262
+   "rv_iv": 1.022,
+   "lag1": -0.249,
+   "big_move": 0.268
   },
   {
    "group": "naive GEX 60日百分位",
    "bucket": "Q2",
-   "n": 232,
-   "tr1": 1.737,
-   "absret1": 1.13,
-   "rv_iv": 1.045,
-   "lag1": -0.137,
-   "big_move": 0.241
+   "n": 235,
+   "tr1": 1.776,
+   "absret1": 1.144,
+   "rv_iv": 1.051,
+   "lag1": -0.285,
+   "big_move": 0.247
   },
   {
    "group": "naive GEX 60日百分位",
    "bucket": "Q3",
-   "n": 225,
-   "tr1": 1.694,
-   "absret1": 1.063,
-   "rv_iv": 0.955,
-   "lag1": 0.222,
-   "big_move": 0.236
+   "n": 227,
+   "tr1": 1.732,
+   "absret1": 1.105,
+   "rv_iv": 0.961,
+   "lag1": 0.17,
+   "big_move": 0.242
   },
   {
    "group": "naive GEX 60日百分位",
    "bucket": "Q4",
-   "n": 238,
-   "tr1": 1.481,
-   "absret1": 0.917,
-   "rv_iv": 0.923,
-   "lag1": 0.157,
-   "big_move": 0.16
+   "n": 244,
+   "tr1": 1.574,
+   "absret1": 0.992,
+   "rv_iv": 0.939,
+   "lag1": 0.34,
+   "big_move": 0.172
   },
   {
    "group": "naive GEX 60日百分位",
    "bucket": "Q5",
-   "n": 281,
-   "tr1": 1.327,
-   "absret1": 0.84,
-   "rv_iv": 0.921,
-   "lag1": 0.119,
-   "big_move": 0.146
+   "n": 283,
+   "tr1": 1.368,
+   "absret1": 0.865,
+   "rv_iv": 0.922,
+   "lag1": -0.107,
+   "big_move": 0.152
   },
   {
    "group": "dealer GEX 60日百分位",
    "bucket": "Q1",
-   "n": 123,
-   "tr1": 2.492,
-   "absret1": 1.701,
-   "rv_iv": 1.145,
-   "lag1": -0.051,
-   "big_move": 0.39
+   "n": 130,
+   "tr1": 2.753,
+   "absret1": 1.838,
+   "rv_iv": 1.169,
+   "lag1": -0.542,
+   "big_move": 0.423
   },
   {
    "group": "dealer GEX 60日百分位",
    "bucket": "Q2",
-   "n": 109,
-   "tr1": 1.94,
-   "absret1": 1.22,
-   "rv_iv": 0.975,
-   "lag1": -0.392,
-   "big_move": 0.33
+   "n": 113,
+   "tr1": 2.046,
+   "absret1": 1.297,
+   "rv_iv": 0.999,
+   "lag1": -0.198,
+   "big_move": 0.345
   },
   {
    "group": "dealer GEX 60日百分位",
    "bucket": "Q3",
-   "n": 132,
-   "tr1": 1.885,
-   "absret1": 1.078,
-   "rv_iv": 1.012,
-   "lag1": 0.541,
-   "big_move": 0.205
-  },
-  {
-   "group": "dealer GEX 60日百分位",
-   "bucket": "Q4",
-   "n": 143,
-   "tr1": 1.594,
-   "absret1": 1.006,
-   "rv_iv": 0.894,
-   "lag1": 0.117,
+   "n": 129,
+   "tr1": 1.98,
+   "absret1": 1.146,
+   "rv_iv": 1.004,
+   "lag1": 0.477,
    "big_move": 0.217
   },
   {
    "group": "dealer GEX 60日百分位",
+   "bucket": "Q4",
+   "n": 133,
+   "tr1": 1.655,
+   "absret1": 1.048,
+   "rv_iv": 0.904,
+   "lag1": 0.113,
+   "big_move": 0.233
+  },
+  {
+   "group": "dealer GEX 60日百分位",
    "bucket": "Q5",
-   "n": 171,
-   "tr1": 1.554,
-   "absret1": 1.008,
-   "rv_iv": 0.995,
-   "lag1": -0.086,
-   "big_move": 0.175
+   "n": 169,
+   "tr1": 1.564,
+   "absret1": 1.014,
+   "rv_iv": 0.991,
+   "lag1": -0.087,
+   "big_move": 0.178
   },
   {
    "group": "最近到期 GEX 60日百分位",
    "bucket": "Q1",
-   "n": 223,
-   "tr1": 1.769,
-   "absret1": 1.139,
-   "rv_iv": 0.972,
-   "lag1": -0.294,
-   "big_move": 0.229
+   "n": 226,
+   "tr1": 1.803,
+   "absret1": 1.14,
+   "rv_iv": 0.981,
+   "lag1": -0.244,
+   "big_move": 0.235
   },
   {
    "group": "最近到期 GEX 60日百分位",
    "bucket": "Q2",
-   "n": 228,
-   "tr1": 1.707,
-   "absret1": 1.074,
-   "rv_iv": 0.97,
-   "lag1": -0.186,
-   "big_move": 0.246
+   "n": 229,
+   "tr1": 1.715,
+   "absret1": 1.073,
+   "rv_iv": 0.973,
+   "lag1": -0.187,
+   "big_move": 0.245
   },
   {
    "group": "最近到期 GEX 60日百分位",
    "bucket": "Q3",
-   "n": 236,
-   "tr1": 1.714,
-   "absret1": 1.089,
-   "rv_iv": 1.01,
-   "lag1": 0.126,
-   "big_move": 0.225
+   "n": 241,
+   "tr1": 1.785,
+   "absret1": 1.146,
+   "rv_iv": 1.019,
+   "lag1": -0.075,
+   "big_move": 0.241
   },
   {
    "group": "最近到期 GEX 60日百分位",
    "bucket": "Q4",
-   "n": 247,
-   "tr1": 1.554,
-   "absret1": 0.939,
-   "rv_iv": 0.954,
-   "lag1": 0.263,
-   "big_move": 0.166
+   "n": 251,
+   "tr1": 1.638,
+   "absret1": 1.01,
+   "rv_iv": 0.968,
+   "lag1": 0.451,
+   "big_move": 0.175
   },
   {
    "group": "最近到期 GEX 60日百分位",
    "bucket": "Q5",
-   "n": 267,
-   "tr1": 1.362,
-   "absret1": 0.883,
-   "rv_iv": 0.942,
-   "lag1": 0.131,
-   "big_move": 0.172
+   "n": 270,
+   "tr1": 1.405,
+   "absret1": 0.906,
+   "rv_iv": 0.945,
+   "lag1": -0.11,
+   "big_move": 0.178
   },
   {
    "group": "naive GEX 正負",
    "bucket": "正",
-   "n": 914,
-   "tr1": 1.485,
-   "absret1": 0.92,
-   "rv_iv": 0.935,
-   "lag1": 0.079,
-   "big_move": 0.176
+   "n": 928,
+   "tr1": 1.545,
+   "absret1": 0.961,
+   "rv_iv": 0.945,
+   "lag1": 0.008,
+   "big_move": 0.184
   },
   {
    "group": "naive GEX 正負",
    "bucket": "負",
-   "n": 326,
-   "tr1": 1.911,
-   "absret1": 1.244,
-   "rv_iv": 1.028,
-   "lag1": -0.153,
-   "big_move": 0.273
+   "n": 328,
+   "tr1": 1.927,
+   "absret1": 1.247,
+   "rv_iv": 1.031,
+   "lag1": -0.121,
+   "big_move": 0.277
   },
   {
    "group": "2021 naive GEX 百分位",
@@ -536,72 +536,72 @@
   {
    "group": "2026 naive GEX 百分位",
    "bucket": "Q1",
-   "n": 43,
-   "tr1": 3.08,
-   "absret1": 1.849,
-   "rv_iv": 1.027,
-   "lag1": -1.086,
-   "big_move": 0.558
+   "n": 46,
+   "tr1": 3.164,
+   "absret1": 1.808,
+   "rv_iv": 1.073,
+   "lag1": -0.788,
+   "big_move": 0.565
   },
   {
    "group": "2026 naive GEX 百分位",
    "bucket": "Q2",
-   "n": 32,
-   "tr1": 2.787,
-   "absret1": 1.695,
-   "rv_iv": 1.118,
-   "lag1": -0.539,
-   "big_move": 0.406
+   "n": 35,
+   "tr1": 2.958,
+   "absret1": 1.737,
+   "rv_iv": 1.152,
+   "lag1": -1.497,
+   "big_move": 0.429
   },
   {
    "group": "2026 naive GEX 百分位",
    "bucket": "Q3",
-   "n": 38,
-   "tr1": 2.536,
-   "absret1": 1.413,
-   "rv_iv": 0.929,
-   "lag1": 0.75,
-   "big_move": 0.368
+   "n": 40,
+   "tr1": 2.71,
+   "absret1": 1.632,
+   "rv_iv": 0.96,
+   "lag1": 0.428,
+   "big_move": 0.4
   },
   {
    "group": "2026 naive GEX 百分位",
    "bucket": "Q4",
-   "n": 43,
-   "tr1": 2.305,
-   "absret1": 1.505,
-   "rv_iv": 0.97,
-   "lag1": 0.61,
-   "big_move": 0.349
+   "n": 49,
+   "tr1": 2.668,
+   "absret1": 1.806,
+   "rv_iv": 1.05,
+   "lag1": 1.463,
+   "big_move": 0.388
   },
   {
    "group": "2026 naive GEX 百分位",
    "bucket": "Q5",
-   "n": 50,
-   "tr1": 1.948,
-   "absret1": 1.297,
-   "rv_iv": 0.945,
-   "lag1": 0.653,
-   "big_move": 0.36
+   "n": 52,
+   "tr1": 2.147,
+   "absret1": 1.415,
+   "rv_iv": 0.951,
+   "lag1": -0.6,
+   "big_move": 0.385
   },
   {
    "group": "回測燈號",
    "bucket": "green",
-   "n": 914,
-   "tr1": 1.485,
-   "absret1": 0.92,
-   "rv_iv": 0.935,
-   "lag1": 0.079,
-   "big_move": 0.176
+   "n": 928,
+   "tr1": 1.545,
+   "absret1": 0.961,
+   "rv_iv": 0.945,
+   "lag1": 0.008,
+   "big_move": 0.184
   },
   {
    "group": "回測燈號",
    "bucket": "red",
-   "n": 326,
-   "tr1": 1.911,
-   "absret1": 1.244,
-   "rv_iv": 1.028,
-   "lag1": -0.153,
-   "big_move": 0.273
+   "n": 328,
+   "tr1": 1.927,
+   "absret1": 1.247,
+   "rv_iv": 1.031,
+   "lag1": -0.121,
+   "big_move": 0.277
   }
  ]
 }
