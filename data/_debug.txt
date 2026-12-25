@@ -1,132 +1,138 @@
-2026-12-26T01:12:28.052776+08:00
+2026-12-26T01:50:25.637300+08:00
 opt days=0 fut days=0
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5482 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5483 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5469 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5482 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5482 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5482 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5482 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5472 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5480 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5467 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5467 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5469 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5482 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/optDataDown status=403 len=5472 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5472 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5464 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
 ----
@@ -134,111 +140,109 @@ TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5474 ctype=text/ht
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5467 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
-----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5473 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5469 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
-----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
 ----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5469 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5481 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5475 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5469 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
-----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5470 ctype=text/html; charset=UTF-8
 ----
 TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5477 ctype=text/html; charset=UTF-8
 ----
-TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5474 ctype=text/html; charset=UTF-8
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5479 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5471 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5478 ctype=text/html; charset=UTF-8
+----
+TX https://www.taifex.com.tw/cht/3/futDataDown status=403 len=5476 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
 ----
@@ -246,116 +250,116 @@ TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 cty
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5510 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5508 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5510 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5506 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5507 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5511 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5509 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
-----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
 ----
-TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5521 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5510 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5512 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
 ----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
 ----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5513 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5510 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5520 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5517 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5519 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5518 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5515 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
+----
 TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5514 ctype=text/html; charset=UTF-8
+----
+TXO https://www.taifex.com.tw/cht/3/callsAndPutsDateDown status=403 len=5516 ctype=text/html; charset=UTF-8
