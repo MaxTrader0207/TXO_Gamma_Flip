@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>TXO GEX 算法比較</title>
+<meta name="claude:search" content="台指選擇權 GEX 兩種算法的比較頁：現行算法與優化算法的 Gamma Flip、最大 GEX 履約價、結算後預覽、各價位情境、五年回測驗證與完整算法註記。以繁體中文條列呈現，附圖表與對照表。">
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--panel:#fff;--line:#d9dde4;--ink:#16202c;--muted:#51607a;--a:#1f5fbf;--b:#c8650a;--c:#7b3fd1;--pos:#12704c;--neg:#b8332a;--chip:#e8ecf2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f141b;--panel:#161d27;--line:#2a3443;--ink:#e6ebf2;--muted:#a3afc0;--a:#4a8af0;--b:#d07a1c;--c:#a874f5;--pos:#3ccf8e;--neg:#ff7d70;--chip:#222c3a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f141b;--panel:#161d27;--line:#2a3443;--ink:#e6ebf2;--muted:#a3afc0;--a:#4a8af0;--b:#d07a1c;--c:#a874f5;--pos:#3ccf8e;--neg:#ff7d70;--chip:#222c3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 56px;display:grid;gap:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}h2{font-size:20px;line-height:1.35;margin:0 0 4px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}.mut,small{color:var(--muted);font-size:14px}a{color:var(--a)}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{margin:0;padding-left:1.25em}li{margin:5px 0}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}nav a{display:inline-flex;align-items:center;min-height:44px}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px 18px;margin-top:14px}.kv div{border-top:1px solid var(--line);padding-top:8px}.kv b{display:block;font-size:24px;line-height:1.25}.kv span{font-size:14px;color:var(--muted)}
+ol.lad{list-style:none;margin:10px 0 0;padding:0}ol.lad li{display:grid;grid-template-columns:72px 1fr auto;gap:10px;margin:0;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}ol.lad .now{background:var(--chip);border-radius:8px;padding:10px 8px;margin:0 -8px;font-weight:700}ol.lad em{font-style:normal;font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--muted);font-weight:600}td:first-child{font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin:8px 0}.lg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.ch{position:relative;margin-top:6px}svg{display:block;width:100%;overflow:visible}svg text{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;padding:6px 10px;border-radius:8px;white-space:nowrap;z-index:2;top:0}
+.y{color:var(--pos);font-weight:700}.x{color:var(--neg);font-weight:700}.o{color:var(--muted);font-weight:700}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;background:var(--chip);padding:1px 5px;border-radius:4px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"＋";margin-right:8px;color:var(--muted)}details[open]>summary::before{content:"－"}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media(max-width:640px){.p{padding:16px 14px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400;font-size:14px}.stack td:first-child{display:block;font-size:16px}.stack td:first-child::before{display:none}}
+</style>
+<main>
+<nav id="nav"><a href="./index.html">電腦版交易台</a><a href="./mobile.html">手機版交易台</a></nav>
+<header class="p"><div class="mut" id="date">讀取資料中…</div><h1 id="head">GEX 算法比較</h1><ul id="sum"></ul><div class="kv" id="kv"></div></header>
+<div class="two">
+<section class="p"><h2>關鍵價位</h2><small>以隱含價為中心，由高到低</small><ol class="lad" id="lad"></ol></section>
+<section class="p"><h2 id="rollH">結算後預覽</h2><small>假設其他到期的未平倉與 IV 都不變，只剔除最近到期</small><div id="roll"></div>
+<h3>台指走到不同價位時的合計 GEX（億元／1%）</h3><div class="lg"><span><i style="background:var(--a)"></i>現在</span><span><i style="background:var(--b)"></i>結算後</span></div><div class="ch" id="cCurve"></div></section>
+</div>
+<section class="p"><h2>每個履約價的 GEX</h2><small>往右為買權（正）、往左為賣權（負），單位億元；離現價最近的 40 檔，點一下看數字</small><div class="lg"><span><i style="background:var(--a)"></i>7 天內</span><span><i style="background:var(--b)"></i>8～30 天</span><span><i style="background:var(--c)"></i>30 天以上</span></div><div class="ch" id="cStrike"></div></section>
+<section class="p"><h2 id="serH">兩種算法的 Flip 走勢</h2><small id="serS"></small><div class="lg"><span><i style="background:var(--a)"></i>隱含價</span><span><i style="background:var(--b)"></i>現行 Flip</span><span><i style="background:var(--c)"></i>優化 Flip</span></div><div class="ch" id="cSer"></div></section>
+<section class="p"><h2>我的算法與他的算法差在哪裡</h2><small>「他」指 OP 投資理財學院的 GEX 工具；依公開頁面的文字說明整理，沒有寫明的標為「未說明」</small>
+<table class="stack" id="tDiff"><thead><tr><th>項目</th><th>我的現行算法</th><th>他的算法</th><th>優化後的做法</th></tr></thead><tbody></tbody></table></section>
+<section class="p"><h2>有沒有真的重現他的算法</h2><small>2026-12-24 收盤；他的數字取自其公開頁面</small>
+<table class="stack" id="tRep"><thead><tr><th>項目</th><th>我的現行</th><th>他公布的</th><th>優化版</th></tr></thead><tbody></tbody></table>
+<p class="mut" style="margin-top:10px">合計 GEX 仍差約 2%。可能來自履約價範圍、IV 補值或估值時間不同；他沒有公開這些細節，無法確認。</p></section>
+<section class="p"><h2>他的優點，回測後哪些值得採用</h2><small id="btS"></small><table class="stack" id="tBt"><thead><tr><th>做法</th><th>回測結果</th><th>決定</th></tr></thead><tbody></tbody></table></section>
+<section class="p"><h2>算法註記</h2>
+<details open><summary>共同公式</summary><ul>
+<li>定價模型：Black-76，波動率由各履約價結算價反推。</li>
+<li>單一合約 GEX＝<code>方向 × Gamma × 未平倉 × 50 × S² × 1%</code>，單位為元，頁面換算成億元。意思是台指每動 1%，造市商約要調整多少金額的避險部位。</li>
+<li>一般假設：買權方向 +1、賣權方向 −1。期交所不公布誰買誰賣，這是假設，不是事實。</li>
+<li>自營商版：方向改用「自營商淨未平倉 ÷ 全市場未平倉」，買權、賣權各一個比例。自營商裡也有方向單，不等於造市商。</li>
+<li>Flip：合計 GEX 由正轉負（或相反）的價位，以線性內插求得。</li></ul></details>
+<details open><summary>現行算法（scripts/txo_gex.py，未修改）</summary><ul>
+<li>標的價：所有到期共用台指期近月結算價。</li><li>利率 1.5%；估值時間 13:45；結算時間 13:30；剩餘時間下限 0.15 天。</li>
+<li>只用標的價 ±15% 內的履約價；價內合約改用最近價外履約價的 IV。</li><li>掃描 ±8%、400 格，只留離現價最近的一個 Flip。</li>
+<li>Call Wall 只找現價以上、Put Wall 只找現價以下。</li><li>燈號：現價低於 Flip 為紅燈，否則綠燈；±8% 內沒有 Flip 時看合計 GEX 正負。</li></ul></details>
+<details open><summary>優化算法（scripts/gex_compare.py，新增）</summary><ul>
+<li>隱含價：每個到期各自用買賣權平價 <code>F = K + C − P</code>，取價差最小的 5 檔中位數；報價不足時退回台指期。</li>
+<li>現價 S 用最近到期的隱含價，最接近該期真正結算的指數。掃描時各到期隱含價同比例移動。</li>
+<li>掃描 ±8%、160 格，列出全部 Flip。</li><li>最大 GEX 履約價：買權、賣權各自加總全部到期，不分價內外，取前三名。</li>
+<li>結算後預覽：剔除最近到期後重算 GEX、Flip 與最大 GEX 履約價。</li>
+<li>預期範圍：<code>S × 價平 IV × √剩餘年數</code>，約為一個標準差。</li>
+<li>最大痛點：最近到期在哪個結算價時，買方拿回的總金額最少；只計 ±15% 內履約價。</li></ul></details>
+<details open><summary>回測方法（scripts/compare_bt.py，新增）</summary><ul id="btM"></ul></details></section>
+<section class="p"><h2>限制</h2><ul>
+<li>最大 GEX 價位與最大痛點不是支撐壓力：先前 483 日回測，牆的收回率與最大痛點的吸引力都沒有優於對照組。</li><li>每日收盤後計算一次，盤中部位變化看不到。</li><li>五年回測沒有保存每個到期的未平倉明細，所以優化版 Flip 只能和現行版比較近期每日快照，還沒有五年績效。</li>
+<li>優化版不改變交易台的燈號、結論與交易單。</li><li>僅供研究，不是買賣建議。</li></ul>
+<p class="mut" style="margin-top:12px">資料：臺灣期貨交易所每日行情與三大法人選擇權部位。做法參考：<a href="https://opop.tw/txo-gamma-exposure/">OP 投資理財學院 台指選擇權 GEX</a>（2026-12-27 讀取）。程式為自行撰寫。</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),N=(v,d=0)=>v==null?"—":(v<0?"−":"")+Math.abs(v).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d}),G=(v,d=1)=>v==null?"—":(v>0?"+":"")+N(v,d)+" 億",P=(v,d=0)=>(v*100).toFixed(d)+"%",md=s=>s.slice(5).replace("-","/");
+const L=x=>x==="red"?"紅燈":"綠燈",rows=(id,a)=>{const t=$(id),h=[...t.tHead.rows[0].cells].map(c=>c.textContent);t.tBodies[0].innerHTML=a.map(r=>"<tr>"+r.map((c,i)=>`<td data-l="${h[i]}"><span>${c}</span></td>`).join("")+"</tr>").join("");};
+const obs=[];
+function chart(id,h,draw){const el=$(id),go=()=>{const w=el.clientWidth;if(w)draw(el,w,typeof h==="function"?h(w):h);};const ro=new ResizeObserver(go);ro.observe(el);obs.push(ro);}
+function hover(el,w,fn){const t=document.createElement("div");t.className="tip";t.hidden=true;el.appendChild(t);const s=el.querySelector("svg"),mv=e=>{const b=s.getBoundingClientRect(),r=fn(e.clientX-b.left,e.clientY-b.top);if(!r){t.hidden=true;return;}t.innerHTML=r.h;t.hidden=false;t.style.left=Math.max(0,Math.min(w-t.offsetWidth,r.x+12))+"px";t.style.top=(r.y||0)+"px";};
+s.addEventListener("pointermove",mv);s.addEventListener("pointerdown",mv);s.addEventListener("pointerleave",()=>{t.hidden=true;const c=s.querySelector(".cur");if(c)c.setAttribute("opacity",0);});}
+const ticks=(a,b,n)=>{const r=(b-a)/n,m=10**Math.floor(Math.log10(r)),s=[1,2,5,10].map(x=>x*m).find(x=>x>=r),o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(6));return o;};
+function line(el,w,h,xs,ser,o){const l=48,r=10,t=12,b=26,all=ser.flatMap(s=>s.v).filter(v=>v!=null);let lo=Math.min(...all,...(o.zero?[0]:[])),hi=Math.max(...all);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+const X=i=>l+i/(xs.length-1)*(w-l-r),Y=v=>t+(hi-v)/(hi-lo)*(h-t-b);let g="";for(const v of ticks(lo,hi,4))g+=`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"${v===0?' stroke-width="2"':""}/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${N(v)}</text>`;
+const st=Math.ceil(xs.length/Math.max(2,Math.floor(w/90)));xs.forEach((x,i)=>{if(i%st===0&&X(i)<w-24)g+=`<text x="${X(i)}" y="${h-6}" text-anchor="${i?"middle":"start"}">${o.xf(x)}</text>`;});
+if(o.mark!=null){const f=(o.mark-xs[0])/(xs[xs.length-1]-xs[0]),x=l+f*(w-l-r);g+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${h-b}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x-6}" y="${t+10}" text-anchor="end">現價</text>`;}
+for(const s of ser){let d="",on=false;s.v.forEach((v,i)=>{if(v==null){on=false;return;}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);on=true;});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;}
+el.innerHTML=`<svg height="${h}" role="img" aria-label="${o.al}"><rect width="${w}" height="${h}" fill="transparent"/>${g}<line class="cur" y1="${t}" y2="${h-b}" stroke="var(--muted)" opacity="0"/></svg>`;const c=el.querySelector(".cur");
+hover(el,w,x=>{const i=Math.max(0,Math.min(xs.length-1,Math.round((x-l)/(w-l-r)*(xs.length-1))));c.setAttribute("x1",X(i));c.setAttribute("x2",X(i));c.setAttribute("opacity",1);return {x:X(i),h:`<b>${o.xt(xs[i])}</b><br>`+ser.map(s=>`${s.n} ${o.vf(s.v[i])}`).join("<br>")+(o.ex?o.ex(i):"")};});}
+function main(D){
+const a=D.latest,c=D.current,B=D.bt,ag=D.agreement,S=a.S,nr=a.near,af=a.after,same=c.light===D.light,pct=v=>(v>=S?"+":"−")+Math.abs((v/S-1)*100).toFixed(1)+"%";
+$("date").textContent=`資料日 ${a.date.replace(/-/g,"/")} 收盤｜優化版僅供對照，不改變交易台結論`;
+const dA=af?(af.gex/a.naive.gex-1):null;
+$("head").textContent=(same?`兩種算法都是${L(D.light)}`:`現行${L(c.light)}、優化${L(D.light)}，兩者不一致`)+(af?`；${md(nr.exp)} 結算後 GEX 剩 ${G(af.gex)}`:"");
+$("sum").innerHTML=[`Flip：現行 ${N(c.flip)}、優化 ${a.naive.flip?N(a.naive.flip):"±8% 內無"}。`,
+`標的價差異：台指期 ${N(a.TX)}，選擇權隱含 ${N(S)}，價差 ${N(a.basis)} 點。`,
+`最近到期 ${nr.code} 占全部 GEX 的 ${P(nr.gexShare)}，結算後價位要重看。`,
+`近 ${ag.days} 個交易日，兩種算法的燈號有 ${ag.lightDiff.length} 天不同${ag.lightDiff.length?`（${ag.lightDiff.slice(-5).map(md).join("、")}）`:""}。`].map(x=>`<li>${x}</li>`).join("");
+$("kv").innerHTML=[["隱含現價",N(S),"最近到期平價反推"],["合計 GEX",G(a.naive.gex),`現行 ${G(c.gex)}`],["自營商版 GEX",a.dealer?G(a.dealer.gex):"—",a.dealer&&a.dealer.flip?`Flip ${N(a.dealer.flip)}`:"±8% 內無 Flip"],["到結算的預期範圍",nr.move?"±"+N(nr.move):"—",nr.move?`${N(S-nr.move)}～${N(S+nr.move)}`:""]].map(x=>`<div><span>${x[0]}</span><b class="n">${x[1]}</b><span>${x[2]}</span></div>`).join("");
+const lv=[[S,"隱含現價","now"],[a.callTop[0][0],"買權 GEX 最大"],[a.putTop[0][0],"賣權 GEX 最大"],[nr.maxPain,`最大痛點（${nr.code}）`],...(nr.move?[[S+nr.move,"預期範圍上緣"],[S-nr.move,"預期範圍下緣"]]:[]),...a.naive.flips.map(f=>[f,"Flip（優化）"]),...(a.dealer?a.dealer.flips.map(f=>[f,"Flip（自營商版）"]):[]),...(af?af.flips.map(f=>[f,"結算後 Flip"]):[]),...(a.afterCallTop[0]?[[a.afterCallTop[0][0],"結算後買權 GEX 最大"]]:[]),...(a.afterPutTop[0]?[[a.afterPutTop[0][0],"結算後賣權 GEX 最大"]]:[])].sort((x,y)=>y[0]-x[0]);
+$("lad").innerHTML=lv.map(l=>`<li class="${l[2]||""}"><b class="n">${N(l[0])}</b><span>${l[1]}</span><em class="n">${l[2]?"":pct(l[0])}</em></li>`).join("");
+if(af){$("rollH").textContent=`${md(nr.exp)} 結算後，GEX ${dA<0?"減少":"增加"} ${P(Math.abs(dA))}`;$("roll").innerHTML=`<table><thead><tr><th>項目</th><th>現在</th><th>結算後</th></tr></thead><tbody>${[["合計 GEX",G(a.naive.gex),G(af.gex)],["Flip",a.naive.flip?N(a.naive.flip):"±8% 內無",af.flip?N(af.flip):"±8% 內無"],["買權 GEX 最大",N(a.callTop[0][0]),a.afterCallTop[0]?N(a.afterCallTop[0][0]):"—"],["賣權 GEX 最大",N(a.putTop[0][0]),a.afterPutTop[0]?N(a.afterPutTop[0][0]):"—"]].map(r=>`<tr>${r.map(x=>`<td class="n">${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;}
+chart("cCurve",230,(el,w,h)=>line(el,w,h,a.curve.x,[{n:"現在",v:a.curve.naive,c:"var(--a)"},...(a.curve.after?[{n:"結算後",v:a.curve.after,c:"var(--b)"}]:[])],{zero:1,mark:S,xf:v=>N(v),xt:v=>"台指 "+N(v),vf:v=>G(v),al:"不同台指價位的合計 GEX，現在與結算後"}));
+chart("cStrike",()=>a.strikes.length*17+30,(el,w,h)=>{const l=52,r=6,t=4,st=17,mx=Math.max(...a.strikes.flatMap(s=>[s[1]+s[2]+s[3],s[4]+s[5]+s[6]])),mid=l+(w-l-r)*.42,k=Math.min((mid-l)/Math.max(...a.strikes.map(s=>s[4]+s[5]+s[6]),mx*.7),(w-r-mid)/mx);let g="",near=0;const col=["var(--a)","var(--b)","var(--c)"];
+a.strikes.forEach((s,i)=>{if(Math.abs(s[0]-S)<Math.abs(a.strikes[near][0]-S))near=i;});
+for(const v of ticks(-(mid-l)/k,(w-r-mid)/k,5))g+=`<line x1="${mid+v*k}" x2="${mid+v*k}" y1="${t}" y2="${h-24}" stroke="var(--line)"${v===0?' stroke-width="2"':""}/><text x="${mid+v*k}" y="${h-6}" text-anchor="middle">${N(v)}</text>`;
+a.strikes.forEach((s,i)=>{const y=t+i*st;if(i===near)g+=`<rect x="0" y="${y}" width="${w}" height="${st}" fill="var(--chip)"/>`;const tp=s[0]===a.callTop[0][0]||s[0]===a.putTop[0][0];g+=`<text x="${l-6}" y="${y+12}" text-anchor="end"${i===near||tp?' style="font-weight:700;fill:var(--ink)"':""}>${N(s[0])}</text>`;let x=mid,z=mid;for(let j=0;j<3;j++){const p=s[1+j]*k,q=s[4+j]*k;if(p>.6)g+=`<rect x="${x}" y="${y+3}" width="${Math.max(.6,p-1)}" height="11" rx="1.5" fill="${col[j]}"/>`;x+=p;if(q>.6)g+=`<rect x="${z-q+1}" y="${y+3}" width="${Math.max(.6,q-1)}" height="11" rx="1.5" fill="${col[j]}"/>`;z-=q;}});
+el.innerHTML=`<svg height="${h}" role="img" aria-label="各履約價買權與賣權 GEX，依到期分色"><rect width="${w}" height="${h}" fill="transparent"/>${g}</svg>`;hover(el,w,(x,y)=>{const i=Math.floor((y-t)/st),s=a.strikes[i];return s?{x:Math.min(x,w*.5),y:Math.max(0,y-104),h:`<b>履約價 ${N(s[0])}</b><br>買權 ${G(s[1]+s[2]+s[3],2)}／賣權 ${G(-(s[4]+s[5]+s[6]),2)}<br>7 天內 ${G(s[1]-s[4],2)}<br>8～30 天 ${G(s[2]-s[5],2)}<br>30 天以上 ${G(s[3]-s[6],2)}`}:null;});});
+$("serH").textContent=`兩種算法的 Flip 通常只差 ${N(ag.flipMedAbs)} 點，最多差 ${N(ag.flipMaxAbs)} 點`;$("serS").textContent=`${D.series[0].date.replace(/-/g,"/")}～${a.date.replace(/-/g,"/")}，差距為中位數；線中斷表示 ±8% 內沒有 Flip`;
+chart("cSer",280,(el,w,h)=>line(el,w,h,D.series.map(x=>x.date),[{n:"隱含價",v:D.series.map(x=>x.S),c:"var(--a)"},{n:"現行 Flip",v:D.series.map(x=>x.oldFlip),c:"var(--b)"},{n:"優化 Flip",v:D.series.map(x=>x.flip),c:"var(--c)"}],{xf:md,xt:v=>v.replace(/-/g,"/"),vf:v=>v==null?"無":N(v),ex:i=>`<br>優化 GEX ${G(D.series[i].gex)}<br>價差 ${N(D.series[i].basis)} 點`,al:"隱含價、現行 Flip 與優化 Flip 每日走勢"}));
+rows("tDiff",[["標的價","台指期近月，所有到期共用","由選擇權推算台指價位","每個到期各自反推隱含價"],["方向假設","買權正、賣權負；另有自營商比例與全空方","買權正、賣權負；另列自營商版","沿用兩種，並列顯示"],["Flip 掃描","±8%，只留最近一個","±6%，列最近兩個","±8%，全部列出"],["最大 GEX 價位","Call 只看現價以上、Put 只看現價以下","不分價內外","不分價內外，列前三名"],["到期處理","合併，另分週三、週五、月選；已有結算後 Flip，收在到期明細","合併，圖上按天數分色；提醒結算後不再計入","結算後預覽移到首屏，並加上結算後的最大 GEX 價位"],["預期波動","主畫面用 ATR 與燈號估下一日全幅；到期明細另有 IV 到期波動","用選擇權價格估到結算的範圍","IV 預期範圍列入關鍵價位，並用五年資料驗證"],["最大痛點","已有，收在到期明細","另有獨立工具頁","列入關鍵價位，只當參考"],["利率","1.5%","0%","1.5%；兩者結果幾乎相同"],["履約價範圍","現價 ±15%","未說明","現價 ±15%"],["回測期間","2021/10 起，含規則損益、買賣價成交","2013 起，只看隔天高低差","沿用五年資料，新增 IV 校正"],["產出","燈號、進出場條件、交易單、口數","盤勢說明，不給交易條件","交易台不變，另加本頁對照"]]);
+const O={gex:49.9,flip:36540,call:37900,put:37500,dg:2.9,df:36600,S:38103,mv:971,mp:37350,sh:.75},R=D.verify;
+rows("tRep",[["標的價",N(R.old.S),N(O.S),N(R.new.S)],["合計 GEX",G(R.old.gex),G(O.gex),G(R.new.gex)],["Flip",N(R.old.flip),N(O.flip),N(R.new.flip)],["買權 GEX 最大",N(R.old.call)+"（限現價以上）",N(O.call),N(R.new.call)],["賣權 GEX 最大",N(R.old.put)+"（限現價以下）",N(O.put),N(R.new.put)],["自營商版 GEX",G(R.old.dg),G(O.dg),G(R.new.dg)],["自營商版 Flip",N(R.old.df),N(O.df),N(R.new.df)],["到結算預期範圍","有，見到期明細","±"+N(O.mv),"±"+N(R.new.mv)],["最大痛點",N(R.new.mp),N(O.mp),N(R.new.mp)],["最近到期占 GEX","未直接列出",P(O.sh),P(R.new.sh)]]);
+if(B){const iv=B.ivAdj,rl=B.roll,ct=B.center["賣方標準"],bc=B.center["買方 Call"],rg=B.reg.coef["紅燈"];$("btS").textContent=`${B.from.replace(/-/g,"/")}～${B.to.replace(/-/g,"/")}，${N(B.days)} 個交易日；t 值絕對值約 2 以上才算有統計證據`;
+rows("tBt",[["各到期隱含價",`台指期與隱含價差距超過 100 點的日子占 ${P(B.basis.over100,1)}；2026 年中位數 ${N(B.basis.byYear["2026"])} 點，2023 年只有 ${N(B.basis.byYear["2023"])} 點。`,'<b class="y">採用</b>：本頁計算改用隱含價'],["IV 預期範圍",`${N(B.cover.n)} 次中，結算價落在範圍內 ${P(B.cover.sd1,1)}，接近理論值 68%；前後段為 ${P(B.cover.first,1)}、${P(B.cover.second,1)}。`,'<b class="y">採用</b>：列入關鍵價位'],
+["用 IV 校正燈號",`紅燈隔天高低差 ${iv.red.hl}%、綠燈 ${iv.green.hl}%；除以 IV 推算後為 ${iv.red.ratio.toFixed(2)} 對 ${iv.green.ratio.toFixed(2)}（t=${iv.tAdj}）。同時控制 ATR 與 IV，紅燈仍多約 ${((Math.exp(rg[0])-1)*100).toFixed(0)}%（t=${rg[1]}）。`,'<b class="y">採用</b>：燈號有效，但額外資訊不大'],
+["結算後預覽",`剔除最近到期後，正負號有 ${P(rl.signChange)} 的機會改變；但對結算次日波動沒有預測力（校正 IV 後 t=${rl.tEx}）。`,'<b class="o">只當參考</b>：看價位，不進結論'],
+["兩種方向是否一致",`一般為正、自營商為負的 ${B.agree["正負"].n} 天，實際÷推算 ${B.agree["正負"].ratio.toFixed(2)}；兩者皆正為 ${B.agree["正正"].ratio.toFixed(2)}，差異不顯著（t=${B.tDisagree["一般正：自營負 vs 自營正"]}）。`,'<b class="x">不採用</b>：不因分歧調整信心'],
+["賣方履約價改以隱含價為中心",`標準版平均每筆 ${ct.old.avg} → ${ct.new.avg} 點，最大回撤 ${N(Math.abs(ct.old.dd))} → ${N(Math.abs(ct.new.dd))} 點；同日配對差 t=${ct.t}，證據不足。保守版幾乎沒變。`,'<b class="o">觀察中</b>：不改規則'],
+["買方價平改以隱含價為準",`同日配對平均差 ${bc.diff} 點（t=${bc.t}），等於沒有差別。`,'<b class="x">不採用</b>']]);
+$("btM").innerHTML=["隔天高低差＝次一交易日日盤（最高 − 最低）÷ 當日收盤。","IV 推算高低差＝1.596 × 最近到期價平 IV ÷ √252，為隨機漫步下一天高低差的期望值。","實際÷推算＝兩者各自平均後相除；t 值用每日比值做 Welch 檢定。",`控制變數回歸：log（高低差）對 log（ATR）、log（IV）、紅燈，${N(B.reg.n)} 天。`,`前後段以 ${B.mid.replace(/-/g,"/")} 切開。`,"交易規則沿用既有設定：賣出用買價、買進用賣價，每腳扣 0.5 點，持有到結算。","相鄰交易日的樣本會重疊，t 值可能偏高。",`自營商資料從 ${B.agreeFrom.replace(/-/g,"/")} 起才有，樣本較短。`].map(x=>`<li>${x}</li>`).join("");}
+}
+const fail=()=>{$("date").textContent="比較資料讀不到，請先執行 scripts/gex_compare.py";};
+if(window.__CMP__){$("nav").remove();main(window.__CMP__);}else fetch("./data/compare.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(main).catch(e=>{fail();if(e)console.error(e);});
+}
+</script>
+</body></html>

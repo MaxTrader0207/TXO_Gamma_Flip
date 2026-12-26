@@ -206,6 +206,7 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--chip);padding:1px
     <div class="sub">正值長條：造市商在該履約價為正 Gamma（逆勢避險）；負值：負 Gamma（順勢避險）。最高正值為 Call Wall，最低負值為 Put Wall。</div>
   </section>
     </div></details>
+    <details id="rsCmp" hidden><summary><span class="pm" aria-hidden="true"></span><b>算法比較與結算後預覽</b><span class="one" id="rsCmpS"></span></summary><div class="rs-bd" id="cmpBody"></div></details>
     <details id="rsExp"><summary><span class="pm" aria-hidden="true"></span><b>各到期別明細</b><span class="one" id="rsExpS"></span></summary><div class="rs-bd">
   <div class="exportbar">
     <h2>各區塊小結與具體操作</h2>
@@ -1280,6 +1281,17 @@ ${order.map(k=>`<div class="inst-blk"><b>${k}</b><div class="iv-row">${chart(k,"
     :`<p class="inst-note">每日變化需要至少兩個交易日的紀錄，累積後自動顯示。</p>`;
   return `<h4>今日部位（未平倉，單位：口）</h4>${today}${wkTxt}<p class="inst-note">淨額＝多方未平倉 − 空方未平倉，正值為淨多、負值為淨空。日變化＝當日淨額 − 前一交易日淨額；長條由中線往上是增加、往下是減少，每張圖的高度各自以該圖最大變化為準，不能跨圖比較長短。百分比以前一日淨額的絕對值為基準，前一日淨額很小或多空翻轉時百分比會很大，這時看口數較準。資料來源：期交所三大法人選擇權買賣權分計。</p>`;
 }
+/* 算法比較（優化版）摘要：資料來自 data/compare.json，只供對照，不影響燈號與結論 */
+function cmpHtml(D,date){
+  if(!D||!D.latest||D.latest.date!==date)return null;
+  const a=D.latest,c=D.current,n=a.near,f=a.after,L=x=>x==="red"?"紅燈":"綠燈",g=v=>v==null?"—":dkS(v)+" 億",fl=v=>v?dkN(v):"±8% 內無";
+  const row=(k,x,y)=>`<tr><td>${k}</td><td>${x}</td><td>${y}</td></tr>`;
+  return {one:`${c.light===D.light?"兩種算法都是"+L(D.light):`現行${L(c.light)}、優化${L(D.light)}`}；${n.exp.slice(5).replace("-","/")} 結算後 GEX 剩 ${f?g(f.gex):"—"}`,
+    html:`<table class="inst"><thead><tr><th>項目</th><th>現行</th><th>優化</th></tr></thead><tbody>${row("標的價",dkN(c.S),dkN(a.S))}${row("燈號",L(c.light),L(D.light))}${row("Flip",fl(c.flip),fl(a.naive.flip))}${row("合計 GEX",g(c.gex),g(a.naive.gex))}${row("自營商版 GEX",g(c.dealerGex),a.dealer?g(a.dealer.gex):"—")}</tbody></table>
+<table class="inst"><thead><tr><th>項目</th><th>現在</th><th>結算後</th></tr></thead><tbody>${row("合計 GEX",g(a.naive.gex),f?g(f.gex):"—")}${row("Flip",fl(a.naive.flip),f?fl(f.flip):"—")}${row("買權 GEX 最大",dkN(a.callTop[0][0]),a.afterCallTop[0]?dkN(a.afterCallTop[0][0]):"—")}${row("賣權 GEX 最大",dkN(a.putTop[0][0]),a.afterPutTop[0]?dkN(a.afterPutTop[0][0]):"—")}</tbody></table>
+<p class="inst-note">到 ${n.exp.slice(5).replace("-","/")} 結算的 IV 預期範圍：${n.move?`${dkN(a.S-n.move)} – ${dkN(a.S+n.move)}（±${dkN(n.move)}）`:"—"}；最大痛點 ${dkN(n.maxPain)}。優化版只供對照，不改變今日結論與交易單。</p>
+<p class="inst-note"><a href="./compare.html">看算法差異、回測與完整註記</a></p>`};
+}
 /* ---------- render ---------- */
 let profileChart,strikeChart;
 const fmt=(v,d=0)=>v===null||v===undefined||!isFinite(v)?"—":v.toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1738,6 +1750,7 @@ async function loadAuto(){
     if(l.ok&&applySnapshot(await l.json(),"")){got=true;clearTimeout(timer);}
     if(h.ok)applyHistory(await h.json());
   }catch(e){/* 非 GitHub Pages 環境 */}
+  fetch("./data/compare.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const x=cmpHtml(d,state.tradeDate);$("rsCmp").hidden=!x;if(x){$("rsCmpS").textContent=x.one;$("cmpBody").innerHTML=x.html;}}).catch(()=>{});
 }
 $("btnAuto").addEventListener("click",()=>{mode="auto";if(latestSnap){state.source="";applySnapshot(latestSnap,"");}else{$("msg").textContent="每日資料尚未載入。";}});
 {const st=document.createElement("style");st.textContent=DESK_CSS;document.head.appendChild(st);}

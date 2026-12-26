@@ -5,6 +5,7 @@
 輸出：
 - build/desktop.html、build/mobile.html   給 Claude 頁面（artifact）發布用
 - index.html、mobile.html                 給 GitHub Pages 用（加上完整 HTML 外框）
+- src/compare.src.html      算法比較頁 → compare.html
 用法：python scripts/build_pages.py
 """
 import os
@@ -51,6 +52,7 @@ def main():
     write("build/mobile.html", mob)
     write("index.html", WRAP_HEAD + desk + "</body></html>\n")
     write("mobile.html", WRAP_HEAD + mob + "</body></html>\n")
+    write("compare.html", WRAP_HEAD + read("src/compare.src.html") + "</body></html>\n")
     print("ok", len(desk), len(mob))
 
 

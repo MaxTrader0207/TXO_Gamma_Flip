@@ -18,8 +18,10 @@ const server = http.createServer((req, res) => {
   const chart = fs.readFileSync(path.join(ROOT, "vendor/chart.umd.min.js"), "utf8");
   let fail = 0;
   const cases = [
-    ["index.html", { width: 1300, height: 900 }, ["#desk .dk-hero", "#desk .dk-vgrid", "#btLight", ".expchips", "#paperBody"]],
-    ["mobile.html", { width: 390, height: 844 }, ["#m2 .m2-verdict", "#m2 .m2-nav", "#btLight", ".expchips", "#paperBody"]],
+    ["index.html", { width: 1300, height: 900 }, ["#desk .dk-hero", "#desk .dk-vgrid", "#btLight", ".expchips", "#paperBody", "#cmpBody"]],
+    ["mobile.html", { width: 390, height: 844 }, ["#m2 .m2-verdict", "#m2 .m2-nav", "#btLight", ".expchips", "#paperBody", "#cmpBody"]],
+    ["compare.html", { width: 1200, height: 900 }, ["#sum", "#lad", "#cCurve svg", "#cStrike svg", "#cSer svg", "#tDiff tbody", "#tRep tbody", "#tBt tbody"]],
+    ["compare.html", { width: 360, height: 800 }, ["#sum", "#lad", "#cCurve svg", "#cStrike svg", "#cSer svg", "#tDiff tbody", "#tRep tbody", "#tBt tbody"]],
   ];
   for (const [u, vp, sels] of cases) {
     const p = await b.newPage({ viewport: vp });

@@ -10,6 +10,9 @@
 - `src/desktop.html`：電腦版原始檔，也是計算引擎（Black-76、GEX、Flip、牆、區塊建議）的唯一來源
 - `src/mobile.src.html`：手機版樣板，計算引擎由建置腳本自電腦版複製進去
 - `scripts/build_pages.py`：產生 `index.html`（電腦版）、`mobile.html`（手機版）與 `build/` 下給 Claude 頁面發布的檔案
+- `scripts/gex_compare.py`：優化版算法（各到期隱含價、全部 Flip、結算後預覽、IV 預期範圍），輸出 `data/compare.json`；只供對照，不改變燈號與結論
+- `scripts/compare_bt.py`：檢驗各項做法是否有效，輸出 `backtest/compare.json`
+- `src/compare.src.html`：算法比較頁原始檔 → `compare.html`；完整說明見 `docs/ALGO_COMPARE.md`
 
 ## 修改流程
 

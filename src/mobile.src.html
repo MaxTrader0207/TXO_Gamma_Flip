@@ -330,6 +330,7 @@ min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans 
     <div class="note">曲線穿越 0 的位置就是 Flip；藍色直線為現價、紫色虛線為合併 Flip。</div>
   </section>
     </div></details>
+    <details id="rsCmp" hidden><summary><span class="pm" aria-hidden="true"></span><b>算法比較與結算後預覽</b><span class="one" id="rsCmpS"></span></summary><div class="rs-bd" id="cmpBody"></div></details>
     <details id="rsExp"><summary><span class="pm" aria-hidden="true"></span><b>各到期別明細</b><span class="one" id="rsExpS"></span></summary><div class="rs-bd">
   <section id="blockCard" class="card" hidden>
     <div class="tabs" role="tablist" aria-label="區塊">
@@ -747,6 +748,7 @@ async function load(){
   try{const [l,h]=await Promise.all([fetch("./data/latest.json",{cache:"no-store"}),fetch("./data/history.json",{cache:"no-store"})]);
     if(h.ok)history=(await h.json()).items||[];
     if(l.ok&&applySnapshot(await l.json())){got=true;clearTimeout(timer);}}catch(e){}
+  fetch("./data/compare.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const x=cmpHtml(d,state.tradeDate);$("rsCmp").hidden=!x;if(x){$("rsCmpS").textContent=x.one;$("cmpBody").innerHTML=x.html;}}).catch(()=>{});
 }
 const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener&&mq.addEventListener("change",()=>last&&render());
 new MutationObserver(()=>last&&render()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});

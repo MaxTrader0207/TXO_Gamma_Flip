@@ -41,6 +41,7 @@ jobs:
             if [ -f data/history.json ]; then DAYS=14; else DAYS=45; fi
           fi
           python scripts/txo_gex.py --days "$DAYS"
+          python scripts/gex_compare.py || echo "::warning::算法比較計算失敗，不影響主要資料"
           python scripts/build_offline.py TXO
       - name: 提交資料
         run: |

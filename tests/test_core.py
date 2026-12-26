@@ -190,3 +190,40 @@ def test_inst_history_shape():
     assert 2 <= len(h) <= 6 and h[-1]["date"] == L["tradeDate"]
     assert [x["date"] for x in h] == sorted(x["date"] for x in h)
     assert all({"C", "P"} <= set(v) for x in h for v in x["inst"].values())
+
+
+# ---------------- 算法比較（優化版） ----------------
+def _bs_rows(F, K_list, T_val, exp, iv=0.25):
+    T = tg.year_frac(exp, T_val)
+    return [["202611W2", exp, float(k), cp, round(tg.b76(F, k, T, iv, cp == "C"), 2), 100, None, None, None]
+            for k in K_list for cp in "CP"]
+
+
+def test_parity_forward_recovers_input():
+    import gex_compare as gc
+    val = datetime(2026, 11, 6, 13, 45, tzinfo=tg.TPE)
+    rows = _bs_rows(40000, range(38000, 42001, 100), val, "2026-11-11")
+    assert abs(gc.parity_forward(rows) - 40000) < 3
+    T = tg.year_frac("2026-11-11", val)
+    assert abs(gc.atm_iv(rows, 40000, T) - 0.25) < 0.005
+
+
+def test_crossings_returns_all():
+    import gex_compare as gc
+    assert gc.crossings([0, 1, 2, 3], [-1, 1, 1, -1]) == [0.5, 2.5]
+
+
+def test_analyze_matches_core_when_basis_is_zero():
+    """標的價相同時，優化版的合計 GEX 必須與現行算法一致（只差在標的價）"""
+    import gex_compare as gc
+    snap = json.load(open(fx("snap_20261106.json"), encoding="utf-8"))
+    keep, gc.parity_forward = gc.parity_forward, lambda rows, n=5: None
+    try:
+        a = gc.analyze(snap)
+    finally:
+        gc.parity_forward = keep
+    assert abs(a["naive"]["gex"] - snap["summary"]["naive"]["gex"]) < 0.02
+    b = gc.analyze(snap)
+    parts = sum(e["gex"] for e in b["exps"])
+    assert abs(parts - b["naive"]["gex"]) < 0.1
+    assert abs(b["after"]["gex"] - (b["naive"]["gex"] - b["exps"][0]["gex"])) < 0.05

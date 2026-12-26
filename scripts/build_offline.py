@@ -54,6 +54,8 @@ def main():
     prefix = sys.argv[1] if len(sys.argv) > 1 else "TXO"
     chart = read("vendor/chart.umd.min.js").replace("</script", "<\\/script")
     latest = json.loads(read("data/latest.json"))
+    cmp_path = os.path.join(ROOT, "data", "compare.json")
+    cmp_ = json.loads(read("data/compare.json")) if os.path.exists(cmp_path) else None
     hist = json.loads(read("data/history.json"))
     date = latest.get("tradeDate", "").replace("-", "")
     names = {"desktop": f"{prefix}_GammaFlip_電腦版_離線.html", "mobile": f"{prefix}_GammaFlip_手機版_離線.html"}
@@ -62,6 +64,7 @@ def main():
         return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     shim = ("<script>(function(){var D={\"./data/latest.json\":" + js(latest) + ",\"./data/history.json\":" + js(hist)
+            + (",\"./data/compare.json\":" + js(cmp_) if cmp_ else "")
             + "};var of=window.fetch;window.fetch=function(u,o){var k=typeof u===\"string\"?u:(u&&u.url)||\"\";"
             "for(var p in D){if(k===p||k.slice(-p.length+1)===p.slice(1)){return Promise.resolve(new Response(JSON.stringify(D[p]),"
             "{status:200,headers:{\"Content-Type\":\"application/json\"}}));}}"
@@ -82,11 +85,16 @@ def main():
         # 兩個離線檔之間的互相連結
         s = s.replace('href="./mobile.html"', f'href="./{names["mobile"]}"')
         s = s.replace('$("deskLink").href="./index.html";', f'$("deskLink").href="./{names["desktop"]}";')
+        s = s.replace('href="./compare.html"', f'href="./{prefix}_GammaFlip_算法比較_離線.html"')
         s = s.replace("<body>", "<body>" + note, 1)
         s = to_ascii(s)
         with open(os.path.join(ROOT, "offline", names[key]), "w", encoding="ascii", newline="\n") as f:
             f.write(s)
         print("ok", names[key], len(s), date)
+    if cmp_ and os.path.exists(os.path.join(ROOT, "compare.html")):
+        s = read("compare.html").replace("<body>", "<body><script>window.__CMP__=" + js(cmp_) + ";</script>", 1)
+        with open(os.path.join(ROOT, "offline", f"{prefix}_GammaFlip_算法比較_離線.html"), "w", encoding="ascii", newline="\n") as f:
+            f.write(to_ascii(s))
 
 
 if __name__ == "__main__":
