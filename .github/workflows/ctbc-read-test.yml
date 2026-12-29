@@ -1,0 +1,19 @@
+name: CTBC 00406A read test
+
+# 一次性測試，只在這個測試分支執行，不寫入任何資料
+on:
+  push:
+    branches: ["test/ctbc-00406a-read"]
+    paths:
+      - "ctbc_test/**"
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ctbc_test/read_test.py
