@@ -1,6 +1,6 @@
 """一次性測試：GitHub 執行主機能否讀取中信投信官網的 00406A 投資組合。
 
-只送兩個請求（取 token、讀一天），被拒絕就停止，不重試、不換路徑。
+只送三個請求（取 token、查基金代號、讀一天），被拒絕就停止，不重試、不換路徑。
 """
 import json
 import sys
@@ -41,7 +41,15 @@ def num(x):
 
 tok = post("home/AuthToken", "www.ctbcinvestments.com", {})["Data"]["token"]
 time.sleep(3)
-res = post("etf/ETFHoldingWeight", tok, {"FID": "E0036", "StartDate": f"{DATE}T00:00:00.000Z", "token": tok})
+lst = post("etf/ETFList", tok, {"token": tok})["Data"]
+rows = lst["Data"] if isinstance(lst, dict) else lst
+hit = [x for x in rows if str(x.get("ETF_ID", "")).strip().upper() == "00406A"]
+print("ETFList 00406A:", json.dumps(hit, ensure_ascii=False)[:600])
+if len(hit) != 1:
+    sys.exit(1)
+FID = hit[0]["FID"]
+time.sleep(3)
+res = post("etf/ETFHoldingWeight", tok, {"FID": FID, "StartDate": f"{DATE}T00:00:00.000Z", "token": tok})
 print("ResultCode", res.get("ResultCode"), res.get("ResultMsg"))
 data = res["Data"]
 print("Data keys:", {k: type(v).__name__ for k, v in data.items()})
@@ -52,7 +60,18 @@ for g in data.get("FundAssetsDetail") or []:
     print(f"--- {code} {({k: v for k, v in g.items() if k != 'Data'})} rows={len(rows)}")
     for row in rows[:1] if str(code).upper() == "STOCK" else rows:
         print("   ", json.dumps(row, ensure_ascii=False))
-text = json.dumps(data, ensure_ascii=False)
+G = {str(g.get("Code")).upper(): g.get("Data") or [] for g in data["FundAssetsDetail"]}
+fa = data["FundAssets"][0]
+got = {
+    "nav_total": num(fa["基金淨資產"]),
+    "units": num(fa["基金在外流通單位數"]),
+    "fut": sum(num(x["qty_"]) for x in G.get("FUTURE", [])),
+    "opt": sum(num(x["qty_"]) for k, v in G.items() if k.startswith("OPT") for x in v),
+}
+ok = fa["NAV_DT"][:10] == DATE
+print("資料日期", fa["NAV_DT"][:10], "相符" if ok else "不符")
 for k, v in EXPECT.items():
-    print("expect", k, v)
-print("contains nav_total:", "193352562381" in text.replace(",", ""), "| contains units:", "32316062000" in text.replace(",", ""))
+    same = got[k] == v
+    ok &= same
+    print("CHECK", k, "官網", got[k], "已核對", v, "相符" if same else "不符")
+sys.exit(0 if ok else 1)
